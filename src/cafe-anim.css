@@ -1,0 +1,39 @@
+/* Pixel-scene animations, from the "Eric's Café — Pixel Japandi" canvas */
+@keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(-8px)}}
+.cafe-art .drift{animation:drift 4s steps(4) infinite}
+@keyframes steam{0%{opacity:.85;transform:translateY(0)}100%{opacity:0;transform:translateY(-3px)}}
+.cafe-art .steam{animation:steam 2.4s steps(4) infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.6}}
+.cafe-art .twinkle{animation:twinkle 2s steps(2) infinite}
+@keyframes spin{0%{transform:scaleX(1)}25%{transform:scaleX(.35)}50%{transform:scaleX(-1)}75%{transform:scaleX(-.35)}100%{transform:scaleX(1)}}
+.cafe-art .spin{transform-box:fill-box;transform-origin:center;animation:spin 1.2s steps(1) infinite}
+@keyframes sway{0%,100%{transform:skewX(0deg)}25%{transform:skewX(-4deg)}50%{transform:skewX(-7deg)}75%{transform:skewX(-4deg)}}
+.cafe-art .sway{transform-box:fill-box;transform-origin:top;animation:sway 3.2s steps(1) infinite}
+@keyframes swing{0%,100%{transform:rotate(0deg)}25%{transform:rotate(4deg)}50%{transform:rotate(6deg)}75%{transform:rotate(3deg)}}
+.cafe-art .swing{transform-box:fill-box;transform-origin:top;animation:swing 2.8s steps(1) infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}
+.cafe-art .vine{animation:nudge 2.4s steps(1) infinite}.cafe-art .v2{animation-delay:-1.2s}
+.cafe-art .rustle{animation:nudge 2s steps(1) infinite}.cafe-art .r2{animation-delay:-1s}
+@keyframes cloud{0%{transform:translateX(0)}100%{transform:translateX(36px)}}
+.cafe-art .cloud{animation:cloud 48s steps(36) infinite alternate}
+@keyframes fly{0%{transform:translate(-20px,0)}100%{transform:translate(520px,-24px)}}
+.cafe-art .fly{animation:fly 26s steps(130) infinite}.cafe-art .fly2{animation-delay:-9s;animation-duration:31s}
+@keyframes flap{0%{transform:scaleY(1)}50%{transform:scaleY(-1)}}
+.cafe-art .flap{transform-box:fill-box;transform-origin:center;animation:flap .6s steps(1) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(1px)}}
+.cafe-art .bob{animation:bob 1.6s steps(1) infinite}
+.cafe-art .type{animation:bob .5s steps(1) infinite}
+@keyframes flick{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.cafe-art .tail{animation:flick 2.2s steps(1) infinite}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.55}}
+.cafe-art .glow{animation:glow 3.4s steps(2) infinite}
+.cafe-art .rays{animation:glow 7s steps(3) infinite}
+@keyframes glint{0%{transform:translateX(0)}55%,100%{transform:translateX(160px)}}
+.cafe-art .glint{animation:glint 6s steps(32) infinite}.cafe-art .g2{animation-delay:-3s}
+@keyframes shimmer{0%,100%{transform:matrix(1,0,0,-1,0,496)}50%{transform:matrix(1,0,0,-1,1,496)}}
+.cafe-art .shimmer{transform-box:view-box;transform-origin:0 0;animation:shimmer 1.8s steps(1) infinite}
+@keyframes fall{0%{transform:translate(0,0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate(-40px,120px);opacity:0}}
+.cafe-art .fall{animation:fall 11s steps(44) infinite}.cafe-art .f2{animation-delay:-4s}.cafe-art .f3{animation-delay:-7s}.cafe-art .f4{animation-delay:-2s;animation-duration:14s}
+@keyframes spark{0%{transform:scale(0)}12%{transform:scale(.6)}24%{transform:scale(1)}36%{transform:scale(.6)}48%,100%{transform:scale(0)}}
+.cafe-art .spark{transform-box:fill-box;transform-origin:center;animation:spark 3.2s steps(1) infinite}.cafe-art .s2{animation-delay:-.8s}.cafe-art .s3{animation-delay:-1.6s}.cafe-art .s4{animation-delay:-2.4s}
+@media (prefers-reduced-motion: reduce){.cafe-art *{animation:none !important}}

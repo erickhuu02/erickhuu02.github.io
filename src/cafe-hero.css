@@ -1,0 +1,154 @@
+/* ─── Café hero ─────────────────────────────────────────────
+   One full-bleed pixel scene. The SVG is right-aligned and sized
+   by height (preserveAspectRatio="xMaxYMax slice"); its sky, hills,
+   ground and canal run far past the café on the left, so the text
+   sits on open sky. */
+.cafe-hero {
+  --cafe-h: calc(100svh - 60px);           /* viewport minus sticky nav */
+  /* scene is 1380×500 units, café block ≈ 480 units wide */
+  --cafe-w: calc(var(--cafe-h) * 0.96);
+  --pad: clamp(24px, 6vw, 120px);
+  position: relative;
+  height: var(--cafe-h);
+  min-height: 480px;
+  overflow: hidden;
+  background: #C8D2D0;
+  isolation: isolate;
+}
+
+.cafe-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+}
+
+.cafe-intro {
+  position: absolute;
+  left: var(--pad);
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: min(560px, calc(100% - var(--cafe-w) - 2 * var(--pad)));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cafe-name {
+  margin: 0;
+  font-family: 'VT323', monospace;
+  font-weight: 400;
+  font-size: clamp(56px, 6.2vw, 96px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: #3A332C;
+}
+
+.cafe-tagline {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #57504A;
+}
+
+/* Window button, "View menu" tag and the CLOSED shutter all live in scene units */
+.cafe-art foreignObject { overflow: visible; }
+.cafe-window {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.cafe-window:hover { background: rgba(255, 246, 224, 0.16); }
+.cafe-window:focus-visible {
+  background: rgba(255, 246, 224, 0.16);
+  outline: 3px solid #B8714A;
+  outline-offset: 2px;
+}
+
+.cafe-tag { opacity: 0; transition: opacity .15s steps(2); pointer-events: none; }
+.cafe-tag text { font-family: 'Pixelify Sans', monospace; font-size: 6px; fill: #F3EDE0; }
+.cafe-art:has(.cafe-window:hover, .cafe-window:focus-visible) .cafe-tag { opacity: 1; }
+.cafe-tag-closed, .cafe-shut { display: none; }
+.cafe-hero.is-closed .cafe-tag-open { display: none; }
+.cafe-hero.is-closed .cafe-tag-closed,
+.cafe-hero.is-closed .cafe-shut { display: inline; }
+.cafe-shut { pointer-events: none; }
+.cafe-shut-title { font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 8px; letter-spacing: 1px; fill: #3A332C; }
+.cafe-shut-sub   { font-family: 'DotGothic16', monospace; font-size: 4.3px; fill: #6B5E50; }
+
+/* ─── Narrow / tall screens: text above, scene below ─── */
+@media (max-aspect-ratio: 3/2) {
+  .cafe-hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
+  .cafe-intro {
+    position: static;
+    transform: none;
+    max-width: 640px;
+    padding: clamp(48px, 10vw, 96px) var(--pad) 8px;
+  }
+  .cafe-art { position: static; height: auto; aspect-ratio: 480 / 327; z-index: auto; }
+}
+
+/* ─── Caffeine tracker dialog ─── */
+.cafe-dialog {
+  margin: auto;
+  max-height: calc(100svh - 32px);
+  overflow-y: auto;
+  width: min(620px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 28px 32px;
+  background: #FBF8F2;
+  color: #2F2A25;
+  border: 3px solid #3A332C;
+  box-shadow: 8px 8px 0 #CDBFA7;
+  font-family: 'DotGothic16', monospace;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.cafe-dialog::backdrop { background: rgba(47, 42, 37, 0.5); }
+.cafe-dialog[open] { display: flex; flex-direction: column; gap: 18px; }
+.cafe-dialog h2 { margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 26px; line-height: 1.25; }
+.cafe-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.cafe-rows { display: flex; flex-direction: column; border-top: 2px solid #E4DACA; }
+.cafe-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 2px solid #E4DACA; }
+.cafe-swatch { flex: none; width: 16px; height: 16px; border: 2px solid #3A332C; }
+.cafe-row label { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cafe-drink { font-family: 'Pixelify Sans', monospace; font-size: 18px; }
+.cafe-muted { font-size: 13px; color: #6B5E50; }
+.cafe-stepper { flex: none; display: flex; align-items: center; border: 2px solid #3A332C; }
+.cafe-btn { cursor: pointer; font-family: inherit; color: #2F2A25; }
+.cafe-btn:focus-visible, .cafe-count:focus-visible { outline: 3px solid #B8714A; outline-offset: 2px; }
+.cafe-step { width: 44px; height: 44px; padding: 0; border: 0; background: #EFE8DC; font-size: 20px; }
+.cafe-count {
+  width: 56px; height: 44px; box-sizing: border-box; border: 0;
+  border-left: 2px solid #3A332C; border-right: 2px solid #3A332C;
+  background: #FBF8F2; text-align: center;
+  font-family: 'Pixelify Sans', monospace; font-size: 18px; color: #2F2A25;
+  -moz-appearance: textfield;
+}
+.cafe-count::-webkit-outer-spin-button, .cafe-count::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.cafe-sub { flex: none; width: 76px; text-align: right; font-family: 'Pixelify Sans', monospace; font-size: 17px; }
+.cafe-total { display: flex; align-items: baseline; justify-content: space-between; }
+.cafe-total-val { font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 36px; }
+.cafe-total-val.over { color: #9A5A38; }
+.cafe-bar { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; }
+.cafe-bar span { display: block; height: 14px; background: #E4DACA; }
+.cafe-bar span.on { background: #5E6E50; }
+.cafe-bar.over span.on { background: #9A5A38; }
+.cafe-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.cafe-foot-btns { display: flex; gap: 12px; }
+.cafe-close { flex: none; width: 44px; height: 44px; padding: 0; border: 2px solid #3A332C; background: #FBF8F2; display: flex; align-items: center; justify-content: center; }
+.cafe-reset { height: 44px; padding: 0 18px; border: 2px solid #3A332C; background: #FBF8F2; font-family: 'Pixelify Sans', monospace; font-size: 16px; }
+.cafe-done { height: 44px; padding: 0 22px; border: 0; background: #9A5A38; color: #FBF8F2; font-family: 'Pixelify Sans', monospace; font-size: 16px; box-shadow: 4px 4px 0 #3A332C; }
+@media (max-width: 520px) {
+  .cafe-dialog { padding: 20px 16px; }
+  .cafe-sub { display: none; }
+}

@@ -1,0 +1,76 @@
+// Caffeine tracker behind the café window (ported from the design canvas).
+const LIMIT = 400
+const DRINKS = [
+  { id: 'matcha',  name: 'Matcha Latte',         mg: 80,  sw: '#8C9C78' },
+  { id: 'viet',    name: 'Vietnamese Coffee',    mg: 150, sw: '#5A4330' },
+  { id: 'celsius', name: 'Celsius Energy Drink', mg: 200, sw: '#B8714A' },
+  { id: 'diet',    name: 'Diet Coke',            mg: 46,  sw: '#C9C4BC' },
+]
+
+const hero = document.querySelector('.cafe-hero')
+const windowBtn = hero.querySelector('.cafe-window')
+const dialog = document.querySelector('.cafe-dialog')
+const rows = dialog.querySelector('.cafe-rows')
+const totalEl = dialog.querySelector('.cafe-total-val')
+const bar = dialog.querySelector('.cafe-bar')
+const statusEl = dialog.querySelector('.cafe-status')
+const counts = Object.fromEntries(DRINKS.map((d) => [d.id, 0]))
+
+for (let i = 0; i < 20; i++) bar.append(document.createElement('span'))
+
+for (const d of DRINKS) {
+  const row = document.createElement('div')
+  row.className = 'cafe-row'
+  row.innerHTML = `
+    <span class="cafe-swatch" style="background:${d.sw}"></span>
+    <label for="caf-${d.id}"><span class="cafe-drink">${d.name}</span><span class="cafe-muted">${d.mg} mg each</span></label>
+    <div class="cafe-stepper">
+      <button class="cafe-btn cafe-step" type="button" data-d="-1" aria-label="One less ${d.name}">−</button>
+      <input class="cafe-count" id="caf-${d.id}" type="number" min="0" max="99" inputmode="numeric" value="0">
+      <button class="cafe-btn cafe-step" type="button" data-d="1" aria-label="One more ${d.name}">+</button>
+    </div>
+    <span class="cafe-sub">0 mg</span>`
+  const input = row.querySelector('input')
+  const set = (n) => { counts[d.id] = Math.max(0, Math.min(99, n || 0)); render() }
+  row.querySelectorAll('.cafe-step').forEach((b) =>
+    b.addEventListener('click', () => set(counts[d.id] + Number(b.dataset.d))))
+  input.addEventListener('change', () => set(parseInt(input.value, 10)))
+  d.input = input
+  d.sub = row.querySelector('.cafe-sub')
+  rows.append(row)
+}
+
+function render() {
+  let total = 0
+  for (const d of DRINKS) {
+    const sub = counts[d.id] * d.mg
+    total += sub
+    d.input.value = counts[d.id]
+    d.sub.textContent = `${sub} mg`
+  }
+  const over = total > LIMIT
+  const closed = total >= LIMIT
+  const filled = Math.min(20, Math.round((total / LIMIT) * 20))
+  bar.classList.toggle('over', over)
+  ;[...bar.children].forEach((s, i) => s.classList.toggle('on', i < filled))
+  totalEl.textContent = `${total} mg`
+  totalEl.classList.toggle('over', over)
+  statusEl.textContent =
+    total === 0 ? 'Nothing logged yet today.'
+    : over ? `${total - LIMIT} mg over the 400 mg daily guideline. The café is closed for today.`
+    : closed ? 'Daily limit of 400 mg reached. The café is closed for today.'
+    : `${LIMIT - total} mg left before the 400 mg daily guideline.`
+  hero.classList.toggle('is-closed', closed)
+  windowBtn.setAttribute('aria-label', closed
+    ? "Café closed: daily caffeine limit reached. Open Eric's caffeine tracker"
+    : "View menu: Eric's caffeine tracker")
+}
+
+windowBtn.addEventListener('click', () => dialog.showModal())
+dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()))
+dialog.querySelector('.cafe-reset').addEventListener('click', () => {
+  for (const d of DRINKS) counts[d.id] = 0
+  render()
+})
+dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close() })   // click backdrop
+render()

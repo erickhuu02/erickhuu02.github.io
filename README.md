@@ -15,7 +15,8 @@ npm run dev      # http://localhost:5174 with hot reload
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Homepage (plain HTML + CSS) |
-| `src/` | React components, when you add some |
+| `index.html` | Homepage: nav, café hero (inline pixel SVG), tracker dialog, footer |
+| `src/cafe-hero.css` / `src/cafe-hero.js` | Hero layout and the caffeine tracker behind the café window |
+| `src/cafe-anim.css` | The pixel scene's animations |
 
 New pages: create `something.html` at the root and add it to `build.rollupOptions.input` in `vite.config.js`.
