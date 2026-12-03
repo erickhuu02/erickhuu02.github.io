@@ -183,7 +183,8 @@
 .cafe-bar span.on { background: #5E6E50; }
 .cafe-bar.over span.on { background: #9A5A38; }
 .cafe-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.cafe-foot-btns { display: flex; gap: 12px; }
+.cafe-foot-btns { display: flex; gap: 12px; margin-left: auto; }
+.cafe-banner[data-tier="idle"] { display: none; }
 .cafe-close { flex: none; width: 44px; height: 44px; padding: 0; border: 2px solid #3A332C; background: #FBF8F2; display: flex; align-items: center; justify-content: center; }
 .cafe-reset { height: 44px; padding: 0 18px; border: 2px solid #3A332C; background: #FBF8F2; font-family: 'Pixelify Sans', monospace; font-size: 16px; }
 .cafe-done { height: 44px; padding: 0 22px; border: 0; background: #9A5A38; color: #FBF8F2; font-family: 'Pixelify Sans', monospace; font-size: 16px; box-shadow: 4px 4px 0 #3A332C; }
