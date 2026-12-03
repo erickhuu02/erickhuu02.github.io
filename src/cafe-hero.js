@@ -95,3 +95,11 @@ dialog.querySelector('.cafe-reset').addEventListener('click', () => {
 })
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close() })   // click backdrop
 render()
+
+// Sidewalk chalkboard: a different special each day
+const SPECIALS = ['MATCHA DAY', 'DECAF? NEVER', 'COLD BREW ON', 'VIET COFFEE!', 'OAT MILK OK', 'REFILL O\'CLOCK', 'SIP SIP HOORAY']
+const chalk = document.querySelector('.cafe-art .chalk-text')
+if (chalk) {
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000)
+  chalk.textContent = SPECIALS[day % SPECIALS.length]
+}

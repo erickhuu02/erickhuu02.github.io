@@ -38,6 +38,28 @@
 .cafe-art .spark{transform-box:fill-box;transform-origin:center;animation:spark 3.2s steps(1) infinite}.cafe-art .s2{animation-delay:-.8s}.cafe-art .s3{animation-delay:-1.6s}.cafe-art .s4{animation-delay:-2.4s}
 .cafe-art .car{animation:drive-r 20s linear infinite}
 .cafe-art .car-l{animation-name:drive-l;animation-duration:26s}
+.cafe-art .stride-b{opacity:0}
+.cafe-art .walker .stride-a{animation:stride .5s steps(1) infinite}
+.cafe-art .walker .stride-b{animation:stride-b .5s steps(1) infinite}
+.cafe-art .walk-jog .stride-a,.cafe-art .walk-jog .stride-b{animation-duration:.28s}
+@keyframes stride{0%{opacity:1}50%{opacity:0}}
+@keyframes stride-b{0%{opacity:0}50%{opacity:1}}
+.cafe-art .walk-dog{animation:walk-r 75s linear infinite;animation-delay:-12s}
+.cafe-art .walk-jog{animation:walk-r 32s linear infinite;animation-delay:-4s}
+.cafe-art .walk-cup{animation:walk-l 90s linear infinite;animation-delay:-50s}
+@keyframes walk-r{from{transform:translateX(-800px)}to{transform:translateX(1400px)}}
+@keyframes walk-l{from{transform:translateX(1400px)}to{transform:translateX(-800px)}}
+.cafe-art .peck{animation:peck 1.6s steps(1) infinite}
+.cafe-art .p2 .peck{animation-duration:2.1s;animation-delay:-.7s}
+@keyframes peck{0%{transform:translate(0,0)}60%{transform:translate(1px,2px)}80%{transform:translate(0,0)}}
+.cafe-art .pigeon{animation:hop 11s steps(1) infinite}
+.cafe-art .p2{animation-delay:-4s}
+@keyframes hop{0%,80%{transform:translate(0,0)}84%{transform:translate(3px,-4px)}88%{transform:translate(6px,0)}93%{transform:translate(3px,-3px)}97%{transform:translate(0,0)}}
+.cafe-art .cat-tail{animation:tail 5s steps(1) infinite}
+@keyframes tail{0%,85%{transform:translate(0,0)}90%{transform:translate(0,-1px)}95%{transform:translate(0,0)}}
+.cafe-art .chalk-small,.cafe-art .chalk-text{font-family:'Pixelify Sans',monospace;fill:#EEE8DA}
+.cafe-art .chalk-small{font-size:2.6px;opacity:.75}
+.cafe-art .chalk-text{font-size:2.9px;font-weight:600}
 @keyframes drive-r{from{transform:translateX(-1500px)}to{transform:translateX(1600px)}}
 @keyframes drive-l{from{transform:translateX(1600px)}to{transform:translateX(-1500px)}}
 @media (prefers-reduced-motion: reduce){.cafe-art *{animation:none !important}.cafe-art .cars{display:none}}

@@ -7,6 +7,7 @@ const PROJECTS = [
     blurb: 'Improving customer experiences at ConsumerDirect',
     meta: 'Product Design · Internship · B2C',
     tint: '#2B3270',
+    video: 'media/consumerdirect.mp4',
     icon: [
       '.....######.....',
       '....########....',
