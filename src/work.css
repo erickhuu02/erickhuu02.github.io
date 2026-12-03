@@ -41,8 +41,8 @@
 .work-item:hover { background: #F7F7F9; }
 .work-item:focus-visible { outline: 2px solid #2F6FB0; outline-offset: 2px; }
 .work-item.is-active { background: #F2F2F5; }
-.work-item-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.work-item-title { font-family: 'Archivo', sans-serif; font-weight: 500; font-size: 19px; color: #55555C; letter-spacing: -0.01em; }
+.work-item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.work-item-title { font-family: 'Archivo', sans-serif; font-weight: 500; font-size: 19px; line-height: 1.3; color: #55555C; letter-spacing: -0.01em; text-wrap: balance; }
 .work-item.is-active .work-item-title { color: #1A1A1A; }
 .work-item-blurb { font-size: 14px; line-height: 1.45; color: #6B6B72; }
 .work-item.is-active .work-item-blurb { color: #3A3A40; }
@@ -50,7 +50,7 @@
 .work-item.is-active .work-item-status { display: block; }
 
 /* progress bar on the active item while the card auto-advances */
-.work-progress { flex: none; width: 48px; height: 4px; border-radius: 2px; background: #E2E2E6; overflow: hidden; visibility: hidden; }
+.work-progress { flex: none; margin-top: 10px; width: 48px; height: 4px; border-radius: 2px; background: #E2E2E6; overflow: hidden; visibility: hidden; }
 .work-progress span { display: block; height: 100%; width: 0; background: #1A1A1A; border-radius: 2px; }
 .work-card.is-cycling .work-item.is-active .work-progress { visibility: visible; }
 .work-card.is-cycling .work-item.is-active .work-progress span { animation: work-fill 7s linear forwards; }
@@ -80,7 +80,7 @@
 }
 .work-stage.has-video { padding: 0; background: #1E1E22; }
 .work-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; animation: work-in .35s steps(4) both; }
-.work-badge { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: #FFF1D6; color: #8A5A12; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 10.5px; letter-spacing: .02em; }
+.work-badge { align-self: flex-start; margin-top: 8px; padding: 2px 7px; border-radius: 999px; background: #FFF1D6; color: #8A5A12; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 10.5px; letter-spacing: .02em; }
 .work-icon { width: min(192px, 40%); height: auto; animation: work-in .35s steps(4) both; }
 @keyframes work-in { from { opacity: 0; transform: translateY(6px); } }
 .work-soon, .work-cta {

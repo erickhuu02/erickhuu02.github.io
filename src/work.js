@@ -101,9 +101,9 @@ const tabs = PROJECTS.map((p, i) => {
   b.setAttribute('role', 'tab')
   b.setAttribute('aria-controls', 'work-panel')
   b.innerHTML = `
-    <span class="work-item-head"><span class="work-item-title">${p.title}${p.badge ? ` <span class="work-badge">${p.badge}</span>` : ''}</span><span class="work-progress" aria-hidden="true"><span></span></span></span>
-    <span class="work-item-blurb">${p.blurb}</span>
-    ${p.status ? `<span class="work-item-status">${p.status}</span>` : p.meta ? `<span class="work-item-status">${p.meta}</span>` : ''}`
+    <span class="work-item-head"><span class="work-item-title">${p.blurb}</span><span class="work-progress" aria-hidden="true"><span></span></span></span>
+    ${p.badge ? `<span class="work-badge">${p.badge}</span>` : ''}
+    ${p.meta ? `<span class="work-item-status">${p.meta}</span>` : ''}`
   b.addEventListener('click', () => { stopAuto(); select(i, true) })
   list.append(b)
   return b
