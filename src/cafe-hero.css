@@ -115,10 +115,10 @@
   display: none;
   position: absolute;
   z-index: -1;
-  width: calc(var(--u) * 70);
-  height: calc(var(--u) * 114);
+  width: calc(var(--u) * 96);
+  height: calc(var(--u) * 84);
   bottom: calc(var(--u) * 32);
-  left: max(8px, (var(--edge) - var(--u) * 70) / 2);
+  left: max(8px, (var(--edge) - var(--u) * 96) / 2);
 }
 @media (min-width: 1700px) and (min-aspect-ratio: 3/2) {
   .cafe-tree { display: block; }
