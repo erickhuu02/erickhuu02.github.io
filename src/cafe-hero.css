@@ -117,7 +117,8 @@
   }
   /* show just the café block (x 0…480) at full width */
   .cafe-art { position: relative; right: auto; z-index: auto; height: auto;
-              width: calc(100% * 1980 / 480); margin-left: calc(-100% * 900 / 480); }
+              width: calc(100% * 1980 / 480); margin-left: calc(-100% * 900 / 480);
+              overflow: hidden; }
 }
 
 /* ─── Caffeine tracker dialog ─── */
@@ -210,3 +211,7 @@
 @media (prefers-reduced-motion: reduce) {
   .cafe-banner-icon, .cafe-banner-text { animation: none !important; }
 }
+
+/* Scenery is drawn far past the viewBox on both sides; let it show on
+   very wide/short screens instead of stopping at the frame edge. */
+@media (min-aspect-ratio: 10001/10000) { .cafe-art { overflow: visible; } }
