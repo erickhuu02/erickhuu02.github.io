@@ -48,7 +48,6 @@ const PROJECTS = [
   {
     id: 'aws-capstone',
     title: 'AWS Capstone',
-    badge: 'In Progress',
     blurb: 'Taking AI-built apps live on AWS without cloud experience',
     meta: 'Product Design · AI Cloud Deployment · Graduate Capstone',
     tint: '#3A4A5C',
