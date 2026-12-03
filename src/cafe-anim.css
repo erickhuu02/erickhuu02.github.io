@@ -45,6 +45,8 @@
 .cafe-art .p2{animation-delay:-4s}
 @keyframes hop{0%,80%{transform:translate(0,0)}84%{transform:translate(3px,-4px)}88%{transform:translate(6px,0)}93%{transform:translate(3px,-3px)}97%{transform:translate(0,0)}}
 .cafe-art .cat-tail{animation:tail 5s steps(1) infinite}
+.cafe-art .dog-tail{animation:wag .5s steps(1) infinite}
+@keyframes wag{0%,49%{transform:translate(0,0)}50%,100%{transform:translate(0,-1px)}}
 @keyframes tail{0%,85%{transform:translate(0,0)}90%{transform:translate(0,-1px)}95%{transform:translate(0,0)}}
 @keyframes drive-r{from{transform:translateX(-1500px)}to{transform:translateX(1600px)}}
 @keyframes drive-l{from{transform:translateX(1600px)}to{transform:translateX(-1500px)}}

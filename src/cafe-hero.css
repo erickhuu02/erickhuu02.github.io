@@ -17,17 +17,23 @@
 /* ── Wide layout ── */
 @media (min-aspect-ratio: 3/2) and (min-width: 1000px) {
   .cafe-hero {
-    /* viewport-based twins of --edge / card width, usable in the café size */
+    /* viewport-based twin of --edge, usable in the sizes below */
     --edge-v: max(clamp(16px, 4vw, 64px), (100vw - var(--col)) / 2);
-    --top: clamp(112px, 14svh, 160px);
-    /* as wide as possible while the whole card (16:10 screen + ~290px of
-       title bar and list) still fits between --top and the sidewalk */
-    --card-w: clamp(460px, min(48vw, (100svh - 470px) * 1.6 + 30px), 880px);
+    --gut: clamp(16px, 4vw, 64px);           /* card's gap to the screen edge */
+    --top: clamp(112px, 14svh, 160px);       /* card's top edge */
+    --card-w: clamp(460px, 50vw, 1100px);
+    /* The card runs from --top down to just above the sidewalk (≈ 93svh).
+       The text is centred on its optical centre, 42% of the way down, which
+       reads as "middle" better than the true middle does. --text-half is
+       half the name + tagline block; the café's roof stays below the text. */
+    --mid: calc(var(--top) + (93svh - var(--top)) * 0.42);
+    --text-half: calc((0.9 * clamp(56px, 5vw, 88px) + 12px + 3.2 * clamp(14px, 1.1vw, 16px)) / 2);
     /* The café is pulled left so its building starts at the page edge (the
        bamboo spills off-screen). It grows until its roof meets the tagline;
        the pergola on its right may tuck under the card, but the main
        building (x ≈ 110…360) always stays clear of it. */
-    --u: min((100vw - 2 * var(--edge-v) - var(--card-w) - 40px) / 250, (100svh - var(--top) - 190px) / 234);
+    --u: min((100vw - var(--edge-v) - var(--gut) - var(--card-w) - 40px) / 250,
+             (100svh - var(--mid) - var(--text-half) - 24px) / 234);
     --cafe-h: calc(var(--u) * 314);
     height: 100svh;
     min-height: 620px;
@@ -45,24 +51,26 @@
   .cafe-intro {
     position: absolute;
     left: var(--edge);
-    /* pull the box up by the font's built-in space so the tops of the
-       letters, not the line box, meet the card's top edge */
-    top: calc(var(--top) - 0.18 * clamp(56px, 5vw, 88px));
-    width: min(560px, 100vw - 2 * var(--edge-v) - var(--card-w) - 48px);
+    top: var(--mid);
+    transform: translateY(-50%);
+    width: min(560px, 100vw - var(--edge-v) - var(--gut) - var(--card-w) - 48px);
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
   .work-wrap { display: contents; }
+  /* card fills from --top down to just above the sidewalk; its video
+     screen stretches to take up whatever height the list leaves */
   .work-card {
     position: absolute;
-    right: var(--edge);
+    right: var(--gut);
     width: var(--card-w);
-    /* top edge lines up with the top of the name */
     top: var(--top);
-    max-height: calc(100% - var(--top) - var(--u) * 32 - 16px);
+    bottom: calc(var(--u) * 32 + 16px);
     overflow-y: auto;
   }
+  .work-panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .work-stage { flex: 1 1 auto; aspect-ratio: auto; min-height: 180px; }
 }
 
 /* ── Stacked layout: squarer screens and phones ── */
@@ -87,6 +95,17 @@
   }
   .work-wrap { background: #FFFFFF; padding: 32px var(--edge) 56px; }
   .work-card { max-width: 760px; margin: 0 auto; }
+}
+
+/* sun sits in the top-left corner of the sky, under the nav */
+.cafe-sun {
+  position: absolute;
+  z-index: 0;
+  left: var(--edge);
+  top: clamp(88px, 11svh, 120px);
+  width: clamp(56px, 5vw, 96px);
+  height: auto;
+  pointer-events: none;
 }
 
 .cafe-name {
@@ -141,25 +160,44 @@
 .cafe-shut-sub   { font-family: 'DotGothic16', monospace; font-size: 4.3px; fill: #6B5E50; }
 
 /* ─── Caffeine tracker dialog ─── */
+/* A pixel window like Selected work that pops open beside the café (JS
+   places it next to the café window). The page behind stays undimmed. */
 .cafe-dialog {
-  margin: auto;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
   max-height: calc(100svh - 32px);
   overflow-y: auto;
-  width: min(620px, calc(100vw - 32px));
+  width: min(560px, calc(100vw - 32px));
   box-sizing: border-box;
-  padding: 28px 32px;
   background: #FBF8F2;
   color: #2F2A25;
   border: 3px solid #3A332C;
-  box-shadow: 8px 8px 0 #CDBFA7;
+  box-shadow: 8px 8px 0 rgba(58, 51, 44, 0.28);
   font-family: 'DotGothic16', monospace;
   font-size: 15px;
   line-height: 1.4;
 }
-.cafe-dialog::backdrop { background: rgba(47, 42, 37, 0.5); }
-.cafe-dialog[open] { display: flex; flex-direction: column; gap: 18px; }
-.cafe-dialog h2 { margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 26px; line-height: 1.25; }
-.cafe-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.cafe-dialog::backdrop { background: transparent; }
+.cafe-dialog[open] { display: flex; flex-direction: column; animation: cafe-pop .18s steps(3) both; }
+@keyframes cafe-pop { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .cafe-dialog[open] { animation: none; } }
+.cafe-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 6px 4px 14px;
+  background: #3A332C;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.cafe-titlebar.is-dragging { cursor: grabbing; }
+.cafe-titlebar-label { font-family: 'VT323', monospace; font-size: 26px; line-height: 1; letter-spacing: 0.02em; color: #F3EDE0; }
+.cafe-body { display: flex; flex-direction: column; gap: 18px; padding: 20px 24px 24px; }
+.cafe-dialog h2 { margin: 0; font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 22px; line-height: 1.25; }
 .cafe-rows { display: flex; flex-direction: column; border-top: 2px solid #E4DACA; }
 .cafe-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 2px solid #E4DACA; }
 .cafe-swatch { flex: none; width: 16px; height: 16px; border: 2px solid #3A332C; }
@@ -174,13 +212,13 @@
   width: 56px; height: 44px; box-sizing: border-box; border: 0;
   border-left: 2px solid #3A332C; border-right: 2px solid #3A332C;
   background: #FBF8F2; text-align: center;
-  font-family: 'Pixelify Sans', monospace; font-size: 18px; color: #2F2A25;
+  font-family: 'VT323', monospace; font-size: 26px; color: #2F2A25;   /* Pixelify's 5 reads as upside down */
   -moz-appearance: textfield;
 }
 .cafe-count::-webkit-outer-spin-button, .cafe-count::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.cafe-sub { flex: none; width: 76px; text-align: right; font-family: 'Pixelify Sans', monospace; font-size: 17px; }
+.cafe-sub { flex: none; width: 76px; text-align: right; font-family: 'VT323', monospace; font-size: 22px; }
 .cafe-total { display: flex; align-items: baseline; justify-content: space-between; }
-.cafe-total-val { font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 36px; }
+.cafe-total-val { font-family: 'VT323', monospace; font-weight: 400; font-size: 46px; line-height: 1; }
 .cafe-total-val.over { color: #9A5A38; }
 .cafe-bar { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; }
 .cafe-bar span { display: block; height: 14px; background: #E4DACA; }
@@ -189,11 +227,12 @@
 .cafe-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .cafe-foot-btns { display: flex; gap: 12px; margin-left: auto; }
 .cafe-banner[data-tier="idle"] { display: none; }
-.cafe-close { flex: none; width: 44px; height: 44px; padding: 0; border: 2px solid #3A332C; background: #FBF8F2; display: flex; align-items: center; justify-content: center; }
+.cafe-close { flex: none; width: 36px; height: 36px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
+.cafe-close:hover { background: rgba(243, 237, 224, 0.15); }
 .cafe-reset { height: 44px; padding: 0 18px; border: 2px solid #3A332C; background: #FBF8F2; font-family: 'Pixelify Sans', monospace; font-size: 16px; }
 .cafe-done { height: 44px; padding: 0 22px; border: 0; background: #9A5A38; color: #FBF8F2; font-family: 'Pixelify Sans', monospace; font-size: 16px; box-shadow: 4px 4px 0 #3A332C; }
 @media (max-width: 520px) {
-  .cafe-dialog { padding: 20px 16px; }
+  .cafe-body { padding: 16px; }
   .cafe-sub { display: none; }
 }
 

@@ -8,6 +8,7 @@ const PROJECTS = [
     meta: 'Product Design · Internship · B2C',
     tint: '#2B3270',
     video: 'media/consumerdirect.mp4',
+    videoBg: '#E0E2EA',   // video's own edge colour, fills the letterbox
     icon: [
       '.....######.....',
       '....########....',
@@ -31,6 +32,7 @@ const PROJECTS = [
     meta: 'Mobile · Case Study',
     tint: '#7A4A2A',
     video: 'media/feastly.mp4',
+    videoBg: '#FAFAFA',   // video's own edge colour, fills the letterbox
     icon: [
       '....#..#..#.....',
       '...#..#..#......',
@@ -52,6 +54,7 @@ const PROJECTS = [
     meta: 'Product Design · AI Cloud Deployment · Graduate Capstone',
     tint: '#3A4A5C',
     video: 'media/aws-capstone.mp4',
+    videoBg: '#040D1A',   // video's own edge colour, fills the letterbox
     icon: [
       '......####......',
       '....########....',
@@ -133,6 +136,7 @@ function select(i, user = false) {
   panel.setAttribute('aria-labelledby', tabs[i].id)
   panel.style.setProperty('--tint', p.tint)
   stage.classList.toggle('has-video', !!p.video)
+  stage.style.setProperty('--video-bg', p.videoBg || '#1E1E22')
   stage.innerHTML = (p.video
     ? `<video class="work-video" src="${import.meta.env.BASE_URL}${p.video}" muted loop playsinline ${reduceMotion ? 'controls' : 'autoplay'} preload="metadata" aria-label="${p.title} case study preview"></video>`
     : dotIcon(p.icon) + `<span class="work-soon">case study coming soon</span>`)

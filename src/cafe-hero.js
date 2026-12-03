@@ -87,7 +87,25 @@ function render() {
     : "View menu: Eric's caffeine tracker")
 }
 
-windowBtn.addEventListener('click', () => dialog.showModal())
+/* Open the tracker as a window beside the café: just right of the café
+   window if it fits, otherwise above it, always kept on screen. */
+function placeDialog() {
+  const w = windowBtn.getBoundingClientRect()
+  const d = dialog.getBoundingClientRect()
+  const pad = 16
+  let left = w.right + 24
+  let top = w.top + w.height / 2 - d.height / 2
+  if (left + d.width > innerWidth - pad) {           // no room on the right
+    left = w.left + w.width / 2 - d.width / 2
+    top = w.top - d.height - 24
+  }
+  left = Math.min(Math.max(left, pad), innerWidth - d.width - pad)
+  top = Math.min(Math.max(top, pad), innerHeight - d.height - pad)
+  dialog.style.left = `${Math.round(left)}px`
+  dialog.style.top = `${Math.round(top)}px`
+}
+windowBtn.addEventListener('click', () => { dialog.showModal(); placeDialog() })
+addEventListener('resize', () => { if (dialog.open) placeDialog() })
 dialog.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => dialog.close()))
 dialog.querySelector('.cafe-reset').addEventListener('click', () => {
   for (const d of DRINKS) counts[d.id] = 0
@@ -120,3 +138,26 @@ function clearCloudsBehindText() {
 clearCloudsBehindText()
 addEventListener('resize', clearCloudsBehindText)
 document.fonts?.ready.then(clearCloudsBehindText)
+
+/* Drag the tracker window around by its title bar (mouse, pen or touch). */
+const titlebar = dialog.querySelector('.cafe-titlebar')
+let drag = null
+titlebar.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || e.target.closest('button')) return
+  const r = dialog.getBoundingClientRect()
+  drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height }
+  titlebar.setPointerCapture(e.pointerId)
+  titlebar.classList.add('is-dragging')
+  e.preventDefault()
+})
+titlebar.addEventListener('pointermove', (e) => {
+  if (!drag) return
+  const pad = 8
+  const left = Math.min(Math.max(e.clientX - drag.dx, pad), innerWidth - drag.w - pad)
+  const top = Math.min(Math.max(e.clientY - drag.dy, pad), innerHeight - drag.h - pad)
+  dialog.style.left = `${Math.round(left)}px`
+  dialog.style.top = `${Math.round(top)}px`
+})
+const endDrag = () => { drag = null; titlebar.classList.remove('is-dragging') }
+titlebar.addEventListener('pointerup', endDrag)
+titlebar.addEventListener('pointercancel', endDrag)
