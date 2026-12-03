@@ -7,7 +7,7 @@
   /* Scene is 1980×314 units (x −900…1080). The café block (bamboo → lamp post)
      is x 0…480. Name + café form one composition, at most --comp wide and
      centred; the scene's sky, hills and ground run out to both screen edges. */
-  --cafe-h: min(75svh, 820px);                       /* leaves the Work card peeking above the fold */
+  --cafe-h: min(80svh, 900px);                       /* leaves the Work card peeking above the fold */
   --u: calc(var(--cafe-h) / 314);                    /* one scene unit in px */
   --cafe-w: calc(var(--u) * 480);
 
@@ -16,7 +16,7 @@
   --edge: max(clamp(16px, 4vw, 64px), (100% - 1280px) / 2);
   /* café's left (bamboo) edge: just right of the text when there is room,
      otherwise flush with the screen's right edge (text then overlaps the bamboo) */
-  --cafe-left: min(100% - var(--cafe-w), var(--edge) + 544px);
+  --cafe-left: min(100% - var(--cafe-w), var(--edge) + 536px);
   position: relative;
   height: var(--cafe-h);
   min-height: 420px;
@@ -103,10 +103,10 @@
 @media (min-aspect-ratio: 3/2) {
   .cafe-hero {
     --edge-v: max(clamp(16px, 4vw, 64px), (100vw - 1280px) / 2);
-    --cafe-h: min(75svh, 820px, (100vw - var(--edge-v) - 568px) * 314 / 480);
+    --cafe-h: min(80svh, 900px, (100vw - var(--edge-v) - 552px) * 314 / 480);
     min-height: 0;
     /* café rides right beside the text, so both move together as the screen widens */
-    --cafe-left: calc(var(--edge) + 544px);
+    --cafe-left: calc(var(--edge) + 536px);
   }
 }
 
