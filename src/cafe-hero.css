@@ -135,7 +135,6 @@
   left: calc(var(--cafe-left) - var(--u) * 70);
 }
 @media (min-aspect-ratio: 3/2) { .cafe-cart { display: block; } }
-.cart-sign { font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 6px; fill: #9A3F2C; }
 .cart-steam { animation: cart-steam 2.4s steps(3) infinite; }
 @keyframes cart-steam { 0% { opacity: 0; transform: translateY(2px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .cart-steam { animation: none; } }
