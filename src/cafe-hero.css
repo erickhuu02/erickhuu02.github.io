@@ -1,51 +1,92 @@
 /* ─── Café hero ─────────────────────────────────────────────
-   One full-bleed pixel scene. The SVG is right-aligned and sized
-   by height (preserveAspectRatio="xMaxYMax slice"); its sky, hills,
-   ground and canal run far past the café on the left, so the text
-   sits on open sky. */
+   One full-screen pixel scene. Wide screens: name + tagline top-left with the
+   café standing on the street beneath them, and the Selected work card floating
+   on the right. Squarer screens and phones stack text → café → card.
+   Scene is 1980×314 units (x −900…1080); the café block is x 0…480 and its
+   roof sits 234 units above the scene's bottom edge. */
 .cafe-hero {
-  /* Scene is 1980×314 units (x −900…1080). The café block (bamboo → lamp post)
-     is x 0…480. Name + café form one composition, at most --comp wide and
-     centred; the scene's sky, hills and ground run out to both screen edges. */
-  --cafe-h: min(80svh, 900px);                       /* leaves the Work card peeking above the fold */
-  --u: calc(var(--cafe-h) / 314);                    /* one scene unit in px */
-  --cafe-w: calc(var(--u) * 480);
-
+  --col: 1600px;
+  --edge: max(clamp(16px, 4vw, 64px), (100% - var(--col)) / 2);
   --pad: clamp(24px, 4vw, 96px);
-  /* left edge of the Selected work column (.work padding, 1280px max) */
-  --edge: max(clamp(16px, 4vw, 64px), (100% - 1280px) / 2);
-  /* café's left (bamboo) edge: just right of the text when there is room,
-     otherwise flush with the screen's right edge (text then overlaps the bamboo) */
-  --cafe-left: min(100% - var(--cafe-w), var(--edge) + 536px);
   position: relative;
-  height: var(--cafe-h);
-  min-height: 420px;
   overflow: hidden;
   background: #8FC8F2;
   isolation: isolate;
 }
 
-.cafe-art {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  width: calc(var(--u) * 1980);
-  /* café block (x 0…480) starts at --cafe-left; scene runs 900 units left of it */
-  left: calc(var(--cafe-left) - var(--u) * 900);
-  display: block;
-  z-index: -1;
+/* ── Wide layout ── */
+@media (min-aspect-ratio: 3/2) and (min-width: 1000px) {
+  .cafe-hero {
+    /* viewport-based twins of --edge / card width, usable in the café size */
+    --edge-v: max(clamp(16px, 4vw, 64px), (100vw - var(--col)) / 2);
+    --top: clamp(112px, 14svh, 160px);
+    /* as wide as possible while the whole card (16:10 screen + ~290px of
+       title bar and list) still fits between --top and the sidewalk */
+    --card-w: clamp(460px, min(48vw, (100svh - 470px) * 1.6 + 30px), 880px);
+    /* The café is pulled left so its building starts at the page edge (the
+       bamboo spills off-screen). It grows until its roof meets the tagline;
+       the pergola on its right may tuck under the card, but the main
+       building (x ≈ 110…360) always stays clear of it. */
+    --u: min((100vw - 2 * var(--edge-v) - var(--card-w) - 40px) / 250, (100svh - var(--top) - 190px) / 234);
+    --cafe-h: calc(var(--u) * 314);
+    height: 100svh;
+    min-height: 620px;
+  }
+  .cafe-art {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--edge) - var(--u) * 1010);
+    width: calc(var(--u) * 1980);
+    height: var(--cafe-h);
+    display: block;
+    z-index: -1;
+    overflow: visible;
+  }
+  .cafe-intro {
+    position: absolute;
+    left: var(--edge);
+    /* pull the box up by the font's built-in space so the tops of the
+       letters, not the line box, meet the card's top edge */
+    top: calc(var(--top) - 0.18 * clamp(56px, 5vw, 88px));
+    width: min(560px, 100vw - 2 * var(--edge-v) - var(--card-w) - 48px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .work-wrap { display: contents; }
+  .work-card {
+    position: absolute;
+    right: var(--edge);
+    width: var(--card-w);
+    /* top edge lines up with the top of the name */
+    top: var(--top);
+    max-height: calc(100% - var(--top) - var(--u) * 32 - 16px);
+    overflow-y: auto;
+  }
 }
 
-.cafe-intro {
-  position: absolute;
-  /* lined up with the Selected work column; may overlap the café when tight */
-  left: var(--edge);
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(520px, calc(100% - 2 * var(--edge)));
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+/* ── Stacked layout: squarer screens and phones ── */
+@media (max-aspect-ratio: 1499/1000), (max-width: 999px) {
+  .cafe-hero { display: flex; flex-direction: column; }
+  .cafe-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+    padding: clamp(104px, 14vw, 128px) var(--edge) 8px;
+  }
+  /* café block (x 0…480) centred, at most 760px wide; scenery fills the sides */
+  .cafe-art {
+    position: relative;
+    display: block;
+    flex: none;
+    width: calc(min(100%, 760px) * 1980 / 480);
+    margin-left: calc(50% - min(100%, 760px) * 1140 / 480);
+    height: auto;
+    overflow: hidden;
+  }
+  .work-wrap { background: #FFFFFF; padding: 32px var(--edge) 56px; }
+  .work-card { max-width: 760px; margin: 0 auto; }
 }
 
 .cafe-name {
@@ -98,45 +139,6 @@
 .cafe-shut { pointer-events: none; }
 .cafe-shut-title { font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 8px; letter-spacing: 1px; fill: #3A332C; }
 .cafe-shut-sub   { font-family: 'DotGothic16', monospace; font-size: 4.3px; fill: #6B5E50; }
-
-/* ─── Landscape: the café never sits under the text. If the space right of
-   the text column is narrower than the café, the whole scene scales down
-   (café width = 480 units, height = 314 units). ─── */
-@media (min-aspect-ratio: 3/2) {
-  .cafe-hero {
-    --edge-v: max(clamp(16px, 4vw, 64px), (100vw - 1280px) / 2);
-    --cafe-h: min(80svh, 900px, (100vw - var(--edge-v) - 552px) * 314 / 480);
-    min-height: 0;
-    /* café rides right beside the text, so both move together as the screen widens */
-    --cafe-left: calc(var(--edge) + 536px);
-  }
-}
-
-/* ─── Squarer screens: café fills the width, text sits in the sky just
-   above the roofline (roof ≈ 25% down the scene), lined up with the bamboo ─── */
-@media (max-aspect-ratio: 3/2) {
-  .cafe-intro {
-    top: auto;
-    bottom: min(76%, calc(100% - 260px));
-    transform: none;
-    width: min(560px, calc(100% - 2 * var(--edge)));
-  }
-}
-
-/* ─── Portrait / phones: text above, scene below ─── */
-@media (max-aspect-ratio: 1/1) {
-  .cafe-hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
-  .cafe-intro {
-    position: static;
-    width: auto;
-    max-width: 640px;
-    padding: clamp(104px, 14vw, 128px) var(--edge) 8px;
-  }
-  /* show just the café block (x 0…480) at full width */
-  .cafe-art { position: relative; right: auto; left: auto; z-index: auto; height: auto;
-              width: calc(100% * 1980 / 480); margin-left: calc(-100% * 900 / 480);
-              overflow: hidden; }
-}
 
 /* ─── Caffeine tracker dialog ─── */
 .cafe-dialog {
@@ -229,7 +231,3 @@
 @media (prefers-reduced-motion: reduce) {
   .cafe-banner-icon, .cafe-banner-text { animation: none !important; }
 }
-
-/* Scenery is drawn far past the viewBox on both sides; let it show on
-   very wide/short screens instead of stopping at the frame edge. */
-@media (min-aspect-ratio: 10001/10000) { .cafe-art { overflow: visible; } }

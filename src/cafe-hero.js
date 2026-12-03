@@ -96,3 +96,27 @@ dialog.querySelector('.cafe-reset').addEventListener('click', () => {
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close() })   // click backdrop
 render()
 
+
+/* Keep the sky behind the name + tagline clear: hide any cloud whose drift
+   path (it slides 36 units right and back) would cross the text. */
+const heroIntro = document.querySelector('.cafe-intro')
+const heroArt = document.querySelector('.cafe-art')
+function clearCloudsBehindText() {
+  if (!heroIntro || !heroArt) return
+  const t = heroIntro.getBoundingClientRect()
+  const pad = 20
+  for (const c of heroArt.querySelectorAll('.cloud')) {
+    const m = c.parentNode.getScreenCTM()
+    if (!m) continue
+    const b = c.getBBox()
+    const left = m.a * b.x + m.e
+    const right = m.a * (b.x + b.width + 36) + m.e
+    const top = m.d * b.y + m.f
+    const bottom = m.d * (b.y + b.height) + m.f
+    const hit = right > t.left - pad && left < t.right + pad && bottom > t.top - pad && top < t.bottom + pad
+    c.style.visibility = hit ? 'hidden' : ''
+  }
+}
+clearCloudsBehindText()
+addEventListener('resize', clearCloudsBehindText)
+document.fonts?.ready.then(clearCloudsBehindText)
