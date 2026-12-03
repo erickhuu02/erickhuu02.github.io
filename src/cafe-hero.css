@@ -12,7 +12,7 @@
   height: var(--cafe-h);
   min-height: 480px;
   overflow: hidden;
-  background: #C8D2D0;
+  background: #8FC8F2;
   isolation: isolate;
 }
 
@@ -54,7 +54,7 @@
   line-height: 1.6;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #57504A;
+  color: #3F3933;
 }
 
 /* Window button, "View menu" tag and the CLOSED shutter all live in scene units */
