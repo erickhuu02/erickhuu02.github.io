@@ -105,42 +105,10 @@
     --edge-v: max(clamp(16px, 4vw, 64px), (100vw - 1280px) / 2);
     --cafe-h: min(75svh, 820px, (100vw - var(--edge-v) - 568px) * 314 / 480);
     min-height: 0;
+    /* café rides right beside the text, so both move together as the screen widens */
+    --cafe-left: calc(var(--edge) + 544px);
   }
 }
-
-/* ─── Tree in the open sky left of the text (wide screens only).
-   Same pixel scale as the scene; trunk stands on the street line (y=232,
-   32 units above the scene's bottom). ─── */
-.cafe-tree {
-  display: none;
-  position: absolute;
-  z-index: -1;
-  width: calc(var(--u) * 96);
-  height: calc(var(--u) * 84);
-  bottom: calc(var(--u) * 32);
-  left: max(8px, (var(--edge) - var(--u) * 96) / 2);
-}
-@media (min-width: 1700px) and (min-aspect-ratio: 3/2) {
-  .cafe-tree { display: block; }
-}
-
-/* ─── Dumpling cart at street level, just left of the bamboo ─── */
-.cafe-cart {
-  display: none;
-  position: absolute;
-  z-index: -1;
-  width: calc(var(--u) * 64);
-  height: calc(var(--u) * 62);
-  bottom: calc(var(--u) * 31);
-  left: calc(var(--cafe-left) - var(--u) * 70);
-}
-@media (min-aspect-ratio: 3/2) { .cafe-cart { display: block; } }
-.cart-steam { animation: cart-steam 2.4s steps(3) infinite; }
-@keyframes cart-steam { 0% { opacity: 0; transform: translateY(2px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-3px); } }
-@media (prefers-reduced-motion: reduce) { .cart-steam { animation: none; } }
-.tree-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: tree-sway 4s steps(2) infinite; }
-@keyframes tree-sway { 50% { transform: translateX(1px); } }
-@media (prefers-reduced-motion: reduce) { .tree-sway { animation: none; } }
 
 /* ─── Squarer screens: café fills the width, text sits in the sky just
    above the roofline (roof ≈ 25% down the scene), lined up with the bamboo ─── */
