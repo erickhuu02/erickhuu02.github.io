@@ -3,7 +3,7 @@ const LIMIT = 400
 const DRINKS = [
   { id: 'matcha',  name: 'Matcha Latte',         mg: 80,  sw: '#8C9C78' },
   { id: 'viet',    name: 'Vietnamese Coffee',    mg: 150, sw: '#5A4330' },
-  { id: 'celsius', name: 'Celsius Energy Drink', mg: 200, sw: '#B8714A' },
+  { id: 'celsius', name: 'Energy Drink', mg: 200, sw: '#B8714A' },
   { id: 'diet',    name: 'Diet Coke',            mg: 46,  sw: '#C9C4BC' },
 ]
 
