@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+.env*
+.claude/settings.local.json
+
+# Local-only: work assets and design explorations (not public)
+assets/consumerdirect/
+mocks/
+archive/
