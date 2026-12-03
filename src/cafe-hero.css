@@ -4,9 +4,9 @@
    ground and canal run far past the café on the left, so the text
    sits on open sky. */
 .cafe-hero {
-  --cafe-h: 100svh;
-  /* scene is 420 units tall; café incl. bamboo is 480 units wide → 480/420 */
-  --cafe-w: calc(var(--cafe-h) * 1.143);
+  --cafe-h: 75svh;                          /* leaves the top of the Work card above the fold */
+  /* scene is 350 units tall; café incl. bamboo is 480 units wide → 480/350 */
+  --cafe-w: calc(var(--cafe-h) * 1.371);
   --pad: clamp(24px, 4vw, 96px);
   position: relative;
   height: var(--cafe-h);
@@ -87,13 +87,13 @@
 .cafe-shut-sub   { font-family: 'DotGothic16', monospace; font-size: 4.3px; fill: #6B5E50; }
 
 /* ─── Squarer screens: café fills the width, text sits in the sky just
-   above the roofline (roof ≈ 30% down the scene), lined up with the bamboo ─── */
+   above the roofline (roof ≈ 23% down the scene), lined up with the bamboo ─── */
 @media (max-aspect-ratio: 3/2) {
   .cafe-intro {
     right: auto;
     left: max(var(--pad), calc(100% - var(--cafe-w)));
     top: auto;
-    bottom: 69%;
+    bottom: 78%;
     transform: none;
     width: min(560px, calc(100% - 2 * var(--pad)));
   }

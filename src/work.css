@@ -1,7 +1,7 @@
 /* ─── Work section: project list + dot-matrix preview card ─── */
 .work {
   background: #161618;
-  padding: clamp(56px, 8vw, 112px) clamp(16px, 4vw, 64px);
+  padding: 40px clamp(16px, 4vw, 64px) clamp(56px, 8vw, 112px);
   color: #F2F2F4;
   font-family: var(--f-body);
 }
