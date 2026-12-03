@@ -71,6 +71,7 @@
   </style>
   <link rel="stylesheet" href="/src/cafe-anim.css">
   <link rel="stylesheet" href="/src/cafe-hero.css">
+  <link rel="stylesheet" href="/src/work.css">
 </head>
 <body>
 
@@ -410,6 +411,18 @@
   </div>
 </dialog>
 
+<!-- ══════════════════════════ WORK ══════════════════════════ -->
+<section id="work" class="work" aria-labelledby="work-heading">
+  <h2 id="work-heading" class="work-heading">Selected work</h2>
+  <div class="work-card">
+    <div class="work-list" role="tablist" aria-label="Case studies" aria-orientation="vertical"></div>
+    <div class="work-panel" id="work-panel" role="tabpanel">
+      <div class="work-panel-bar"><span class="work-panel-tab"></span></div>
+      <div class="work-stage"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════════════════ FOOTER ══════════════════════════ -->
 <footer class="footer">
   <div class="footer-inner">
@@ -422,6 +435,7 @@
 </footer>
 
 <script type="module" src="/src/cafe-hero.js"></script>
+<script type="module" src="/src/work.js"></script>
 <script>
   // Smooth-scroll anchor links
   document.querySelectorAll('a[href^="#"]').forEach(a => {

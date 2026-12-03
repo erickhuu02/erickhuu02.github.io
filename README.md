@@ -20,5 +20,6 @@ npm run dev      # http://localhost:5174 with hot reload
 | `index.html` | Homepage: nav, café hero (inline pixel SVG), tracker dialog, footer |
 | `src/cafe-hero.css` / `src/cafe-hero.js` | Hero layout and the caffeine tracker behind the café window |
 | `src/cafe-anim.css` | The pixel scene's animations |
+| `src/work.js` / `src/work.css` | "Selected work" card. Edit `PROJECTS` in `work.js` to add a case study (an `href` adds a "View case study" link) |
 
 New pages: create `something.html` at the root and add it to `build.rollupOptions.input` in `vite.config.js`.
