@@ -50,12 +50,6 @@
 .work-item.is-active .work-item-status { display: block; }
 
 /* progress bar on the active item while the card auto-advances */
-.work-progress { flex: none; margin-top: 10px; width: 48px; height: 4px; border-radius: 2px; background: #E2E2E6; overflow: hidden; visibility: hidden; }
-.work-progress span { display: block; height: 100%; width: 0; background: #1A1A1A; border-radius: 2px; }
-.work-card.is-cycling .work-item.is-active .work-progress { visibility: visible; }
-.work-card.is-cycling .work-item.is-active .work-progress span { animation: work-fill 7s linear forwards; }
-.work-card.is-paused .work-item.is-active .work-progress span { animation-play-state: paused; }
-@keyframes work-fill { to { width: 100%; } }
 
 .work-panel {
   --tint: #2B3270;
