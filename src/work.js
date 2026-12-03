@@ -4,8 +4,8 @@ const PROJECTS = [
   {
     id: 'consumerdirect',
     title: 'ConsumerDirect',
-    blurb: 'Fintech product design, my current role',
-    status: 'work still in progress…',
+    blurb: 'Improving customer experiences at ConsumerDirect',
+    meta: 'Product Design · Internship · B2C',
     tint: '#2B3270',
     icon: [
       '.....######.....',
@@ -24,31 +24,12 @@ const PROJECTS = [
     ],
   },
   {
-    id: 'kai-ai',
-    title: 'KAI·AI Calendar',
-    blurb: 'Redesigning an AI-powered calendar for educators',
-    meta: 'Internship · Reality.AI',
-    tint: '#2F5A8C',
-    icon: [
-      '...##......##...',
-      '################',
-      '################',
-      '#..............#',
-      '#.##.##.##.##..#',
-      '#..............#',
-      '#.##.##.##.##..#',
-      '#..............#',
-      '#.##.##.##.....#',
-      '#..............#',
-      '################',
-    ],
-  },
-  {
     id: 'feastly',
     title: 'Feastly',
-    blurb: 'Connecting homes through dinner',
-    meta: 'Mobile · Case study',
+    blurb: 'A dinner planning experience without the mess',
+    meta: 'Mobile · Case Study',
     tint: '#7A4A2A',
+    video: 'media/feastly.mp4',
     icon: [
       '....#..#..#.....',
       '...#..#..#......',
@@ -63,6 +44,30 @@ const PROJECTS = [
       '....########....',
     ],
   },
+  {
+    id: 'aws-capstone',
+    title: 'AWS Capstone',
+    badge: 'In Progress',
+    blurb: 'Taking AI-built apps live on AWS without cloud experience',
+    meta: 'Product Design · AI Cloud Deployment · Graduate Capstone',
+    tint: '#3A4A5C',
+    video: 'media/aws-capstone.mp4',
+    icon: [
+      '......####......',
+      '....########....',
+      '...##########...',
+      '.##############.',
+      '################',
+      '################',
+      '.##############.',
+      '................',
+      '.......##.......',
+      '......####......',
+      '.....######.....',
+      '.......##.......',
+      '.......##.......',
+    ],
+  },
 ]
 
 const CYCLE_MS = 7000
@@ -71,7 +76,6 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const root = document.querySelector('.work-card')
 const list = root.querySelector('.work-list')
 const panel = root.querySelector('.work-panel')
-const tabLabel = panel.querySelector('.work-panel-tab')
 const stage = panel.querySelector('.work-stage')
 
 // One "pixel" of an icon = a 3×3 cluster of fine dots, like a dot-matrix sign.
@@ -96,7 +100,7 @@ const tabs = PROJECTS.map((p, i) => {
   b.setAttribute('role', 'tab')
   b.setAttribute('aria-controls', 'work-panel')
   b.innerHTML = `
-    <span class="work-item-head"><span class="work-item-title">${p.title}</span><span class="work-progress" aria-hidden="true"><span></span></span></span>
+    <span class="work-item-head"><span class="work-item-title">${p.title}${p.badge ? ` <span class="work-badge">${p.badge}</span>` : ''}</span><span class="work-progress" aria-hidden="true"><span></span></span></span>
     <span class="work-item-blurb">${p.blurb}</span>
     ${p.status ? `<span class="work-item-status">${p.status}</span>` : p.meta ? `<span class="work-item-status">${p.meta}</span>` : ''}`
   b.addEventListener('click', () => { stopAuto(); select(i, true) })
@@ -128,10 +132,11 @@ function select(i, user = false) {
   })
   panel.setAttribute('aria-labelledby', tabs[i].id)
   panel.style.setProperty('--tint', p.tint)
-  tabLabel.textContent = `eric / ${p.id}`
-  stage.innerHTML = dotIcon(p.icon) + (p.href
-    ? `<a class="work-cta" href="${p.href}">View case study <span aria-hidden="true">→</span></a>`
-    : `<span class="work-soon">case study coming soon</span>`)
+  stage.classList.toggle('has-video', !!p.video)
+  stage.innerHTML = (p.video
+    ? `<video class="work-video" src="${import.meta.env.BASE_URL}${p.video}" muted loop playsinline ${reduceMotion ? 'controls' : 'autoplay'} preload="metadata" aria-label="${p.title} case study preview"></video>`
+    : dotIcon(p.icon) + `<span class="work-soon">case study coming soon</span>`)
+  if (p.href) stage.innerHTML += `<a class="work-cta" href="${p.href}">View case study <span aria-hidden="true">→</span></a>`
   if (!user) restartProgress()
 }
 

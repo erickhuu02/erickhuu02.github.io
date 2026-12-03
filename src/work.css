@@ -67,17 +67,6 @@
   overflow: hidden;
   border: 1px solid #E6E6EA;
 }
-.work-panel-bar { padding: 8px 12px 0; background: #F4F4F6; }
-.work-panel-tab {
-  display: inline-block;
-  padding: 9px 16px;
-  border-radius: 8px 8px 0 0;
-  background: #FFFFFF;
-  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #1A1A1A;
-}
 .work-stage {
   position: relative;
   flex: 1;
@@ -89,6 +78,9 @@
     linear-gradient(105deg, var(--tint) 0%, color-mix(in srgb, var(--tint) 40%, #4A4A50) 70%, #4A4A50 100%);
   transition: background-color .4s;
 }
+.work-stage.has-video { padding: 0; background: #1E1E22; }
+.work-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; animation: work-in .35s steps(4) both; }
+.work-badge { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: #FFF1D6; color: #8A5A12; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 10.5px; letter-spacing: .02em; }
 .work-icon { width: min(192px, 40%); height: auto; animation: work-in .35s steps(4) both; }
 @keyframes work-in { from { opacity: 0; transform: translateY(6px); } }
 .work-soon, .work-cta {
