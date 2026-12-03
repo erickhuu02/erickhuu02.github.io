@@ -13,7 +13,6 @@ const dialog = document.querySelector('.cafe-dialog')
 const rows = dialog.querySelector('.cafe-rows')
 const totalEl = dialog.querySelector('.cafe-total-val')
 const bar = dialog.querySelector('.cafe-bar')
-const statusEl = dialog.querySelector('.cafe-status')
 const banner = dialog.querySelector('.cafe-banner')
 const bannerIcon = banner.querySelector('.cafe-banner-icon')
 const bannerText = banner.querySelector('.cafe-banner-text')
@@ -76,11 +75,6 @@ function render() {
   ;[...bar.children].forEach((s, i) => s.classList.toggle('on', i < filled))
   totalEl.textContent = `${total} mg`
   totalEl.classList.toggle('over', over)
-  statusEl.textContent =
-    total === 0 ? 'Nothing logged yet today.'
-    : over ? `${total - LIMIT} mg over the 400 mg daily guideline. The café is closed for today.`
-    : closed ? 'Daily limit of 400 mg reached. The café is closed for today.'
-    : `${LIMIT - total} mg left before the 400 mg daily guideline.`
   const t = TIERS.find((t) => total <= t.max)
   if (banner.dataset.tier !== t.tier || !bannerText.textContent) {
     banner.dataset.tier = t.tier
