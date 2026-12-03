@@ -5,9 +5,9 @@
    sits on open sky. */
 .cafe-hero {
   --cafe-h: calc(100svh - 60px);           /* viewport minus sticky nav */
-  /* scene is 1380×500 units, café block ≈ 480 units wide */
-  --cafe-w: calc(var(--cafe-h) * 0.96);
-  --pad: clamp(24px, 6vw, 120px);
+  /* scene is 420 units tall; café incl. bamboo is 480 units wide → 480/420 */
+  --cafe-w: calc(var(--cafe-h) * 1.143);
+  --pad: clamp(24px, 4vw, 96px);
   position: relative;
   height: var(--cafe-h);
   min-height: 480px;
@@ -40,7 +40,7 @@
   margin: 0;
   font-family: 'VT323', monospace;
   font-weight: 400;
-  font-size: clamp(56px, 6.2vw, 96px);
+  font-size: clamp(56px, 5vw, 88px);
   line-height: 0.9;
   letter-spacing: 0.01em;
   color: #3A332C;

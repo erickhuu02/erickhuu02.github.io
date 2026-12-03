@@ -1,6 +1,8 @@
 # Eric Khuu — Product Design Portfolio
 
-Built with [Vite](https://vite.dev) + React, deployed to GitHub Pages on every push to `main`.
+Built with [Vite](https://vite.dev). Live at https://erickhuu02.github.io
+
+**Publish:** `npm run deploy` builds the site and pushes it to the `gh-pages` branch, which GitHub Pages serves.
 
 ## Run it locally
 
