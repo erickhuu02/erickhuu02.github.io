@@ -26,6 +26,8 @@
 
     html { scroll-behavior: smooth; }
 
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -38,8 +40,25 @@
   <link rel="stylesheet" href="/src/cafe-anim.css">
   <link rel="stylesheet" href="/src/cafe-hero.css">
   <link rel="stylesheet" href="/src/work.css">
+  <link rel="stylesheet" href="/src/nav.css">
 </head>
 <body>
+
+<!-- ══════════════════════════ NAV ══════════════════════════ -->
+<header class="site-nav">
+  <a class="nav-logo" href="./" aria-label="Eric Khuu, home">
+    <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor">
+      <path d="M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v4H0zM7 2h1v4H7zM2 2h1v1H2zM5 2h1v1H5zM2 4h1v1H2zM5 4h1v1H5zM3 5h2v1H3zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2z"/>
+    </svg>
+  </a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="https://drive.google.com/file/d/1BPns_OwFph7c6CEc6R2cO4fL7QFbhc_A/view?usp=sharing" target="_blank" rel="noopener">Resume<span class="nav-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </nav>
+</header>
 
 <!-- ══════════════════════════ HERO ══════════════════════════ -->
 <section class="cafe-hero" aria-labelledby="hero-heading">
@@ -341,6 +360,18 @@
 <g class="cafe-tag-closed"><rect x="221" y="157" width="58" height="12" fill="#9A5A38"></rect><rect x="220" y="156" width="58" height="12" fill="#3A332C"></rect><text x="249" y="164" text-anchor="middle">Closed for today</text></g>
 </g>
 <foreignObject x="180" y="174" width="135" height="38"><button class="cafe-window" type="button" aria-haspopup="dialog" aria-label="View menu: Eric's caffeine tracker"></button></foreignObject>
+</svg>
+<svg class="cafe-tree" viewBox="0 0 70 114" shape-rendering="crispEdges" aria-hidden="true">
+  <rect x="12" y="110" width="46" height="3" fill="#C4B79E"/>
+  <g fill="#7A5A40"><rect x="31" y="62" width="8" height="50"/><rect x="27" y="107" width="16" height="5"/><rect x="23" y="64" width="8" height="3"/><rect x="39" y="60" width="9" height="3"/></g>
+  <rect x="36" y="62" width="3" height="50" fill="#5E4532"/>
+  <g class="tree-sway">
+    <g fill="#6E8257"><rect x="14" y="8" width="42" height="6"/><rect x="6" y="14" width="58" height="42"/><rect x="2" y="24" width="66" height="24"/><rect x="10" y="56" width="50" height="7"/><rect x="20" y="63" width="30" height="4"/></g>
+    <g fill="#7F9468"><rect x="16" y="10" width="34" height="6"/><rect x="8" y="16" width="48" height="30"/><rect x="4" y="26" width="52" height="16"/><rect x="14" y="46" width="36" height="7"/></g>
+    <g fill="#8C9C78"><rect x="20" y="12" width="20" height="4"/><rect x="12" y="18" width="28" height="12"/><rect x="8" y="28" width="16" height="8"/></g>
+    <g fill="#A7B39E"><rect x="18" y="18" width="8" height="3"/><rect x="12" y="28" width="6" height="3"/><rect x="44" y="22" width="4" height="2"/></g>
+    <g fill="#5E7049"><rect x="52" y="34" width="8" height="3"/><rect x="40" y="50" width="10" height="3"/><rect x="18" y="58" width="8" height="2"/></g>
+  </g>
 </svg>
 </section>
 

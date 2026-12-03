@@ -7,12 +7,16 @@
   /* Scene is 1980×314 units (x −900…1080). The café block (bamboo → lamp post)
      is x 0…480. Name + café form one composition, at most --comp wide and
      centred; the scene's sky, hills and ground run out to both screen edges. */
-  --cafe-h: 75svh;                                   /* leaves the Work card peeking above the fold */
+  --cafe-h: min(75svh, 820px);                       /* leaves the Work card peeking above the fold */
   --u: calc(var(--cafe-h) / 314);                    /* one scene unit in px */
   --cafe-w: calc(var(--u) * 480);
-  --comp: 1680px;
-  --off: max(0px, (100% - var(--comp)) / 2);         /* gap between composition and screen edge */
+
   --pad: clamp(24px, 4vw, 96px);
+  /* left edge of the Selected work column (.work padding, 1280px max) */
+  --edge: max(clamp(16px, 4vw, 64px), (100% - 1280px) / 2);
+  /* café's left (bamboo) edge: just right of the text when there is room,
+     otherwise flush with the screen's right edge (text then overlaps the bamboo) */
+  --cafe-left: min(100% - var(--cafe-w), var(--edge) + 544px);
   position: relative;
   height: var(--cafe-h);
   min-height: 420px;
@@ -26,19 +30,19 @@
   top: 0;
   height: 100%;
   width: calc(var(--u) * 1980);
-  /* put the café's right edge (x=480) on the composition's right edge */
-  right: calc(var(--off) - var(--u) * 600);
+  /* café block (x 0…480) starts at --cafe-left; scene runs 900 units left of it */
+  left: calc(var(--cafe-left) - var(--u) * 900);
   display: block;
   z-index: -1;
 }
 
 .cafe-intro {
   position: absolute;
-  /* sit right beside the café (its bamboo edge) */
-  right: calc(var(--off) + var(--cafe-w) + 24px);
+  /* lined up with the Selected work column; may overlap the café when tight */
+  left: var(--edge);
   top: 50%;
   transform: translateY(-50%);
-  width: min(520px, calc(100% - var(--off) - var(--cafe-w) - 24px - var(--pad)));
+  width: min(520px, calc(100% - 2 * var(--edge)));
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -93,16 +97,33 @@
 .cafe-shut-title { font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 8px; letter-spacing: 1px; fill: #3A332C; }
 .cafe-shut-sub   { font-family: 'DotGothic16', monospace; font-size: 4.3px; fill: #6B5E50; }
 
+/* ─── Tree in the open sky left of the text (wide screens only).
+   Same pixel scale as the scene; trunk stands on the street line (y=232,
+   32 units above the scene's bottom). ─── */
+.cafe-tree {
+  display: none;
+  position: absolute;
+  z-index: -1;
+  width: calc(var(--u) * 70);
+  height: calc(var(--u) * 114);
+  bottom: calc(var(--u) * 32);
+  left: max(8px, (var(--edge) - var(--u) * 70) / 2);
+}
+@media (min-width: 1700px) and (min-aspect-ratio: 3/2) {
+  .cafe-tree { display: block; }
+}
+.tree-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: tree-sway 4s steps(2) infinite; }
+@keyframes tree-sway { 50% { transform: translateX(1px); } }
+@media (prefers-reduced-motion: reduce) { .tree-sway { animation: none; } }
+
 /* ─── Squarer screens: café fills the width, text sits in the sky just
    above the roofline (roof ≈ 25% down the scene), lined up with the bamboo ─── */
 @media (max-aspect-ratio: 3/2) {
   .cafe-intro {
-    right: auto;
-    left: max(var(--pad), calc(100% - var(--cafe-w)));
     top: auto;
-    bottom: 76%;
+    bottom: min(76%, calc(100% - 260px));
     transform: none;
-    width: min(560px, calc(100% - 2 * var(--pad)));
+    width: min(560px, calc(100% - 2 * var(--edge)));
   }
 }
 
@@ -113,10 +134,10 @@
     position: static;
     width: auto;
     max-width: 640px;
-    padding: clamp(48px, 10vw, 96px) var(--pad) 8px;
+    padding: clamp(104px, 14vw, 128px) var(--edge) 8px;
   }
   /* show just the café block (x 0…480) at full width */
-  .cafe-art { position: relative; right: auto; z-index: auto; height: auto;
+  .cafe-art { position: relative; right: auto; left: auto; z-index: auto; height: auto;
               width: calc(100% * 1980 / 480); margin-left: calc(-100% * 900 / 480);
               overflow: hidden; }
 }
