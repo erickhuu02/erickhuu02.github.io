@@ -175,3 +175,38 @@
   .cafe-dialog { padding: 20px 16px; }
   .cafe-sub { display: none; }
 }
+
+/* ─── Caffeine commentary banner ─── */
+.cafe-foot { align-items: stretch; }
+.cafe-banner {
+  --bn-bg: #EFE8DC; --bn-fg: #2F2A25; --bn-edge: #3A332C; --bn-shadow: #CDBFA7;
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 6px 14px;
+  background: var(--bn-bg);
+  color: var(--bn-fg);
+  border: 2px solid var(--bn-edge);
+  box-shadow: 3px 3px 0 var(--bn-shadow);
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 16px;
+  line-height: 1.2;
+  transition: background-color .2s steps(2), color .2s steps(2);
+}
+.cafe-banner-icon { flex: none; width: 20px; height: 20px; fill: currentColor; }
+.cafe-banner[data-tier="low"]    { --bn-bg: #E3EAD7; --bn-shadow: #8C9C78; }
+.cafe-banner[data-tier="medium"] { --bn-bg: #F5E2B8; --bn-shadow: #C9A35E; }
+.cafe-banner[data-tier="high"]   { --bn-bg: #F4D3C2; --bn-shadow: #B8714A; }
+.cafe-banner[data-tier="over"]   { --bn-bg: #9A5A38; --bn-fg: #FBF8F2; --bn-shadow: #3A332C; }
+.cafe-banner[data-tier="high"] .cafe-banner-icon { animation: cafe-beat .9s steps(1) infinite; transform-origin: center; }
+.cafe-banner[data-tier="over"] .cafe-banner-icon { animation: cafe-ring .5s steps(1) infinite; }
+.cafe-banner[data-tier="over"] .cafe-banner-text { animation: cafe-blink 1s steps(1) infinite; }
+@keyframes cafe-beat { 0%, 60%, 100% { transform: scale(1); } 20%, 40% { transform: scale(1.2); } }
+@keyframes cafe-ring { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+@keyframes cafe-blink { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) {
+  .cafe-banner-icon, .cafe-banner-text { animation: none !important; }
+}

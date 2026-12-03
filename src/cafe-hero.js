@@ -14,6 +14,27 @@ const rows = dialog.querySelector('.cafe-rows')
 const totalEl = dialog.querySelector('.cafe-total-val')
 const bar = dialog.querySelector('.cafe-bar')
 const statusEl = dialog.querySelector('.cafe-status')
+const banner = dialog.querySelector('.cafe-banner')
+const bannerIcon = banner.querySelector('.cafe-banner-icon')
+const bannerText = banner.querySelector('.cafe-banner-text')
+
+// Fun commentary on the total. 8×8 pixel icons: '#' = filled.
+const ICONS = {
+  cup:   ['.#.#....', '#.#.....', '........', '######..', '#....###', '#....#.#', '#....###', '.####...'],
+  bolt:  ['....###.', '...###..', '..###...', '.######.', '...###..', '..###...', '.###....', '.#......'],
+  heart: ['........', '.##.##..', '#######.', '#######.', '.#####..', '..###...', '...#....', '........'],
+  phone: ['.##.....', '###.....', '###.....', '.##.....', '..##....', '...##.##', '....####', '.....##.'],
+}
+const TIERS = [
+  { max: 0,        tier: 'idle',   icon: 'cup',   text: 'Running on vibes so far.' },
+  { max: 159,      tier: 'low',    icon: 'cup',   text: 'He can have some more.' },
+  { max: 299,      tier: 'medium', icon: 'bolt',  text: 'He’s locked in today…' },
+  { max: 399,      tier: 'high',   icon: 'heart', text: 'Uh oh, his poor heart.' },
+  { max: Infinity, tier: 'over',   icon: 'phone', text: 'Someone call him!!' },
+]
+const pixelSvg = (rows) => rows.map((r, y) => [...r].map((c, x) =>
+  c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('')
+
 const counts = Object.fromEntries(DRINKS.map((d) => [d.id, 0]))
 
 for (let i = 0; i < 20; i++) bar.append(document.createElement('span'))
@@ -60,6 +81,12 @@ function render() {
     : over ? `${total - LIMIT} mg over the 400 mg daily guideline. The café is closed for today.`
     : closed ? 'Daily limit of 400 mg reached. The café is closed for today.'
     : `${LIMIT - total} mg left before the 400 mg daily guideline.`
+  const t = TIERS.find((t) => total <= t.max)
+  if (banner.dataset.tier !== t.tier || !bannerText.textContent) {
+    banner.dataset.tier = t.tier
+    bannerIcon.innerHTML = pixelSvg(ICONS[t.icon])
+    bannerText.textContent = t.text
+  }
   hero.classList.toggle('is-closed', closed)
   windowBtn.setAttribute('aria-label', closed
     ? "Café closed: daily caffeine limit reached. Open Eric's caffeine tracker"
