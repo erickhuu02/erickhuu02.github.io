@@ -36,4 +36,8 @@
 .cafe-art .fall{animation:fall 11s steps(44) infinite}.cafe-art .f2{animation-delay:-4s}.cafe-art .f3{animation-delay:-7s}.cafe-art .f4{animation-delay:-2s;animation-duration:14s}
 @keyframes spark{0%{transform:scale(0)}12%{transform:scale(.6)}24%{transform:scale(1)}36%{transform:scale(.6)}48%,100%{transform:scale(0)}}
 .cafe-art .spark{transform-box:fill-box;transform-origin:center;animation:spark 3.2s steps(1) infinite}.cafe-art .s2{animation-delay:-.8s}.cafe-art .s3{animation-delay:-1.6s}.cafe-art .s4{animation-delay:-2.4s}
-@media (prefers-reduced-motion: reduce){.cafe-art *{animation:none !important}}
+.cafe-art .car{animation:drive-r 20s linear infinite}
+.cafe-art .car-l{animation-name:drive-l;animation-duration:26s}
+@keyframes drive-r{from{transform:translateX(-1500px)}to{transform:translateX(1600px)}}
+@keyframes drive-l{from{transform:translateX(1600px)}to{transform:translateX(-1500px)}}
+@media (prefers-reduced-motion: reduce){.cafe-art *{animation:none !important}.cafe-art .cars{display:none}}
