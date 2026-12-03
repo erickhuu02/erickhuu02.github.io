@@ -4,7 +4,7 @@
    ground and canal run far past the café on the left, so the text
    sits on open sky. */
 .cafe-hero {
-  --cafe-h: calc(100svh - 60px);           /* viewport minus sticky nav */
+  --cafe-h: 100svh;
   /* scene is 420 units tall; café incl. bamboo is 480 units wide → 480/420 */
   --cafe-w: calc(var(--cafe-h) * 1.143);
   --pad: clamp(24px, 4vw, 96px);
@@ -27,10 +27,11 @@
 
 .cafe-intro {
   position: absolute;
-  left: var(--pad);
+  /* sit right beside the café (its bamboo edge), not at the far left */
+  right: calc(var(--cafe-w) + 24px);
   top: 50%;
   transform: translateY(-50%);
-  max-width: min(560px, calc(100% - var(--cafe-w) - 2 * var(--pad)));
+  width: min(520px, calc(100% - var(--cafe-w) - 24px - var(--pad)));
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -85,12 +86,25 @@
 .cafe-shut-title { font-family: 'Pixelify Sans', monospace; font-weight: 600; font-size: 8px; letter-spacing: 1px; fill: #3A332C; }
 .cafe-shut-sub   { font-family: 'DotGothic16', monospace; font-size: 4.3px; fill: #6B5E50; }
 
-/* ─── Narrow / tall screens: text above, scene below ─── */
+/* ─── Squarer screens: café fills the width, text sits in the sky just
+   above the roofline (roof ≈ 30% down the scene), lined up with the bamboo ─── */
 @media (max-aspect-ratio: 3/2) {
+  .cafe-intro {
+    right: auto;
+    left: max(var(--pad), calc(100% - var(--cafe-w)));
+    top: auto;
+    bottom: 69%;
+    transform: none;
+    width: min(560px, calc(100% - 2 * var(--pad)));
+  }
+}
+
+/* ─── Portrait / phones: text above, scene below ─── */
+@media (max-aspect-ratio: 1/1) {
   .cafe-hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
   .cafe-intro {
     position: static;
-    transform: none;
+    width: auto;
     max-width: 640px;
     padding: clamp(48px, 10vw, 96px) var(--pad) 8px;
   }

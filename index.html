@@ -34,61 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* ─── Nav ────────────────────────────────────────── */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(252, 250, 248, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .nav-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 70px;
-      height: 50px;
-      text-decoration: none;
-      color: var(--text);
-      transition: opacity 0.2s;
-    }
-    .nav-logo:hover { opacity: 0.45; }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-link {
-      text-decoration: none;
-      font-family: var(--f-body);
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 8px;
-      transition: color 0.2s;
-    }
-    .nav-link:hover { color: var(--text); }
-
-    @media (max-width: 390px) {
-      .nav-links { gap: 8px; }
-    }
-
     /* ─── Footer ─────────────────────────────────────── */
     .footer {
       background: var(--bg);
@@ -128,27 +73,6 @@
   <link rel="stylesheet" href="/src/cafe-hero.css">
 </head>
 <body>
-
-<!-- ══════════════════════════ NAV ══════════════════════════ -->
-<header class="nav">
-  <div class="nav-inner">
-    <a href="./" class="nav-logo" aria-label="Eric Khuu — Home">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="9"  cy="10" r="1" fill="currentColor"/>
-        <circle cx="15" cy="10" r="1" fill="currentColor"/>
-        <path d="M8 14.2C9.8 16.3 14.2 16.3 16 14.2"
-              stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a class="nav-link" href="./about">About</a>
-      <a class="nav-link"
-         href="https://drive.google.com/file/d/1BPns_OwFph7c6CEc6R2cO4fL7QFbhc_A/view?usp=sharing"
-         target="_blank" rel="noopener">Resume</a>
-    </nav>
-  </div>
-</header>
 
 <!-- ══════════════════════════ HERO ══════════════════════════ -->
 <section class="cafe-hero" aria-labelledby="hero-heading">
