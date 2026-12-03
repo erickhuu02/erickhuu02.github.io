@@ -38,9 +38,6 @@
 .cafe-art .spark{transform-box:fill-box;transform-origin:center;animation:spark 3.2s steps(1) infinite}.cafe-art .s2{animation-delay:-.8s}.cafe-art .s3{animation-delay:-1.6s}.cafe-art .s4{animation-delay:-2.4s}
 .cafe-art .car{animation:drive-r 20s linear infinite}
 .cafe-art .car-l{animation-name:drive-l;animation-duration:26s}
-.cafe-art .koi{animation:koi-swim 9s steps(30) infinite alternate}
-.cafe-art .koi2{animation-duration:12s;animation-delay:-5s}
-@keyframes koi-swim{0%{transform:translate(0,0)}50%{transform:translate(40px,4px)}100%{transform:translate(70px,-2px)}}
 @keyframes drive-r{from{transform:translateX(-1500px)}to{transform:translateX(1600px)}}
 @keyframes drive-l{from{transform:translateX(1600px)}to{transform:translateX(-1500px)}}
 @media (prefers-reduced-motion: reduce){.cafe-art *{animation:none !important}.cafe-art .cars{display:none}}
