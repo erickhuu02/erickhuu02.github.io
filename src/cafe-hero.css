@@ -61,11 +61,13 @@
 .cafe-tagline {
   margin: 0;
   font-family: var(--f-body);
-  font-size: clamp(13px, 1.05vw, 15px);
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 700;
   line-height: 1.6;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #3F3933;
+  color: #2A2520;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* Window button, "View menu" tag and the CLOSED shutter all live in scene units */
