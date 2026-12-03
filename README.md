@@ -17,7 +17,7 @@ npm run dev      # http://localhost:5174 with hot reload
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Homepage: nav, café hero (inline pixel SVG), tracker dialog, footer |
+| `index.html` | Homepage: café hero (inline pixel SVG), tracker dialog, Selected work section |
 | `src/cafe-hero.css` / `src/cafe-hero.js` | Hero layout and the caffeine tracker behind the café window |
 | `src/cafe-anim.css` | The pixel scene's animations |
 | `src/work.js` / `src/work.css` | "Selected work" card. Edit `PROJECTS` in `work.js` to add a case study (an `href` adds a "View case study" link) |
