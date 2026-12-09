@@ -15,6 +15,10 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         about: resolve(import.meta.dirname, 'about.html'),
+        work: resolve(import.meta.dirname, 'work.html'),
+        feastly: resolve(import.meta.dirname, 'feastly.html'),
+        consumerdirect: resolve(import.meta.dirname, 'consumerdirect.html'),
+        awsCapstone: resolve(import.meta.dirname, 'aws-capstone.html'),
       },
     },
   },

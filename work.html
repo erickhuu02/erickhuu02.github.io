@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — Eric Khuu</title>
+  <meta name="description" content="Product design case studies by Eric Khuu">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,700;1,400&family=DotGothic16&family=Pixelify+Sans:wght@400;600&family=VT323&family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── Tokens ─────────────────────────────────────── */
+    :root {
+      --bg:      #ffffff;
+      --text:    #1a1a1a;
+      --muted:   rgba(26, 26, 26, 0.5);
+      --border:  rgba(0, 0, 0, 0.1);
+      --shadow-card: 0 0 2px 1px rgba(0, 0, 0, 0.25);
+      --f-display: 'Archivo', sans-serif;
+      --f-body:    'Lato', sans-serif;
+      --ease-out: cubic-bezier(0.44, 0, 0.56, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--f-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+  </style>
+  <link rel="stylesheet" href="/src/nav.css">
+  <link rel="stylesheet" href="/src/work-page.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="nav-logo" href="./">Eric Khuu</a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="./work.html" aria-current="page">Work</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="https://drive.google.com/file/d/1BPns_OwFph7c6CEc6R2cO4fL7QFbhc_A/view?usp=sharing" target="_blank" rel="noopener">Resume<span class="nav-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="work-page">
+  <h1 class="sr-only">Selected work</h1>
+  <ul class="case-grid" aria-label="Case studies"></ul>
+</main>
+
+<script type="module" src="/src/work-page.js"></script>
+</body>
+</html>

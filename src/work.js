@@ -1,77 +1,6 @@
 // "Work" card: a project list on the left, a dot-matrix preview on the right.
-// Edit PROJECTS to add or change case studies. `href` turns the preview into a link.
-const PROJECTS = [
-  {
-    id: 'consumerdirect',
-    title: 'ConsumerDirect',
-    blurb: 'Improving customer experiences at ConsumerDirect',
-    meta: 'Product Design · Internship · B2C',
-    tint: '#2B3270',
-    video: 'media/consumerdirect.mp4',
-    videoBg: '#E0E2EA',   // video's own edge colour, fills the letterbox
-    icon: [
-      '.....######.....',
-      '....########....',
-      '...##......##...',
-      '...##......##...',
-      '...##......##...',
-      '..############..',
-      '..############..',
-      '..#####..#####..',
-      '..####....####..',
-      '..#####..#####..',
-      '..#####..#####..',
-      '..############..',
-      '..############..',
-    ],
-  },
-  {
-    id: 'feastly',
-    title: 'Feastly',
-    blurb: 'A dinner planning experience without the mess',
-    meta: 'Mobile · Case Study',
-    tint: '#7A4A2A',
-    video: 'media/feastly.mp4',
-    videoBg: '#FAFAFA',   // video's own edge colour, fills the letterbox
-    icon: [
-      '....#..#..#.....',
-      '...#..#..#......',
-      '....#..#..#.....',
-      '................',
-      '################',
-      '################',
-      '.##############.',
-      '..############..',
-      '...##########...',
-      '.....######.....',
-      '....########....',
-    ],
-  },
-  {
-    id: 'aws-capstone',
-    title: 'AWS Capstone',
-    blurb: 'Taking AI-built apps live on AWS without cloud experience',
-    meta: 'Product Design · AI Cloud Deployment · Graduate Capstone',
-    tint: '#3A4A5C',
-    video: 'media/aws-capstone.mp4',
-    videoBg: '#040D1A',   // video's own edge colour, fills the letterbox
-    icon: [
-      '......####......',
-      '....########....',
-      '...##########...',
-      '.##############.',
-      '################',
-      '################',
-      '.##############.',
-      '................',
-      '.......##.......',
-      '......####......',
-      '.....######.....',
-      '.......##.......',
-      '.......##.......',
-    ],
-  },
-]
+// Edit src/projects.js to add or change case studies.
+import { PROJECTS } from './projects.js'
 
 const CYCLE_MS = 7000
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -140,7 +69,7 @@ function select(i, user = false) {
   stage.innerHTML = (p.video
     ? `<video class="work-video" src="${import.meta.env.BASE_URL}${p.video}" muted loop playsinline ${reduceMotion ? 'controls' : 'autoplay'} preload="metadata" aria-label="${p.title} case study preview"></video>`
     : dotIcon(p.icon) + `<span class="work-soon">case study coming soon</span>`)
-  if (p.href) stage.innerHTML += `<a class="work-cta" href="${p.href}">View case study <span aria-hidden="true">→</span></a>`
+  if (p.href) stage.innerHTML += `<a class="work-cta" href="${p.href}" aria-label="View ${p.title} case study"><span class="work-cta-chip">View case study <span aria-hidden="true">→</span></span></a>`
   if (!user) restartProgress()
 }
 

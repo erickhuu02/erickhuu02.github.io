@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feastly — Eric Khuu</title>
+  <meta name="description" content="Feastly: helping friends turn the intention to eat together into concrete dinner plans. A UX case study by Eric Khuu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600&family=VT323&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/nav.css">
+  <link rel="stylesheet" href="/src/case-study.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="nav-logo" href="./">Eric Khuu</a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="./work.html" aria-current="true">Work</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="https://drive.google.com/file/d/1BPns_OwFph7c6CEc6R2cO4fL7QFbhc_A/view?usp=sharing" target="_blank" rel="noopener">Resume<span class="nav-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="cs">
+
+  <!-- ─── Intro ─── -->
+  <header class="cs-hero">
+    <a class="cs-back" href="./work.html"><svg class="cs-back-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M12 7H2.5M6.5 3 2.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All work</a>
+    <h1>Feastly</h1>
+    <p class="cs-lede">A dinner planning experience without the mess</p>
+    <dl class="cs-facts">
+      <div><dt>My role</dt><dd>UX Design, UX Research</dd></div>
+      <div><dt>Timeline</dt><dd>4 weeks</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Claude Code</dd></div>
+      <div><dt>Platform</dt><dd>iOS app</dd></div>
+    </dl>
+  </header>
+
+  <figure class="cs-window cs-cover">
+    <div class="cs-window-bar"><span>feastly.mp4</span><span class="cs-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <video src="/media/feastly.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Feastly app walkthrough"></video>
+  </figure>
+
+  <div class="cs-layout">
+    <nav class="cs-toc" aria-label="On this page">
+      <p class="cs-toc-title">On this page</p>
+      <ol>
+        <li><a href="#context">Context</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#insights">Key insights</a></li>
+        <li><a href="#ideation">Ideation</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#prototyping">Prototyping with AI</a></li>
+      </ol>
+    </nav>
+
+    <div class="cs-body">
+
+      <!-- ─── Context ─── -->
+      <section id="context" class="cs-section">
+        <p class="cs-eyebrow">Context</p>
+        <h2>A familiar promise that rarely becomes a plan</h2>
+        <p>“We should get dinner soon” is a familiar promise among friends, and one that rarely becomes a plan. Coordinating a single dinner means aligning busy schedules, picking a spot that works, accommodating different budgets and dietary needs, and holding it together in a group chat where the important details scroll away.</p>
+        <p>The effort usually outlives the intention, and the result is a group of people who genuinely want to see each other, and don’t.</p>
+        <aside class="cs-challenge">
+          <p class="cs-challenge-label">Design challenge</p>
+          <p class="cs-challenge-q">How might we help a group of friends turn the intention to eat together into a decision with concrete plans?</p>
+        </aside>
+      </section>
+
+      <!-- ─── Research ─── -->
+      <section id="research" class="cs-section">
+        <p class="cs-eyebrow">Research</p>
+        <h2>Starting with housemates</h2>
+        <p>Co-living groups already share a kitchen, a location, and constant opportunities to eat together. I surveyed 28 young adults living in shared homes across the U.S. to explore habits, pain points, and emotional needs around communal meals.</p>
+        <div class="cs-lead-stat">
+          <strong>82%</strong>
+          <span>wish they had more shared meals.</span>
+        </div>
+        <h3 class="cs-bars-label">What gets in the way</h3>
+        <ul class="cs-bars">
+          <li><strong>71%</strong><span class="cs-bar-text">rely on group chats to coordinate meals, but plans get lost as conversations shift before anything is decided</span></li>
+          <li><strong>68%</strong><span class="cs-bar-text">rarely eat with housemates due to timing conflicts</span></li>
+          <li><strong>29%</strong><span class="cs-bar-text">say differing food preferences stop them from eating together</span></li>
+          <li><strong>25%</strong><span class="cs-bar-text">say planning falls on one person, and doing it every time gets tiring</span></li>
+        </ul>
+      </section>
+
+      <!-- ─── Insights ─── -->
+      <section id="insights" class="cs-section">
+        <p class="cs-eyebrow">Key insights</p>
+        <h2>The group didn’t lack interest. It lacked a way to decide.</h2>
+        <ol class="cs-insights">
+          <li>
+            <h3>Group chats create conversation, not commitment</h3>
+            <p>Most users already had a place to talk, but not a clear system for deciding. Plans scattered across messages, making it hard to know who was joining, what was chosen, or whether the plan was final.</p>
+          </li>
+          <li>
+            <h3>Users wanted connection, not more coordination work</h3>
+            <p>Respondents valued shared meals, but the effort of planning often outweighed the benefit. The opportunity: reduce the planning burden while preserving the social value of eating together.</p>
+          </li>
+          <li>
+            <h3>Preferences without turning dinner into a debate</h3>
+            <p>Food preferences were a barrier, but more negotiation tools would make planning feel heavier. The solution needed to support preferences without endless back-and-forth.</p>
+          </li>
+          <li>
+            <h3>The planner burns out</h3>
+            <p>Group meals usually happened because one person picked a time, chased replies and found a place. Eight respondents raised this on their own, describing the role as tiring enough that they’d stopped doing it.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ─── Ideation ─── -->
+      <section id="ideation" class="cs-section">
+        <p class="cs-eyebrow">Ideation</p>
+
+        <h2>Replacing the group chat</h2>
+        <p>My first concept borrowed a behavior from BeReal: one low-pressure prompt, sent at the same time every day to everyone in the house. Answers landed in one place instead of scattering across a chat, and Feastly turned them into a proposed plan, so no one had to be the planner. Each person only had to engage once a day, and their timing and food preferences would not get lost in conversation.</p>
+        <figure class="cs-figure cs-wide">
+          <img src="https://framerusercontent.com/images/dCF2CoDgaGxr3QqfyxLHuMR7NoA.png" alt="Early Feastly concept screens" loading="lazy">
+        </figure>
+
+        <h3 class="cs-sub">Ending the meal with a photo</h3>
+        <p>To help the night turn into a positive shared memory, the group is prompted to take a photo at the end of dinner. Choosing to photograph a positive experience increases people’s engagement with it and their enjoyment of it (Diehl, Zauberman &amp; Barasch, 2016). Photos are saved to a shared space where the group can look back on past dinners together.</p>
+        <div class="cs-phones">
+          <img src="https://framerusercontent.com/images/ls7zgmM0sdhxaXi8VwxIk6nZ5v0.png" alt="Dinner photo flow, screen 1" loading="lazy">
+          <img src="https://framerusercontent.com/images/GETib1AckiyH1jGvmihsSAYBySg.png" alt="Dinner photo flow, screen 2" loading="lazy">
+          <img src="https://framerusercontent.com/images/4uOA6I806cdBbSpuZb7PhucU.png" alt="Dinner photo flow, screen 3" loading="lazy">
+        </div>
+
+        <h3 class="cs-sub">Expanding from housemates to friends anywhere</h3>
+        <p>Coordination was the main point of friction, so this was an app even people who don’t live together could use. Friends scattered across a city share the same desire to connect and face the same barriers. Instead of designing around one type of group, I expanded the scope so each group decides how often it wants to eat together.</p>
+        <div class="cs-phones cs-compare">
+          <figure><img src="https://framerusercontent.com/images/2gpdUptCAfDUZp3do8QhFByKU.png" alt="Where to eat question, earlier version" loading="lazy"><figcaption>Before</figcaption></figure>
+          <span class="cs-arrow" aria-hidden="true">→</span>
+          <figure><img src="https://framerusercontent.com/images/bfnDDSgFWyG2dA7OQjjRPUbg170.png" alt="Where to eat question, revised for friends who don't live together" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- ─── Solution ─── -->
+      <section id="solution" class="cs-section">
+        <p class="cs-eyebrow">Solution</p>
+        <h2>Introducing Feastly</h2>
+        <div class="cs-intro-split">
+          <div>
+            <p>Feastly does the planning so the group doesn’t have to. It asks on the group’s own schedule, collects a few quick answers, and proposes one plan that shows its reasoning. Everyone still decides for themselves.</p>
+            <p>The prototype below plays the full flow, followed by a breakdown of each screen.</p>
+          </div>
+          <figure class="cs-window cs-phone-video">
+            <div class="cs-window-bar"><span>full flow</span><span class="cs-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+            <div class="flow" data-flow role="img" aria-label="Feastly full flow walkthrough: a housemate taps Count me in, answers the time, place, budget and cuisine questions, accepts the proposed plan, suggests another spot, and adds a dinner photo">
+              <div class="flow-stage"></div>
+              <button class="flow-toggle" type="button" aria-label="Pause walkthrough" data-state="playing"></button>
+            </div>
+          </figure>
+        </div>
+
+        <article class="cs-feature">
+          <h3>Feastly initiates the plan</h3>
+          <p>Someone usually has to be the one who asks. In Feastly, the cadence the group chose does the asking. On the agreed night, everyone gets the same question at once: <em>Dinner together?</em> Nobody has to start it, and the intention becomes an invitation everyone can answer with one tap.</p>
+          <div class="cs-phones">
+            <img src="https://framerusercontent.com/images/jll4cCxtbC4ztjLLReGOAI24l0.png" alt="Dinner together? invitation sent to the whole group" loading="lazy">
+          </div>
+        </article>
+
+        <article class="cs-feature">
+          <h3>Four quick questions replace the back-and-forth</h3>
+          <p>Instead of a long thread, each person answers four questions (time, place, budget, cuisine), one per screen. The inputs keep preferences quiet so they don’t become a debate. Time is multi-select to maximize overlap. Budget works as a ceiling: Feastly won’t suggest anything above the group’s lowest budget, so nobody has to explain what they can afford.</p>
+          <div class="cs-phones cs-four">
+            <img src="https://framerusercontent.com/images/dttc6RD0KYCyojUDCDHjElS9BjE.png" alt="Question 1: How would you like to eat?" loading="lazy">
+            <img src="https://framerusercontent.com/images/2niy4rtUE8ADRuYXOJvQArgMSk.png" alt="Question 2: What times work for you?" loading="lazy">
+            <img src="https://framerusercontent.com/images/9aGPlh9BSppgaixLIuLMm1zxR8c.png" alt="Question 3: What are you up for spending?" loading="lazy">
+            <img src="https://framerusercontent.com/images/sxVKVN5vUQkfvAu9HSc7IoJ6kDI.png" alt="Question 4: What are you in the mood for?" loading="lazy">
+          </div>
+        </article>
+
+        <article class="cs-feature">
+          <h3>Feastly chases the replies and proposes one plan</h3>
+          <p>The home card shows who’s in and who hasn’t answered, and Feastly sends the nudges. Once everyone has answered, it finds the overlap and proposes a single plan, showing the tradeoff (Maya can’t make 7:00 PM). Saying yes stays a separate, deliberate tap.</p>
+          <div class="cs-phones">
+            <img src="https://framerusercontent.com/images/9eDLtTtDIHNabZTg1J1UYyjM.png" alt="Home card with replies" loading="lazy">
+            <img src="https://framerusercontent.com/images/7Ngj3QsISmKs5ZyWDw0qC9FGnM.png" alt="Proposed plan" loading="lazy">
+          </div>
+        </article>
+
+        <article class="cs-feature">
+          <h3>The plan holds, and it lives in one place</h3>
+          <p>Anyone can suggest a different time or spot, but nothing changes unless the group agrees, so a disagreement adjusts the plan instead of reopening it. The confirmed plan (time, spot, cost, who’s coming, directions) sits on one screen, so nobody scrolls back through the chat.</p>
+          <div class="cs-phones cs-four">
+            <img src="https://framerusercontent.com/images/uSnD5FEA5LRiUEp2vfvNSOyVwRU.png" alt="Suggesting a different time: What time would work?" loading="lazy">
+            <img src="https://framerusercontent.com/images/mrL64ZoLg9MX5FQJtN64Jusqic.png" alt="Suggest another spot from a list" loading="lazy">
+            <img src="https://framerusercontent.com/images/XOwDCBLagxoHJTnHQyHEPCKdJY.png" alt="Suggestion sent; the plan only changes if most of the group agrees" loading="lazy">
+            <img src="https://framerusercontent.com/images/3ghGEz2rZ1ENumvyYFVORJK4wU.png" alt="You're in: suggesting a spot by typing its name" loading="lazy">
+          </div>
+        </article>
+
+        <article class="cs-feature">
+          <h3>Shared photos give the group a reason to say yes next time</h3>
+          <p>After dinner, a photo goes into the group’s Memories on the home screen. A record of dinners that actually happened makes the next invitation easier to accept.</p>
+          <div class="cs-phones">
+            <img src="https://framerusercontent.com/images/52DLCBVrNtPKxiHpM5xO4XNojoQ.png" alt="Dinner photo, screen 1" loading="lazy">
+            <img src="https://framerusercontent.com/images/CT2kL5KFKLWfF32oXb6NTGuFE.png" alt="Dinner photo, screen 2" loading="lazy">
+          </div>
+        </article>
+      </section>
+
+      <!-- ─── Prototyping with AI ─── -->
+      <section id="prototyping" class="cs-section">
+        <p class="cs-eyebrow">Process</p>
+        <h2>Prototyping with AI</h2>
+        <p>I designed every screen in Figma, then connected Figma to Claude Code and had it build a working, clickable prototype for me. It read the frames and the position of every button, exported the screens, and turned them into a small web app: each button is a real tap target, choices toggle on and off, Next only unlocks once something is picked, and every path leads to the right screen. I stayed in the designer’s seat. I described how the flow should behave in plain language (what each tap does, which screen comes next, what happens when you go back), tested it myself, and asked for changes the same way.</p>
+
+        <h3 class="cs-sub">Where Figma prototyping falls short</h3>
+        <div class="cs-proto-compare">
+          <div class="cs-proto-card">
+            <p class="cs-proto-label">Prototyping in Figma</p>
+            <ul>
+              <li>Every state needs its own frame. Selecting three time slots means three more near-identical copies of the screen.</li>
+              <li>Every tap is a connection drawn by hand, and a single wrong link breaks the flow.</li>
+              <li>It can’t remember choices, so a Next button that unlocks only after an answer means wiring up variables and extra variants.</li>
+              <li>The prototype stays inside Figma, so it can’t live on a page like this one.</li>
+            </ul>
+          </div>
+          <div class="cs-proto-card">
+            <p class="cs-proto-label">Prototyping with Claude Code</p>
+            <ul>
+              <li>Selected states are drawn on top of one screen, so one frame covers every combination of choices.</li>
+              <li>The flow is described once in plain language. Changing what a button does is a one-line request, not a rewiring session.</li>
+              <li>It behaves like an app: it remembers answers, enforces required choices, and the back button works.</li>
+              <li>It runs right on this page, built from the real Figma exports, so it stays sharp at any size.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ─── End ─── -->
+  <footer class="cs-end">
+    <p class="cs-end-thanks">Thank you for reading!</p>
+    <div class="cs-next">
+      <a href="./consumerdirect.html"><svg class="cs-next-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M12 7H2.5M6.5 3 2.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-num">01</span> ConsumerDirect</a>
+      <a href="./aws-capstone.html"><span class="cs-num">03</span> AWS Capstone <svg class="cs-next-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h9.5M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </footer>
+</main>
+
+<script type="module" src="/src/case-study.js"></script>
+<script type="module" src="/src/flow-player.js"></script>
+</body>
+</html>

@@ -53,7 +53,7 @@
     left: var(--edge);
     top: var(--mid);
     transform: translateY(-50%);
-    width: min(560px, 100vw - var(--edge-v) - var(--gut) - var(--card-w) - 48px);
+    width: min(760px, 100vw - var(--edge-v) - var(--gut) - var(--card-w) - 48px);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -80,8 +80,12 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-width: 640px;
+    max-width: 920px;
     padding: clamp(104px, 14vw, 128px) var(--edge) 8px;
+    /* smaller windows: name and tagline centred over the café */
+    margin: 0 auto;
+    align-items: center;
+    text-align: center;
   }
   /* café block (x 0…480) centred, at most 760px wide; scenery fills the sides */
   .cafe-art {
@@ -97,33 +101,28 @@
   .work-card { max-width: 760px; margin: 0 auto; }
 }
 
-/* sun sits in the top-left corner of the sky, under the nav */
+/* sun sits in the top-right corner of the sky, under the nav */
 .cafe-sun {
   position: absolute;
   z-index: 0;
-  left: var(--edge);
+  right: var(--edge);
   top: clamp(88px, 11svh, 120px);
   width: clamp(56px, 5vw, 96px);
   height: auto;
   pointer-events: none;
 }
-
-.cafe-name {
-  margin: 0;
-  font-family: 'VT323', monospace;
-  font-weight: 400;
-  font-size: clamp(56px, 5vw, 88px);
-  line-height: 0.9;
-  letter-spacing: 0.01em;
-  color: #3A332C;
+/* wide layout: the card fills the right side, so the sun rises from behind
+   its top-right corner (the card comes later in the page, so it paints on top) */
+@media (min-aspect-ratio: 3/2) and (min-width: 1000px) {
+  .cafe-sun { right: calc(var(--gut) + 32px); top: calc(var(--top) - clamp(56px, 5vw, 96px) * 0.74); }
 }
 
 .cafe-tagline {
   margin: 0;
   font-family: var(--f-body);
-  font-size: clamp(14px, 1.1vw, 16px);
+  font-size: clamp(15px, max(1.7vw, min(5vw, 18px)), 26px);   /* shrinks a little on very narrow phones so "Currently @ConsumerDirect" fits */
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.45;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #2A2520;
@@ -270,3 +269,5 @@
 @media (prefers-reduced-motion: reduce) {
   .cafe-banner-icon, .cafe-banner-text { animation: none !important; }
 }
+
+.cafe-tagline .nowrap { display: block; margin-top: .45em; white-space: nowrap; font-weight: 400; color: #4A423A; }   /* its own line, a little apart from the description */
