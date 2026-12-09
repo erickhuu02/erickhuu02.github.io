@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConsumerDirect — Eric Khuu</title>
+  <meta name="description" content="ConsumerDirect: redesigning SmartCredit’s cancellation flow from five screens to two. A UX case study by Eric Khuu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600&family=VT323&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+  <script type="module" crossorigin src="/assets/case-study-DQKfnOy1.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/case-study-CfBg4hoX.css">
+  <link rel="stylesheet" crossorigin href="/assets/nav-D4kDo8cX.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="nav-logo" href="./">Eric Khuu</a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="./work.html" aria-current="true">Work</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="https://drive.google.com/file/d/1BPns_OwFph7c6CEc6R2cO4fL7QFbhc_A/view?usp=sharing" target="_blank" rel="noopener">Resume<span class="nav-ext" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="cs">
+
+  <!-- ─── Intro ─── -->
+  <header class="cs-hero">
+    <a class="cs-back" href="./work.html"><svg class="cs-back-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M12 7H2.5M6.5 3 2.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All work</a>
+    <h1>ConsumerDirect</h1>
+    <p class="cs-lede">Redesigning SmartCredit’s cancellation flow</p>
+    <dl class="cs-facts">
+      <div><dt>My role</dt><dd>UI/UX Design Intern</dd></div>
+      <div><dt>Team</dt><dd>2 Product Designers, Product Lead, 5+ Developers</dd></div>
+      <div><dt>Timeline</dt><dd>June – September 2026</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Claude Code</dd></div>
+    </dl>
+  </header>
+
+  <figure class="cs-window cs-cover">
+    <div class="cs-window-bar"><span>consumerdirect.mp4</span><span class="cs-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    <video src="/media/consumerdirect.mp4" autoplay muted loop playsinline preload="metadata" aria-label="SmartCredit cancellation flow redesign"></video>
+  </figure>
+
+  <div class="cs-layout">
+    <nav class="cs-toc" aria-label="On this page">
+      <p class="cs-toc-title">On this page</p>
+      <ol>
+        <li><a href="#context">Context</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#original">Original flow</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#outcome">Outcome</a></li>
+      </ol>
+    </nav>
+
+    <div class="cs-body">
+
+      <!-- ─── Context ─── -->
+      <section id="context" class="cs-section">
+        <p class="cs-eyebrow">The company</p>
+        <h2>Helping people take charge of their credit</h2>
+        <p>ConsumerDirect is a fintech company that builds tools to help people take charge of their credit, finances, and privacy. Its flagship product, SmartCredit, is a paid membership that helps members understand what drives their credit score and act on it, with credit monitoring and tools like ScoreBuilder and Money Manager.</p>
+        <p>I worked alongside other designers, a product lead, developers, and stakeholders on SmartCredit’s membership experience.</p>
+      </section>
+
+      <!-- ─── Problem ─── -->
+      <section id="problem" class="cs-section">
+        <p class="cs-eyebrow">The problem</p>
+        <h2>SmartCredit’s cancellation flow needed fewer screens</h2>
+        <p>Canceling a SmartCredit membership took up to 5 screens across 3 branching paths, at a time when FTC click-to-cancel guidance pushes for a simpler exit. The goal was fewer screens without losing the parts that actually kept members. I also gave the screens a visual overhaul to match SmartCredit’s current design direction.</p>
+        <ul class="cs-cards cs-cards-2">
+          <li>
+            <p class="cs-card-label">Who it’s for</p>
+            <h3>Paid members on their way out</h3>
+            <p>SmartCredit subscribers who have already decided to cancel and are trying to end their subscription. They need a shorter way to cancel.</p>
+          </li>
+          <li>
+            <p class="cs-card-label">Business goal</p>
+            <h3>Keep paid members</h3>
+            <p>Keep as many paid members as possible, while keeping cancellation simple enough to meet click-to-cancel guidance.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ─── Original flow ─── -->
+      <section id="original" class="cs-section">
+        <p class="cs-eyebrow">Original flow</p>
+        <h2>In the original flow, one early choice decided what members saw</h2>
+        <p>Members had to pick a reason for leaving before anything else, and that one tap decided which screens followed. Only “Technical issues” led to customer support. Every other reason led to the personalized action list instead, and “Too expensive” skipped both and went straight to the offer.</p>
+        <p>Members couldn’t predict where a choice would take them, and the two things that kept members most were each hidden from anyone who took a different path.</p>
+        <figure class="cs-figure cs-wide">
+          <svg class="cd-flow" viewBox="0 0 1000 380" role="img" aria-labelledby="cd-flow-title">
+            <title id="cd-flow-title">Original flow, simplified: the reason a member picks first sends them down one of three paths. Only the technical-issues path shows support, only the other-reasons path shows the action list, and too expensive skips both. All three then merge into the offer and two confirmation screens.</title>
+            <defs><marker id="cd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9A9B3"/></marker></defs>
+            <g class="cd-lines" marker-end="url(#cd-arrow)"><path d="M130 190H152"/><path d="M272 190C306 190 306 70 340 70"/><path d="M470 70C506 70 506 190 538 190"/><path d="M272 190C306 190 306 190 340 190"/><path d="M470 190C506 190 506 190 538 190"/><path d="M272 190C306 190 306 310 340 310"/><path d="M470 310C506 310 506 190 538 190"/><path d="M660 190H698"/><path d="M820 190H858"/></g>
+            <g class="cd-pill"><rect x="0" y="172" width="130" height="36" rx="18"/><text x="65.0" y="195">Close account</text></g>
+            <g class="cd-node"><rect x="152" y="166" width="120" height="48" rx="10"/><text x="212.0" y="187" class="t">Pick a reason</text><text x="212.0" y="204" class="s">required first</text></g>
+            <g class="cd-node cd-key"><rect x="340" y="46" width="130" height="48" rx="10"/><text x="405.0" y="67" class="t">Support</text><text x="405.0" y="84" class="s">“Technical issues”</text></g>
+            <g class="cd-node cd-key"><rect x="340" y="166" width="130" height="48" rx="10"/><text x="405.0" y="187" class="t">Action list</text><text x="405.0" y="204" class="s">any other reason</text></g>
+            <g class="cd-node cd-ghost"><rect x="340" y="286" width="130" height="48" rx="10"/><text x="405.0" y="307" class="t">Skipped</text><text x="405.0" y="324" class="s">“Too expensive”</text></g>
+            <g class="cd-node"><rect x="538" y="166" width="122" height="48" rx="10"/><text x="599.0" y="187" class="t">Last-chance offer</text><text x="599.0" y="204" class="s">if partner allows</text></g>
+            <g class="cd-node"><rect x="698" y="166" width="122" height="48" rx="10"/><text x="759.0" y="187" class="t">Confirm ×2</text><text x="759.0" y="204" class="s">closure, features lost</text></g>
+            <g class="cd-pill"><rect x="858" y="172" width="142" height="36" rx="18"/><text x="929.0" y="195">Cancelled</text></g>
+            <g class="cd-legend"><rect x="0" y="352" width="22" height="16" rx="4"/><text x="32" y="365">Kept the most members, but each one only appeared on a single path</text></g>
+          </svg>
+          <figcaption>Original flow, simplified</figcaption>
+        </figure>
+        <figure class="cs-figure cs-wide cs-stack cs-shots">
+          <img src="https://framerusercontent.com/images/l2i0Zw1SOwuheTOZq5jsAjsAb8c.png" alt="Original cancellation screens, part 1" loading="lazy">
+          <img src="https://framerusercontent.com/images/zMvVZhpR7VGlMmy2Qarz5jtv28.png" alt="Original cancellation screens, part 2" loading="lazy">
+          <figcaption>Original cancellation screens</figcaption>
+        </figure>
+      </section>
+
+      <!-- ─── Research ─── -->
+      <section id="research" class="cs-section">
+        <p class="cs-eyebrow">Research</p>
+        <h2>Using retention data to decide what stays</h2>
+        <p>Before cutting screens, I looked at internal retention data to see which parts of the flow actually kept members. Those parts stayed, and the parts with the least effect on retention were removed.</p>
+        <ul class="cs-cards cs-cards-3">
+          <li>
+            <p class="cs-card-label">Most saves</p>
+            <h3>Personalized action list</h3>
+            <p>Led to the most saves of anything in the flow.</p>
+          </li>
+          <li>
+            <p class="cs-card-label">Top action</p>
+            <h3>Points still available</h3>
+            <p>Showing how many points a member’s score could still gain had the highest retention within the list.</p>
+          </li>
+          <li>
+            <p class="cs-card-label">Support</p>
+            <h3>Customer support</h3>
+            <p>Members who called in were more likely to keep their membership.</p>
+          </li>
+        </ul>
+
+        <h3 class="cs-sub">Why every member should see the same screens</h3>
+        <p>Nothing about a member’s reason for leaving meant the action list or support wouldn’t help them. Choosing “Technical issues” didn’t make the action list less useful, and other reasons didn’t make support irrelevant.</p>
+        <p>Removing that dependency means every member sees the options most likely to keep them, in the order data showed works best, and the path to cancel is the same two predictable screens for everyone.</p>
+      </section>
+
+      <!-- ─── Solution ─── -->
+      <section id="solution" class="cs-section">
+        <p class="cs-eyebrow">Solution</p>
+        <h2>The final flow: two screens for every member</h2>
+        <p>Every member sees their personalized action list and support first, then an optional reason for leaving. Keep My Account is available at both steps.</p>
+        <figure class="cs-figure cs-wide">
+          <svg class="cd-flow" viewBox="0 0 1000 310" role="img" aria-labelledby="cd-flow-new-title">
+            <title id="cd-flow-new-title">Final flow, simplified: every member sees the same two screens. Screen 1 shows the personalized action list and support. Screen 2 asks for an optional reason. Members can keep their account from either screen.</title>
+            <defs><marker id="cd-arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#A9A9B3"/></marker></defs>
+            <g class="cd-lines" marker-end="url(#cd-arrow2)"><path d="M130 200H188"/><path d="M420 200H498"/><path d="M730 200H808"/><path d="M305.0 176V80"/><path d="M615.0 176V80"/></g>
+            <g class="cd-pill"><rect x="0" y="182" width="130" height="36" rx="18"/><text x="65.0" y="205">Close account</text></g>
+            <g class="cd-node cd-key"><rect x="190" y="176" width="230" height="48" rx="10"/><text x="305.0" y="197" class="t">Action list + support</text><text x="305.0" y="214" class="s">Screen 1 · every member</text></g>
+            <g class="cd-node"><rect x="500" y="176" width="230" height="48" rx="10"/><text x="615.0" y="197" class="t">Optional reason</text><text x="615.0" y="214" class="s">Screen 2 · support banner, plan offer</text></g>
+            <g class="cd-pill"><rect x="810" y="182" width="150" height="36" rx="18"/><text x="885.0" y="205">Cancelled</text></g>
+            <g class="cd-pill cd-pill-light"><rect x="225.0" y="42" width="160" height="36" rx="18"/><text x="305.0" y="65">Keeps account</text></g>
+            <g class="cd-pill cd-pill-light"><rect x="535.0" y="42" width="160" height="36" rx="18"/><text x="615.0" y="65">Keeps account</text></g>
+            <g class="cd-legend"><rect x="0" y="282" width="22" height="16" rx="4"/><text x="32" y="295">Kept the most members, now shown to every member first</text></g>
+          </svg>
+          <figcaption>Final flow, simplified</figcaption>
+        </figure>
+
+        <article class="cs-feature">
+          <h3>Screen 1: the personalized action list and support come first</h3>
+          <p>The action list leads the screen, with the highest-impact actions, like points still available, ranked first. The support card sits right below it for every member, instead of only for members who picked “Technical issues”.</p>
+          <figure class="cs-figure cs-wide cs-shots">
+            <img src="https://framerusercontent.com/images/a2P22mpToaBG0TjSxoXAkAlN8QQ.png" alt="Screen 1: personalized action list with the support card below it" loading="lazy">
+          </figure>
+        </article>
+
+        <article class="cs-feature">
+          <h3>Screen 2: asking why they’re leaving last</h3>
+          <p>Asking for a reason up front made members commit to leaving before they’d seen what they would lose. The reason now comes last and is optional. Picking “Technical issues” shows an inline support banner, and members whose subscribing partner offers a plan option see it beside the reason, whatever they chose.</p>
+          <figure class="cs-figure cs-wide cs-stack cs-shots">
+            <img src="https://framerusercontent.com/images/rTRqmX0u3cktmzmwsSYSo6CaTUY.png" alt="Screen 2: optional reason for leaving" loading="lazy">
+            <img src="https://framerusercontent.com/images/y0C7A4sewdXtQwRRUeawZEpamY.png" alt="Screen 2 with the inline support banner and plan option" loading="lazy">
+          </figure>
+        </article>
+      </section>
+
+      <!-- ─── Outcome ─── -->
+      <section id="outcome" class="cs-section">
+        <p class="cs-eyebrow">Outcome</p>
+        <h2>Shipped</h2>
+        <div class="cs-lead-stat">
+          <strong>5 → 2</strong>
+          <span>steps to cancel</span>
+        </div>
+        <p>The new screens are currently in production. Success will be measured by observing more members keep their account or switch plans instead of canceling their membership.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ─── End ─── -->
+  <footer class="cs-end">
+    <p class="cs-end-thanks">Thank you for reading!</p>
+    <div class="cs-next">
+      <a href="./feastly.html"><svg class="cs-next-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M12 7H2.5M6.5 3 2.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-num">02</span> Feastly</a>
+      <a href="./aws-capstone.html"><span class="cs-num">03</span> AWS Capstone <svg class="cs-next-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h9.5M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </footer>
+</main>
+
+</body>
+</html>
