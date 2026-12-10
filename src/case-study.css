@@ -51,11 +51,21 @@ img, video { display: block; max-width: 100%; }
 /* ─── Two-column layout: sticky contents + body ─── */
 .cs-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
 .cs-toc { position: sticky; top: 104px; align-self: start; }
-.cs-toc-title { font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
-.cs-toc ol { list-style: none; border-left: 2px solid var(--line); }
-.cs-toc a { display: block; margin-left: -2px; padding: 6px 0 6px 14px; border-left: 2px solid transparent; color: var(--ink-2); text-decoration: none; font-size: 15px; }
+.cs-toc ol { list-style: none; }
+/* Game-menu cursor: a pixel arrow sits left of the current section and bobs in two steps. */
+.cs-toc a { position: relative; display: block; padding: 6px 0 6px 22px; color: var(--ink-2); text-decoration: none; font-size: 15px; }
+.cs-toc a::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 14px; margin-top: -7px;
+  background: var(--accent); opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
 .cs-toc a:hover { color: var(--ink); }
-.cs-toc a.is-current { color: var(--ink); font-weight: 700; border-left-color: var(--accent); }
+.cs-toc a:hover::before { opacity: .35; }
+.cs-toc a.is-current { color: var(--ink); font-weight: 700; }
+.cs-toc a.is-current::before { opacity: 1; animation: cs-toc-bob .8s steps(1, end) infinite; }
+@keyframes cs-toc-bob { 0% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .cs-toc a.is-current::before { animation: none; } }
 @media (max-width: 1000px) {
   .cs-layout { grid-template-columns: 1fr; }
   .cs-toc { display: none; }
@@ -123,7 +133,7 @@ img, video { display: block; max-width: 100%; }
 .cs-end-thanks { font-family: var(--f-pixel); font-size: clamp(40px, 5vw, 64px); line-height: 1; color: var(--frame); margin-bottom: 28px; }
 .cs-next { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .cs-next a { padding: 14px 20px; background: #fff; border: 3px solid var(--frame); box-shadow: 5px 5px 0 rgba(58, 51, 44, .22); color: var(--ink); text-decoration: none; font-family: var(--f-head); font-weight: 600; font-size: 17px; transition: transform .12s steps(2), box-shadow .12s steps(2); }
-.cs-next a { display: inline-flex; align-items: center; gap: 8px; }
+.cs-next a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 260px; max-width: 100%; }
 .cs-next-arrow { flex: none; display: block; }
 .cs-next a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 rgba(58, 51, 44, .26); }
 @media (prefers-reduced-motion: reduce) { .cs-next a { transition: none; } }
@@ -207,6 +217,8 @@ img, video { display: block; max-width: 100%; }
 
 /* design evolution: a screenshot on top of each card (AWS Capstone) */
 .cs-evo li { overflow: hidden; }
+/* The AWS Planner card is twice as wide so its assistant panel reads; images share one height. */
+@media (min-width: 721px) { .cs-evo { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
 .cs-evo img { display: block; width: calc(100% + 48px); max-width: none; height: auto; margin: -24px -24px 20px; border-bottom: 1px solid var(--line); }
 
 /* the design question each research theme led to (AWS Capstone) */
@@ -305,3 +317,16 @@ img, video { display: block; max-width: 100%; }
   .cs-assume { grid-template-columns: 1fr; gap: 10px; }
   .cs-assume-arrow { justify-self: center; transform: rotate(90deg); }
 }
+
+/* "Next steps": heading sits in its own column, level with the three cards. */
+.cs-steps-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 64px; }
+.cs-steps-head .cs-sub { margin: 24px 0 0; }
+/* Pixel version of the deck's next-steps art: a dotted flight path through three waypoints (one per card) to a rocket. */
+.cs-launch { display: block; width: 148px; height: auto; margin-top: 20px; image-rendering: pixelated; }
+.cs-launch-ship { animation: cs-launch-bob 1.2s steps(1, end) infinite; }
+.cs-launch-flame { animation: cs-launch-flicker .4s steps(1, end) infinite; }
+@keyframes cs-launch-bob { 0% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes cs-launch-flicker { 0% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .cs-launch-ship, .cs-launch-flame { animation: none; } }
+.cs-steps-row > .cs-cards { margin-top: 0; }
+@media (max-width: 900px) { .cs-steps-row { grid-template-columns: 1fr; } .cs-steps-head .cs-sub { margin: 0; } .cs-launch { margin: 12px 0 14px; } }

@@ -10,3 +10,6 @@ Thumbs.db
 assets/consumerdirect/
 mocks/
 archive/
+
+# Local exports for Figma slides
+figma-videos/
