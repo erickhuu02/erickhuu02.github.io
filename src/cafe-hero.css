@@ -97,7 +97,7 @@
     height: auto;
     overflow: hidden;
   }
-  .work-wrap { background: #FFFFFF; padding: 32px var(--edge) 56px; }
+  .work-wrap { padding: 40px var(--edge) 56px; --grass-u: calc(min(100vw, 760px) / 480); }   /* grass from src/grass.css, at the café scene's pixel size */
   .work-card { max-width: 760px; margin: 0 auto; }
 }
 

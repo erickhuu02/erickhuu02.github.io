@@ -39,6 +39,7 @@
   </style>
   <link rel="stylesheet" href="/src/nav.css">
   <link rel="stylesheet" href="/src/cafe-anim.css">
+  <link rel="stylesheet" href="/src/grass.css">
   <style>
     /* ─── About: the homepage's sky and pixel street, with an "About me" window ─── */
     .ab-hero {
@@ -54,19 +55,17 @@
     }
     .ab-art { position: absolute; z-index: -1; right: 0; bottom: 0; width: 100%; height: var(--scene-h); overflow: visible; display: block; }
     .ab-sun { position: absolute; z-index: -1; right: var(--edge); top: clamp(88px, 11svh, 120px); width: clamp(56px, 5vw, 96px); height: auto; pointer-events: none; }
-    .ab-intro { max-width: 920px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; }
-    .ab-intro h1 { font-family: 'VT323', monospace; font-weight: 400; font-size: clamp(56px, 6vw, 88px); line-height: .9; color: #2A2520; text-shadow: 0 2px 0 rgba(255,255,255,.35); }
-    .ab-tagline { font-family: var(--f-body); font-size: clamp(15px, max(1.7vw, min(4.6vw, 18px)), 26px); font-weight: 700; line-height: 1.45; letter-spacing: .06em; text-transform: uppercase; color: #2A2520; text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+    .ab-body h1 { font-family: 'VT323', monospace; font-weight: 400; font-size: clamp(48px, 5vw, 72px); line-height: .9; color: #2A2520; }
 
     /* pixel window, same as Selected work */
-    .ab-card { width: min(100%, 560px); background: #FBF8F2; color: #2F2A25; border: 3px solid #3A332C; box-shadow: 8px 8px 0 rgba(58,51,44,.28); font-family: 'DotGothic16', monospace; }
+    .ab-card { width: min(100%, 1080px); background: #FBF8F2; color: #2F2A25; border: 3px solid #3A332C; box-shadow: 8px 8px 0 rgba(58,51,44,.28); font-family: 'DotGothic16', monospace; }
     .ab-titlebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 12px 6px 14px; background: #3A332C; }
     .ab-titlebar h2 { font-family: 'VT323', monospace; font-weight: 400; font-size: 26px; line-height: 1; letter-spacing: .02em; color: #F3EDE0; }
     .ab-dots { display: flex; gap: 6px; }
     .ab-dots i { display: block; width: 10px; height: 10px; background: #B8714A; }
     .ab-dots i:nth-child(2) { background: #E2B45A; }
     .ab-dots i:nth-child(3) { background: #7F9468; }
-    .ab-body { padding: 8px 20px 20px; display: flex; flex-direction: column; gap: 18px; }
+    .ab-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
     .ab-facts { list-style: none; }
     .ab-facts li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 2px solid #E4DACA; font-size: 16px; line-height: 1.35; }
     .ab-facts li::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--sw, #8FC8F2); border: 2px solid #3A332C; }
@@ -80,13 +79,14 @@
     .ab-links a:focus-visible { outline: 3px solid #B8714A; outline-offset: 2px; }
 
 
-    .ab-eyebrow { font-family: var(--f-body); font-size: clamp(14px, 1.2vw, 18px); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #2A2520; text-shadow: 0 1px 0 rgba(255,255,255,.35); }
-    .ab-bio { display: flex; flex-direction: column; gap: 12px; max-width: 620px; text-align: left; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; color: #2A2520; }
-    .ab-photo { margin: 12px 12px 0; border: 3px solid #3A332C; background: #DCD3C6; }
-    .ab-photo img { display: block; width: 100%; height: clamp(220px, 34svh, 400px); object-fit: cover; object-position: 50% 30%; }
+    .ab-bio { display: flex; flex-direction: column; gap: 12px; font-family: var(--f-body); font-size: clamp(16px, 1.15vw, 17px); line-height: 1.6; color: #2F2A25; }
+    .ab-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .ab-photo { margin: 16px 0 16px 16px; border: 3px solid #3A332C; background: #DCD3C6; align-self: start; }
+    .ab-photo img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 30%; }
+    @media (max-width: 760px) { .ab-main { grid-template-columns: 1fr; } .ab-photo { margin: 12px 12px 0; } .ab-photo img { aspect-ratio: 1 / 1; } }
 
     /* Some more of me: polaroids in a pixel window */
-    .ab-more { background: #fff; padding: 56px clamp(16px, 4vw, 64px) 96px; }
+    .ab-more { padding: 56px clamp(16px, 4vw, 64px) 96px; }
     .ab-gallery { width: min(100%, 1100px); margin: 0 auto; }
     .ab-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); padding: clamp(24px, 3vw, 40px); }
     .ab-polaroid { margin: 0; background: #fff; padding: 10px 10px 36px; border: 3px solid #3A332C; box-shadow: 6px 6px 0 rgba(58,51,44,.22); position: relative; }
@@ -99,13 +99,13 @@
     .ab-grid li:nth-child(3) .ab-polaroid { transform: rotate(2.5deg); }
     @media (max-width: 720px) { .ab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-    /* wide screens: text on the left, window on the right, like the homepage */
+    /* wide screens: the window can overlap the treetops, like Selected work on the homepage */
     @media (min-aspect-ratio: 3/2) and (min-width: 1000px) {
-      .ab-hero { flex-direction: row; justify-content: space-between; align-items: center; gap: 48px; padding-bottom: calc(var(--scene-h) * 44 / 314 + 24px); }
-      .ab-intro { align-self: center; margin-bottom: calc(var(--ground) - var(--scene-h) * 44 / 314); }
-      .ab-intro { text-align: left; align-items: flex-start; max-width: 640px; }
-      .ab-card { flex: none; width: clamp(380px, 30vw, 500px); }
+      .ab-hero { padding-bottom: calc(var(--scene-h) * 44 / 314 + 24px); }
     }
+
+    /* grass verge (src/grass.css) at the street's pixel size */
+    .ab-more { --grass-u: max(100vw / 880, 360px / 314); }
     .ab-card.ab-gallery { width: min(100%, 1100px); flex: none; }
   </style>
 </head>
@@ -453,33 +453,32 @@
 </g>
 
 </svg>
-  <div class="ab-intro">
-    <p class="ab-eyebrow">Hello, my name is</p>
-    <h1 id="ab-heading">Eric Khuu</h1>
-    <div class="ab-bio">
-      <p>I’m a product designer who transitioned from the biology field, and I’m passionate about solving problems at the intersection of data and human emotion. With a background in scientific research and human-computer interaction, I bring a methodical yet curious approach to design. I aim to ask thoughtful questions, look for patterns, and iterate with intent.</p>
-      <p>My experience is in the financial technology space and AI. I’m currently interested in AI and how it can support more personalized and accessible human-centered experiences.</p>
-    </div>
-  </div>
   <section class="ab-card" aria-labelledby="ab-card-title">
     <div class="ab-titlebar"><h2 id="ab-card-title">About me</h2><span class="ab-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-    <div class="ab-photo"><img src="/media/about/eric.webp" width="914" height="1100" alt="Eric smiling, wearing glasses and a patterned sweater"></div>
-    <div class="ab-body">
-      <ul class="ab-facts">
-        <li>Based in the San Francisco Bay Area</li>
-        <li>M.S. HCI @UCSC</li>
-        <li>Outside of design: thrifting and collecting trading cards</li>
-      </ul>
-      <div class="ab-links">
-        <a class="pri" href="mailto:erickhuu02@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/eric-khuu/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-        <a href="https://drive.google.com/file/d/1BPns_OwFph7c6CEc6R2cO4fL7QFbhc_A/view?usp=sharing" target="_blank" rel="noopener">Resume<span class="sr-only"> (opens in a new tab)</span></a>
+    <div class="ab-main">
+      <div class="ab-photo"><img src="/media/about/eric.webp" width="914" height="1100" alt="Eric smiling, wearing glasses and a patterned sweater"></div>
+      <div class="ab-body">
+        <h1 id="ab-heading">Eric Khuu</h1>
+        <div class="ab-bio">
+          <p>I’m a product designer who transitioned from the biology field, and I’m passionate about solving problems at the intersection of data and human emotion. With a background in scientific research and human-computer interaction, I bring a methodical yet curious approach to design. I aim to ask thoughtful questions, look for patterns, and iterate with intent.</p>
+          <p>My experience is in the financial technology space and AI. I’m currently interested in AI and how it can support more personalized and accessible human-centered experiences.</p>
+        </div>
+        <ul class="ab-facts">
+          <li>Based in the San Francisco Bay Area</li>
+          <li>M.S. HCI @UCSC</li>
+          <li>Outside of design: thrifting and collecting trading cards</li>
+        </ul>
+        <div class="ab-links">
+          <a class="pri" href="mailto:erickhuu02@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/eric-khuu/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="https://drive.google.com/file/d/1BPns_OwFph7c6CEc6R2cO4fL7QFbhc_A/view?usp=sharing" target="_blank" rel="noopener">Resume<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<section class="ab-more" aria-labelledby="ab-more-title">
+<section class="ab-more px-grass" aria-labelledby="ab-more-title">
   <div class="ab-card ab-gallery">
     <div class="ab-titlebar"><h2 id="ab-more-title">Some more of me</h2><span class="ab-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
     <ul class="ab-grid">
