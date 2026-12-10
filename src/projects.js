@@ -2,6 +2,31 @@
 // `href` turns a preview into a link to the case study.
 export const PROJECTS = [
   {
+    id: 'aws-capstone',
+    title: 'AWS Capstone',
+    blurb: 'Taking AI-built apps live on AWS without cloud experience',
+    meta: 'Product Design · AI Cloud Deployment · Graduate Capstone',
+    tint: '#3A4A5C',
+    href: './aws-capstone.html',
+    video: 'media/aws-capstone.mp4',
+    videoBg: '#E8ECF1',   // video's own edge colour, fills the letterbox
+    icon: [
+      '......####......',
+      '....########....',
+      '...##########...',
+      '.##############.',
+      '################',
+      '################',
+      '.##############.',
+      '................',
+      '.......##.......',
+      '......####......',
+      '.....######.....',
+      '.......##.......',
+      '.......##.......',
+    ],
+  },
+  {
     id: 'consumerdirect',
     title: 'ConsumerDirect',
     blurb: 'Improving customer experiences at ConsumerDirect',
@@ -47,31 +72,6 @@ export const PROJECTS = [
       '...##########...',
       '.....######.....',
       '....########....',
-    ],
-  },
-  {
-    id: 'aws-capstone',
-    title: 'AWS Capstone',
-    blurb: 'Taking AI-built apps live on AWS without cloud experience',
-    meta: 'Product Design · AI Cloud Deployment · Graduate Capstone',
-    tint: '#3A4A5C',
-    href: './aws-capstone.html',
-    video: 'media/aws-capstone.mp4',
-    videoBg: '#040D1A',   // video's own edge colour, fills the letterbox
-    icon: [
-      '......####......',
-      '....########....',
-      '...##########...',
-      '.##############.',
-      '################',
-      '################',
-      '.##############.',
-      '................',
-      '.......##.......',
-      '......####......',
-      '.....######.....',
-      '.......##.......',
-      '.......##.......',
     ],
   },
 ]

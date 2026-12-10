@@ -36,6 +36,29 @@ const pixelSvg = (rows) => rows.map((r, y) => [...r].map((c, x) =>
 
 const counts = Object.fromEntries(DRINKS.map((d) => [d.id, 0]))
 
+/* Pre-fill today's drinks. The draw is seeded by the visitor's local date, so it
+   changes every day but stays the same on reload, and it always stays under
+   LIMIT: only a visitor's own taps can close the café. */
+function seedToday() {
+  const now = new Date()
+  let h = 2166136261
+  for (const c of `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
+  const rand = () => {                       // mulberry32
+    h = (h + 0x6D2B79F5) | 0
+    let t = Math.imul(h ^ (h >>> 15), 1 | h)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+  const want = 1 + Math.floor(rand() * 4)    // 1–4 drinks
+  let total = 0
+  for (let i = 0, tries = 0; i < want && tries < 20; tries++) {
+    const d = DRINKS[Math.floor(rand() * DRINKS.length)]
+    if (total + d.mg >= LIMIT) continue      // never reach the limit on its own
+    counts[d.id]++; total += d.mg; i++
+  }
+}
+seedToday()
+
 for (let i = 0; i < 20; i++) bar.append(document.createElement('span'))
 
 for (const d of DRINKS) {
