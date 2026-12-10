@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600&family=VT323&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
-  <script type="module" crossorigin src="/assets/case-study-DQKfnOy1.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/case-study-CfBg4hoX.css">
+  <script type="module" crossorigin src="/assets/case-study-BAr4qWvK.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/case-study-CrZRR8kc.css">
   <link rel="stylesheet" crossorigin href="/assets/nav-D4kDo8cX.css">
 </head>
 <body>
@@ -48,7 +48,6 @@
 
   <div class="cs-layout">
     <nav class="cs-toc" aria-label="On this page">
-      <p class="cs-toc-title">On this page</p>
       <ol>
         <li><a href="#context">Context</a></li>
         <li><a href="#research">Research</a></li>
@@ -187,14 +186,15 @@
           <p class="cs-after-fig">We kept Build Shipper’s step-by-step flow, so people take in one topic at a time instead of a wall of text. At the end, they can follow the plan themselves or hand it to their coding agent. We called this version AWS Planner, and it later became Liftoff.</p>
           <ol class="cs-cards cs-cards-2 cs-evo">
             <li>
-              <img src="/media/aws/evo-shipper.webp" width="1200" height="778" alt="Build Shipper screen saying your packages are ready, with an illustrated parcel and a progress list" loading="lazy">
+              <img src="/media/aws/evo-shipper-tall.webp" width="920" height="1150" alt="Build Shipper screen saying your packages are ready, with an illustrated parcel and a progress list" loading="lazy">
               <p class="cs-card-label">Before the pivot</p><h3>Build Shipper</h3><p>Shipped your app to AWS like a parcel, in five steps.</p>
             </li>
             <li>
-              <img src="/media/aws/evo-planner.webp" width="1200" height="778" alt="AWS Planner checklist for Swap Market, with two of nine setup steps done" loading="lazy">
+              <img src="/media/aws/evo-planner-assistant.webp" width="1600" height="1000" alt="AWS Planner Services needed page with the AWS assistant panel open, suggesting a change to add live updates and showing the new monthly cost" loading="lazy">
               <p class="cs-card-label">After the pivot</p><h3>AWS Planner</h3><p>Scoped down to planning: services, cost, and a checklist, with an AWS assistant.</p>
             </li>
           </ol>
+          <p class="cs-after-fig"><strong>Why an AWS assistant.</strong> AWS already has an assistant in the console, so building on it meant people wouldn’t have to learn a new tool. It also brought the feeling of working with your own coding agent into AWS. People could describe what they wanted and let the assistant change their plan, or edit it themselves, so the plan fit their product and they stayed in control.</p>
         </article>
       </section>
 
@@ -209,6 +209,7 @@
         </div>
         <div class="cs-tally" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-miss"></i><i class="is-miss"></i><i class="is-miss"></i><i class="is-miss"></i></div>
         <p>Everyone copied the plan for a coding agent easily, and the form that the assistant filled in for them worked well: “I forgot to mention these things, but it already had it covered.” (P1)</p>
+        <p>A click heatmap showed us where people focused. On the Estimated cost page, clicks clustered on the cost breakdown, the credits note, and the AWS assistant panel, where people asked follow-up questions and tapped suggested prompts. That confirmed the chat was worth keeping: people used it to check costs, not just read them.</p>
         <figure class="cs-figure cs-wide cs-shots">
           <img src="/media/aws/heatmap.webp" width="1800" height="1000" alt="Click heatmap on AWS Planner’s Estimated cost page, with clicks on the cost details and in the AWS assistant panel" loading="lazy">
           <figcaption>Click heatmap from testing, Estimated cost page</figcaption>
@@ -225,7 +226,7 @@
       <!-- ─── Final design ─── -->
       <section id="final-design" class="cs-section">
         <p class="cs-eyebrow">Final design</p>
-        <h2>Liftoff: your launch plan for AWS, in plain words</h2>
+        <h2>Liftoff: your guided launch plan for AWS</h2>
         <p>Liftoff takes people from an app idea or existing code to a saved plan in five steps. Each part responds to a problem from our research, concept testing, or usability testing. The example here is Swap Market, an app for listing and swapping items.</p>
 
         <article class="cs-feature">
@@ -241,7 +242,7 @@
         <article class="cs-feature">
           <p class="cs-problem"><strong>Problem 02 · Assumed experience</strong>AWS has too many services with unclear names, and the console expects you to know them.</p>
           <h3>Each service explained by what it does for your app</h3>
-          <p>Every card pairs the AWS name with the need it covers, like Amazon Cognito and sign-in. Chips at the top, added after testing, jump to any service in the plan, and “Ask AWS assistant” answers questions about that card.</p>
+          <p>We wanted to cut the technical jargon people had to get through, so every card leads with the need in plain words and pairs it with the AWS name, like sign-in and Amazon Cognito. People learn the service names without having to know them first. Chips at the top, added after testing, jump to any service in the plan, and “Ask AWS assistant” answers questions about that card.</p>
           <figure class="cs-figure cs-wide cs-shots">
             <video src="/media/aws/cards.mp4" poster="/media/aws/cards-poster.webp" width="1600" height="1000" autoplay muted loop playsinline controls preload="metadata" aria-label="Jumping to the Amazon Cognito card and asking the AWS assistant about it"></video>
             <figcaption>Services needed</figcaption>
@@ -283,12 +284,17 @@
         <p class="cs-eyebrow">Outcome</p>
         <h2>A working prototype, and a clearer idea of what to build</h2>
         <p>Liftoff is an interactive prototype, not a shipped AWS product. We tested with 3 people and made the final changes afterward, so the revised design still needs testing. Its cost estimates aren’t connected to live AWS pricing and haven’t been checked against a real bill.</p>
-        <h3 class="cs-sub">What I’d do next</h3>
-        <ul class="cs-cards cs-cards-3">
-          <li><p class="cs-card-label">Test</p><h3>Include more builders</h3><p>Test the revised design with more people, including founders.</p></li>
-          <li><p class="cs-card-label">Verify</p><h3>Make estimates accurate</h3><p>Connect to live AWS pricing, then compare the estimates to a real bill.</p></li>
-          <li><p class="cs-card-label">Measure</p><h3>Follow plans to launch</h3><p>Track whether people go from a saved plan to a live app.</p></li>
-        </ul>
+        <div class="cs-steps-row">
+          <div class="cs-steps-head">
+            <h3 class="cs-sub">Next steps</h3>
+            <svg class="cs-launch" viewBox="0 0 37 28" width="148" height="112" shape-rendering="crispEdges" aria-hidden="true"><g fill="#B9B9C2"><rect x="20" y="4" width="1" height="1"/><rect x="35" y="10" width="1" height="1"/><rect x="34" y="18" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/></g><rect x="4" y="25" width="1" height="1" fill="#5A5048"/><rect x="6" y="25" width="1" height="1" fill="#5A5048"/><rect x="14" y="23" width="1" height="1" fill="#5A5048"/><rect x="16" y="23" width="1" height="1" fill="#5A5048"/><rect x="21" y="19" width="1" height="1" fill="#5A5048"/><rect x="23" y="18" width="1" height="1" fill="#5A5048"/><rect x="27" y="14" width="1" height="1" fill="#5A5048"/><rect x="28" y="12" width="1" height="1" fill="#5A5048"/><rect x="1" y="24" width="2" height="2" fill="#E2B45A"/><rect x="10" y="23" width="1" height="1" fill="#2A2520"/><rect x="10" y="24" width="1" height="1" fill="#2A2520"/><rect x="10" y="25" width="1" height="1" fill="#2A2520"/><rect x="11" y="23" width="1" height="1" fill="#2A2520"/><rect x="11" y="25" width="1" height="1" fill="#2A2520"/><rect x="12" y="23" width="1" height="1" fill="#2A2520"/><rect x="12" y="24" width="1" height="1" fill="#2A2520"/><rect x="12" y="25" width="1" height="1" fill="#2A2520"/><rect x="17" y="20" width="1" height="1" fill="#2A2520"/><rect x="17" y="21" width="1" height="1" fill="#2A2520"/><rect x="17" y="22" width="1" height="1" fill="#2A2520"/><rect x="18" y="20" width="1" height="1" fill="#2A2520"/><rect x="18" y="22" width="1" height="1" fill="#2A2520"/><rect x="19" y="20" width="1" height="1" fill="#2A2520"/><rect x="19" y="21" width="1" height="1" fill="#2A2520"/><rect x="19" y="22" width="1" height="1" fill="#2A2520"/><rect x="24" y="15" width="1" height="1" fill="#2A2520"/><rect x="24" y="16" width="1" height="1" fill="#2A2520"/><rect x="24" y="17" width="1" height="1" fill="#2A2520"/><rect x="25" y="15" width="1" height="1" fill="#2A2520"/><rect x="25" y="17" width="1" height="1" fill="#2A2520"/><rect x="26" y="15" width="1" height="1" fill="#2A2520"/><rect x="26" y="16" width="1" height="1" fill="#2A2520"/><rect x="26" y="17" width="1" height="1" fill="#2A2520"/><g class="cs-launch-ship"><rect x="29" y="0" width="1" height="1" fill="#2A2520"/><rect x="28" y="1" width="1" height="1" fill="#2A2520"/><rect x="29" y="1" width="1" height="1" fill="#FFFFFF"/><rect x="30" y="1" width="1" height="1" fill="#2A2520"/><rect x="27" y="2" width="1" height="1" fill="#2A2520"/><rect x="28" y="2" width="1" height="1" fill="#FFFFFF"/><rect x="29" y="2" width="1" height="1" fill="#FFFFFF"/><rect x="30" y="2" width="1" height="1" fill="#FFFFFF"/><rect x="31" y="2" width="1" height="1" fill="#2A2520"/><rect x="27" y="3" width="1" height="1" fill="#2A2520"/><rect x="28" y="3" width="1" height="1" fill="#FFFFFF"/><rect x="29" y="3" width="1" height="1" fill="#2F6FB0"/><rect x="30" y="3" width="1" height="1" fill="#FFFFFF"/><rect x="31" y="3" width="1" height="1" fill="#2A2520"/><rect x="27" y="4" width="1" height="1" fill="#2A2520"/><rect x="28" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="29" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="30" y="4" width="1" height="1" fill="#FFFFFF"/><rect x="31" y="4" width="1" height="1" fill="#2A2520"/><rect x="27" y="5" width="1" height="1" fill="#2A2520"/><rect x="28" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="29" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="30" y="5" width="1" height="1" fill="#FFFFFF"/><rect x="31" y="5" width="1" height="1" fill="#2A2520"/><rect x="26" y="6" width="1" height="1" fill="#2A2520"/><rect x="27" y="6" width="1" height="1" fill="#2A2520"/><rect x="28" y="6" width="1" height="1" fill="#FFFFFF"/><rect x="29" y="6" width="1" height="1" fill="#FFFFFF"/><rect x="30" y="6" width="1" height="1" fill="#FFFFFF"/><rect x="31" y="6" width="1" height="1" fill="#2A2520"/><rect x="32" y="6" width="1" height="1" fill="#2A2520"/><rect x="26" y="7" width="1" height="1" fill="#2A2520"/><rect x="28" y="7" width="1" height="1" fill="#2A2520"/><rect x="29" y="7" width="1" height="1" fill="#FFFFFF"/><rect x="30" y="7" width="1" height="1" fill="#2A2520"/><rect x="32" y="7" width="1" height="1" fill="#2A2520"/><g class="cs-launch-flame"><rect x="28" y="8" width="1" height="1" fill="#E2B45A"/><rect x="29" y="8" width="1" height="1" fill="#E2B45A"/><rect x="30" y="8" width="1" height="1" fill="#E2B45A"/><rect x="29" y="9" width="1" height="1" fill="#E2B45A"/></g></g></svg>
+          </div>
+          <ul class="cs-cards cs-cards-3">
+            <li><h3>Include more builders</h3><p>Test the revised design with more people, including founders.</p></li>
+            <li><h3>Make estimates accurate</h3><p>Connect to live AWS pricing, then compare the estimates to a real bill.</p></li>
+            <li><h3>Follow plans to launch</h3><p>Track whether people go from a saved plan to a live app.</p></li>
+          </ul>
+        </div>
         <h3 class="cs-sub">What I learned</h3>
         <p>We saw people skim AI’s answers and assumed they didn’t want to learn. Testing showed they did, as long as the explanation was about their own product. Next time, I’d test that assumption before designing a full flow around it.</p>
       </section>
