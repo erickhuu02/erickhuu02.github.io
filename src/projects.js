@@ -9,7 +9,7 @@ export const PROJECTS = [
     tint: '#3A4A5C',
     href: './aws-capstone.html',
     video: 'media/aws-capstone.mp4',
-    videoBg: '#E8ECF1',   // video's own edge colour, fills the letterbox
+    videoBg: '#D5DBE2',   // video's own edge colour, fills the letterbox
     icon: [
       '......####......',
       '....########....',
