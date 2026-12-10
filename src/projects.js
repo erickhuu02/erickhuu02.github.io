@@ -8,7 +8,7 @@ export const PROJECTS = [
     meta: 'Product Design · AI Cloud Deployment · Graduate Capstone',
     tint: '#3A4A5C',
     href: './aws-capstone.html',
-    video: 'media/aws-capstone.mp4',
+    video: 'media/aws-capstone-cover.mp4',
     videoBg: '#D5DBE2',   // video's own edge colour, fills the letterbox
     icon: [
       '......####......',
