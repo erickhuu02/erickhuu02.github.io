@@ -49,11 +49,14 @@ function seedToday() {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
+  // Most days stay under the "high" tier (300 mg); 1 in 5 may go higher, which
+  // lands in the high tier on roughly 9% of days.
+  const cap = rand() < 0.2 ? LIMIT : 300
   const want = 1 + Math.floor(rand() * 4)    // 1–4 drinks
   let total = 0
   for (let i = 0, tries = 0; i < want && tries < 20; tries++) {
     const d = DRINKS[Math.floor(rand() * DRINKS.length)]
-    if (total + d.mg >= LIMIT) continue      // never reach the limit on its own
+    if (total + d.mg >= cap) continue        // never reach the limit on its own
     counts[d.id]++; total += d.mg; i++
   }
 }
