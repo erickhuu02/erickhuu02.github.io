@@ -89,6 +89,9 @@ img, video { display: block; max-width: 100%; }
 .cs-lead-stat strong { white-space: nowrap; font-family: var(--f-head); font-weight: 700; font-size: clamp(28px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.02em; min-width: clamp(64px, 7vw, 88px); }
 .cs-lead-stat span { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.5; }
 @media (min-width: 720px) { .cs-lead-stat span { white-space: nowrap; } }   /* one line where it fits */
+/* heading with its stat on the same line */
+.cs-head-stat { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 32px; }
+.cs-head-stat .cs-lead-stat { margin: 0 0 20px; padding: 16px 24px; background: #fff; border-radius: var(--card-r-sm); }
 .cs-bars-label { margin: 44px 0 8px; font-family: var(--f-body); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
 .cs-bars { list-style: none; }
 .cs-bars li { display: grid; grid-template-columns: clamp(64px, 7vw, 88px) minmax(0, 1fr); column-gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
