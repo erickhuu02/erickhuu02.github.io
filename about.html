@@ -54,6 +54,8 @@
       padding: clamp(112px, 14svh, 160px) var(--edge) calc(var(--ground) + 24px);
     }
     .ab-art { position: absolute; z-index: -1; right: 0; bottom: 0; width: 100%; height: var(--scene-h); overflow: visible; display: block; }
+    /* narrow screens only see the right end of the street, so slide it right until the flower shop is in view */
+    @media (max-width: 643px) { .ab-art { right: calc(100vw - 644px); } }
     .ab-sun { position: absolute; z-index: -1; right: var(--edge); top: clamp(88px, 11svh, 120px); width: clamp(56px, 5vw, 96px); height: auto; pointer-events: none; }
     .ab-body h1 { font-family: 'VT323', monospace; font-weight: 400; font-size: clamp(48px, 5vw, 72px); line-height: .9; color: #2A2520; }
 
@@ -201,7 +203,7 @@
 <rect x="-6000" y="232" width="13080" height="28" fill="#D8CBB3"></rect>
 <rect x="-6000" y="232" width="13080" height="28" fill="url(#b-slab)"></rect>
 <!-- flower shop: a smaller one-storey timber shop in the café's style -->
-<g class="flower-shop" transform="translate(-600,232) scale(1.35) translate(600,-232)">
+<g class="flower-shop" transform="translate(-470,232) scale(1.35) translate(600,-232)">
 <rect x="-648" y="142" width="96" height="4" fill="#3F3E3B"></rect>
 <g fill="#3F3E3B"><rect x="-654" y="139" width="8" height="7"></rect><rect x="-554" y="139" width="8" height="7"></rect></g>
 <polygon points="-652,146 -548,146 -530,166 -670,166" fill="url(#b-tiles)"></polygon>
