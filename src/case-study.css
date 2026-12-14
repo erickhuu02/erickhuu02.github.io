@@ -297,10 +297,13 @@ img, video { display: block; max-width: 100%; }
   .cs-matrix-plot { height: 330px; }
   .cs-matrix-plot li { font-size: 13px; }
   .cs-journey-line { display: none; }
-  .cs-journey ol { grid-template-columns: 1fr; gap: 20px; }
+  .cs-journey ol { grid-template-columns: 1fr; gap: 36px; }
   .cs-journey li { grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 14px; justify-items: start; text-align: left; padding: 0; }
   .cs-face { grid-area: 1 / 1 / 3 / 2; width: 44px; height: 44px; margin: 0; }
   .cs-journey strong, .cs-journey li span { grid-column: 2; }
+  /* the journey line runs down between the faces instead of across */
+  .cs-journey li { position: relative; }
+  .cs-journey li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 50px; bottom: -30px; width: 2px; background: #A9A9B3; }
   .cs-cover-map { border-spacing: 4px; font-size: 12.5px; }
   .cs-cover-map thead th { font-size: 12px; }
   .cs-cover-map tbody th { font-size: 13px; }
