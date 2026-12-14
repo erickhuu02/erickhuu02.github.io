@@ -4,8 +4,8 @@ export const PROJECTS = [
   {
     id: 'aws-capstone',
     title: 'AWS Capstone',
-    blurb: 'Taking AI-built apps live on AWS without cloud experience',
-    meta: 'Product Design · AI Cloud Deployment · Graduate Capstone',
+    blurb: 'Helping first-time builders plan their AWS launch',
+    meta: 'Product Design · Cloud & AI · AWS-Sponsored Capstone',
     tint: '#3A4A5C',
     href: './aws-capstone.html',
     video: 'media/aws-capstone-cover.mp4',
@@ -29,8 +29,8 @@ export const PROJECTS = [
   {
     id: 'consumerdirect',
     title: 'ConsumerDirect',
-    blurb: 'Improving customer experiences at ConsumerDirect',
-    meta: 'Product Design · Internship · B2C',
+    blurb: 'Cutting SmartCredit’s cancellation flow from five steps to two',
+    meta: 'Product Design · Fintech · Internship, Shipped',
     tint: '#2B3270',
     href: './consumerdirect.html',
     video: 'media/consumerdirect.mp4',

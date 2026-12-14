@@ -95,6 +95,7 @@
 .work-item.is-active::before { color: #2F2A25; }
 .work-item-head { display: block; }
 .work-item-title {
+  font-variant-ligatures: none; /* the pixel font squashes fi and fl */
   font-family: 'Pixelify Sans', monospace;
   font-weight: 400;
   font-size: clamp(18px, 1.25vw, 22px);
