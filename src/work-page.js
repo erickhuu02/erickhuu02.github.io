@@ -4,8 +4,7 @@ import { PROJECTS } from './projects.js'
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const grid = document.querySelector('.case-grid')
 
-grid.innerHTML = PROJECTS.map((p, i) => {
-  const n = String(i + 1).padStart(2, '0')
+grid.innerHTML = PROJECTS.map((p) => {
   const media = p.video
     ? `<video class="case-video" src="${import.meta.env.BASE_URL}${p.video}" muted loop playsinline ${reduceMotion ? 'controls' : 'autoplay'} preload="metadata" aria-label="${p.title} case study preview"></video>`
     : `<span class="case-soon">case study coming soon</span>`
@@ -13,7 +12,6 @@ grid.innerHTML = PROJECTS.map((p, i) => {
   return `
   <li class="case" style="--video-bg:${p.videoBg || '#1E1E22'}">
     <div class="case-titlebar">
-      <span class="case-num">${n}</span>
       <span class="work-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
     <div class="case-stage">${media}</div>

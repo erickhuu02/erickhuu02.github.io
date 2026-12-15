@@ -17,8 +17,7 @@ body { background: #FDFCF9; }
 }
 .case:has(a):hover { transform: translate(-2px, -2px); box-shadow: 10px 10px 0 rgba(58, 51, 44, 0.32); }
 
-.case-titlebar { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 6px 14px; background: #3A332C; }
-.case-num { font-family: 'VT323', monospace; font-size: 28px; line-height: 1; color: #F3EDE0; }
+.case-titlebar { display: flex; align-items: center; justify-content: flex-end; min-height: 40px; padding: 6px 12px 6px 14px; background: #3A332C; }
 .work-dots { display: flex; gap: 6px; }
 .work-dots i { display: block; width: 10px; height: 10px; background: #B8714A; }
 .work-dots i:nth-child(2) { background: #E2B45A; }

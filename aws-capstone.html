@@ -110,7 +110,7 @@
           <li><h3>Setup has technical barriers</h3><p>Unfamiliar terms and scattered steps made it hard to tell what to do next, or whether a step had worked.</p><p class="cs-hmw"><strong>How might we</strong> guide non-technical people through unfamiliar AWS setup?</p></li>
         </ol>
         <h3 class="cs-sub">How the experience goes downhill</h3>
-        <p>We combined these themes into a persona, Jane, a student founder launching a first product. Jane starts out confident, and each step toward AWS takes some of that away.</p>
+        <p>We combined these themes into a user journey for a student founder launching a first product. They start out confident, and each step toward AWS takes some of that away.</p>
         <figure class="cs-figure cs-wide">
           <div class="cs-journey">
             <svg class="cs-journey-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="10,0 30,54 50,63 70,86 90,100" fill="none" stroke="#A9A9B3" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
@@ -149,13 +149,12 @@
 
         <article class="cs-feature">
           <h3>Concept testing challenged our assumption</h3>
-                    <p>People felt overwhelmed. Build Shipper asked them to learn about AWS services while also managing code changes, costs, and setup. They wanted to understand each service in terms of their own product before making those decisions.</p>
+                    <p>People felt overwhelmed. Build Shipper asked them to learn about AWS services while also managing code changes, costs, and setup.</p>
           <div class="cs-assume">
             <div class="cs-assume-was"><p class="cs-card-label">We assumed</p><p>People want to get their app live as fast as possible.</p></div>
             <svg class="cs-assume-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div class="cs-assume-now"><p class="cs-card-label">Testing showed</p><p>People want to understand what their app needs before they decide anything.</p></div>
           </div>
-          <p>Looking back, our contextual inquiry may have led us here. We gave participants a setup task to finish, so we learned how they complete a task, but less about how they learn or what they’d want to understand about their own app.</p>
         </article>
 
         <article class="cs-feature">
@@ -200,25 +199,18 @@
       <section id="testing" class="cs-section">
         <p class="cs-eyebrow">Usability testing</p>
         <h2>The plan made sense, but changes were easy to miss</h2>
-        <p>We tested AWS Planner in 3 moderated think-aloud sessions. It walked people through describing their app, reviewing the AWS services it needs, seeing the cost, and saving a setup checklist. Participants played the role of a founder and completed six tasks, from starting a plan to handing it off to a coding agent.</p>
-        <div class="cs-lead-stat">
-          <strong>14 of 18</strong>
-          <span>task attempts passed across six tasks</span>
-        </div>
-        <div class="cs-tally" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-miss"></i><i class="is-miss"></i><i class="is-miss"></i><i class="is-miss"></i></div>
-        <p>Everyone copied the plan for a coding agent easily, and the form that the assistant filled in for them worked well: “I forgot to mention these things, but it already had it covered.” (P1)</p>
-        <p>A click heatmap showed us where people focused. On the Estimated cost page, clicks clustered on the cost breakdown, the credits note, and the AWS assistant panel, where people asked follow-up questions and tapped suggested prompts. That confirmed the chat was worth keeping: people used it to check costs, not just read them.</p>
-        <figure class="cs-figure cs-wide cs-shots">
-          <img src="/media/aws/heatmap.webp" width="1800" height="1000" alt="Click heatmap on AWS Planner’s Estimated cost page, with clicks on the cost details and in the AWS assistant panel" loading="lazy">
-          <figcaption>Click heatmap from testing, Estimated cost page</figcaption>
-        </figure>
-        <p class="cs-after-fig">The problems were mostly about finding things and knowing whether an action had worked. Along with feedback from our mentor, they led to these changes.</p>
+        <p>We tested AWS Planner in 3 moderated think-aloud sessions. It walked people through describing their app, reviewing the AWS services it needs, seeing the cost, and saving a setup checklist. Participants played the role of a founder and worked through the flow, from starting a plan to handing it off to a coding agent.</p>
         <ul class="cs-changes">
           <li><div><p class="cs-card-label">What we saw</p><p>2 of 3 people couldn’t spot Amazon Cognito, the sign-in service, in the list of services.</p></div><div><p class="cs-card-label">What changed</p><p>Service names stand out more, and “In your plan” chips jump to each card and highlight it.</p></div></li>
           <li><div><p class="cs-card-label">What we saw</p><p>After adding live updates, one person asked, “did I not add it?”</p></div><div><p class="cs-card-label">What changed</p><p>A confirmation message appears with Show and Undo, and the updated card is highlighted.</p></div></li>
           <li><div><p class="cs-card-label">What we saw</p><p>People looked for cost changes on the page before trying the assistant.</p></div><div><p class="cs-card-label">What changed</p><p>“Change amount of users” and “Can I make this cheaper?” now sit with the total cost.</p></div></li>
           <li><div><p class="cs-card-label">What we saw</p><p>The assistant was hidden, and people didn’t find it.</p></div><div><p class="cs-card-label">What changed</p><p>The assistant is open by default, and new answers are highlighted.</p></div></li>
         </ul>
+        <p class="cs-after-fig">A click heatmap showed us where people focused. On the Estimated cost page, clicks clustered on the cost breakdown, the credits note, and the AWS assistant panel, where people asked follow-up questions and tapped suggested prompts. That confirmed the chat was worth keeping: people used it to check costs, not just read them.</p>
+        <figure class="cs-figure cs-wide cs-shots">
+          <img src="/media/aws/heatmap.webp" width="1800" height="1000" alt="Click heatmap on AWS Planner’s Estimated cost page, with clicks on the cost details and in the AWS assistant panel" loading="lazy">
+          <figcaption>Click heatmap from testing, Estimated cost page</figcaption>
+        </figure>
       </section>
 
       <!-- ─── Final design ─── -->
@@ -240,7 +232,7 @@
         <article class="cs-feature">
           <p class="cs-problem"><strong>Problem 02 · Assumed experience</strong>AWS has too many services with unclear names, and the console expects you to know them.</p>
           <h3>Each service explained by what it does for your app</h3>
-          <p>We wanted to cut the technical jargon people had to get through, so every card leads with the need in plain words and pairs it with the AWS name, like sign-in and Amazon Cognito. People learn the service names without having to know them first. Chips at the top, added after testing, jump to any service in the plan, and “Ask AWS assistant” answers questions about that card.</p>
+          <p>I wanted to cut the technical jargon people had to get through, so every card leads with the need in plain words and pairs it with the AWS name, like sign-in and Amazon Cognito. People learn the service names without having to know them first. Chips at the top, added after testing, jump to any service in the plan, and “Ask AWS assistant” answers questions about that card.</p>
           <figure class="cs-figure cs-wide cs-shots">
             <video src="/media/aws/cards.mp4" poster="/media/aws/cards-poster.webp" width="1600" height="1000" autoplay muted loop playsinline controls preload="metadata" aria-label="Jumping to the Amazon Cognito card and asking the AWS assistant about it"></video>
             <figcaption>Services needed</figcaption>
@@ -250,7 +242,7 @@
         <article class="cs-feature">
           <p class="cs-problem"><strong>From concept testing</strong>Build Shipper overwhelmed people, and AI chats explained things in walls of text.</p>
           <h3>One change at a time, reviewed before it’s applied</h3>
-          <p>The assistant sits beside each step instead of replacing it. People ask for a feature in their own words, and it shows only what would change, including the new monthly cost, and nothing is updated until they apply it. After testing, we added a confirmation so people know the change was made.</p>
+          <p>The assistant sits beside each step instead of replacing it. People ask for a feature in their own words, and it shows only what would change, including the new monthly cost, and nothing is updated until they apply it. After testing, I added a confirmation so people know the change was made.</p>
           <figure class="cs-figure cs-wide cs-shots">
             <video src="/media/aws/chat.mp4" poster="/media/aws/chat-poster.webp" width="1600" height="1000" autoplay muted loop playsinline controls preload="metadata" aria-label="On the Services needed step, asking the AWS assistant to add live updates, reviewing the suggested change and its new monthly cost, then applying it so AWS AppSync is marked Just added"></video>
             <figcaption>Adding live updates</figcaption>
@@ -281,7 +273,7 @@
       <section id="outcome" class="cs-section">
         <p class="cs-eyebrow">Outcome</p>
         <h2>A working prototype, and a clearer idea of what to build</h2>
-        <p>Liftoff is an interactive prototype, not a shipped AWS product. We tested with 3 people and made the final changes afterward, so the revised design still needs testing. Its cost estimates aren’t connected to live AWS pricing and haven’t been checked against a real bill.</p>
+        <p>Liftoff is an interactive prototype, not a shipped AWS product. I tested with 3 people and made the final changes afterward, so the revised design still needs testing. Its cost estimates aren’t connected to live AWS pricing and haven’t been checked against a real bill.</p>
         <div class="cs-steps-row">
           <div class="cs-steps-head">
             <h3 class="cs-sub">Next steps</h3>
@@ -294,8 +286,8 @@
           </ul>
         </div>
         <h3 class="cs-sub">What I learned</h3>
-        <p>This project taught me that there’s rarely one right outcome. We explored many different answers before arriving at our final solution, and several of them could still have solved our users’ problems. We chose Liftoff because coding agents could already deploy apps, but nothing helped people understand what their app needed first. Our path wasn’t linear, and we rescoped more than once. Each time, we came away with new insights and stayed true to our core design principles.</p>
-        <p>We also tried building directly in code instead of only in a design tool. That gave us more freedom with the prototype, such as allowing us to build interactions a clickable mockup can’t fake, and change them quickly between sessions. We used AI as a tool along the way, too. It helped us build our usability testing protocol in code and set up the click tracking behind our heatmap. It didn’t replace our design decisions, but it gave us more time to test them, and I’m excited to incorporate these skills into future workflows.</p>
+        <p>This project taught me that there’s rarely one right outcome. I explored many different answers before arriving at the final solution, and several of them could still have solved users’ problems. I chose Liftoff because coding agents could already deploy apps, but nothing helped people understand what their app needed first. The path wasn’t linear, and I rescoped more than once. Each time, I came away with new insights and stayed true to my core design principles.</p>
+        <p>I also tried building directly in code instead of only in a design tool. That gave me more freedom with the prototype, such as allowing me to build interactions a clickable mockup can’t fake, and change them quickly between sessions. I used AI as a tool along the way, too. It helped me build my usability testing protocol in code and set up the click tracking behind the heatmap. It didn’t replace my design decisions, but it gave me more time to test them, and I’m excited to incorporate these skills into future workflows.</p>
       </section>
 
     </div>
@@ -305,7 +297,7 @@
   <footer class="cs-end">
     <p class="cs-end-thanks">Thank you for reading!</p>
     <div class="cs-next">
-      <a href="./consumerdirect.html"><span class="cs-num">02</span> ConsumerDirect <svg class="cs-next-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h9.5M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="./consumerdirect.html">ConsumerDirect <svg class="cs-next-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h9.5M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </footer>
 </main>

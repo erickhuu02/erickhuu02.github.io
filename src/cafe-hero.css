@@ -101,22 +101,6 @@
   .work-card { max-width: 760px; margin: 0 auto; }
 }
 
-/* sun sits in the top-right corner of the sky, under the nav */
-.cafe-sun {
-  position: absolute;
-  z-index: 0;
-  right: var(--edge);
-  top: clamp(88px, 11svh, 120px);
-  width: clamp(56px, 5vw, 96px);
-  height: auto;
-  pointer-events: none;
-}
-/* wide layout: the card fills the right side, so the sun rises from behind
-   its top-right corner (the card comes later in the page, so it paints on top) */
-@media (min-aspect-ratio: 3/2) and (min-width: 1000px) {
-  .cafe-sun { right: calc(var(--gut) + 32px); top: calc(var(--top) - clamp(56px, 5vw, 96px) * 0.74); }
-}
-
 .cafe-tagline {
   margin: 0;
   font-family: var(--f-body);
@@ -270,4 +254,3 @@
   .cafe-banner-icon, .cafe-banner-text { animation: none !important; }
 }
 
-.cafe-tagline .nowrap { display: block; margin-top: .45em; white-space: nowrap; font-weight: 400; color: #4A423A; }   /* its own line, a little apart from the description */
