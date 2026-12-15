@@ -29,7 +29,7 @@ export const PROJECTS = [
   {
     id: 'consumerdirect',
     title: 'ConsumerDirect',
-    blurb: 'Cutting SmartCredit’s cancellation flow from five screens to two',
+    blurb: 'Cut SmartCredit’s cancellation flow from five screens to two, as the save rate rose from 9.6% to 12.5%',
     meta: 'Product Design · Fintech · Internship, Shipped',
     tint: '#2B3270',
     href: './consumerdirect.html',
