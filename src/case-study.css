@@ -32,6 +32,7 @@ img, video { display: block; max-width: 100%; }
 .cs-back:hover { background: rgba(58, 51, 44, .07); color: var(--ink); }
 .cs-back:focus-visible, .cs a:focus-visible { outline: 2px solid #2F6FB0; outline-offset: 2px; }
 .cs-hero h1 { font-family: var(--f-head); font-weight: 700; font-size: clamp(48px, 7vw, 96px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 20px; }
+@media (max-width: 480px) { .cs-hero h1 { font-size: min(48px, 11.5vw); } }   /* long one-word titles must fit on phones */
 .cs-lede { font-family: var(--f-head); font-weight: 400; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.35; letter-spacing: -0.01em; color: var(--ink-2); max-width: none; margin-bottom: 40px; }
 .cs-facts { display: flex; justify-content: space-between; gap: 24px; /* equal gaps between columns, whatever their text length */ padding-top: 24px; border-top: 1px solid var(--line); }
 .cs-facts dt { font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
@@ -182,6 +183,7 @@ img, video { display: block; max-width: 100%; }
 .cs-cards .cs-card-label { font-weight: 700; font-size: 12px !important; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 10px; }
 .cs-cards h3 { font-family: var(--f-head); font-weight: 600; font-size: 19px; line-height: 1.3; margin-bottom: 8px; }
 .cs-cards p:not(.cs-card-label) { font-size: 15.5px !important; line-height: 1.6; color: var(--ink-2); }
+.cs-body .cs-after-cards { margin-top: 28px; }
 @media (max-width: 860px) { .cs-cards-3 { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .cs-cards-2 { grid-template-columns: 1fr; } }
 /* figure captions, narrow diagrams, stacked screenshots */
@@ -193,6 +195,8 @@ img, video { display: block; max-width: 100%; }
 
 /* simplified flow graphic (ConsumerDirect) */
 .cd-flow { display: block; width: 100%; height: auto; font-family: var(--f-body); }
+.cd-flow-tall { display: none; }
+@media (max-width: 720px) { .cd-flow-wide { display: none; } .cd-flow-tall { display: block; max-width: 360px; margin: 0 auto; } }   /* stacked version, so labels stay readable */
 .cd-lines path { fill: none; stroke: #A9A9B3; stroke-width: 2; }
 .cd-node rect { fill: #F5F5F7; stroke: #E3E3E8; stroke-width: 1.5; }
 .cd-node .t { font: 700 15px var(--f-body); fill: var(--ink); text-anchor: middle; }
