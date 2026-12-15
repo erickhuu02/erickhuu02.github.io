@@ -9,7 +9,7 @@ export const PROJECTS = [
     tint: '#3A4A5C',
     href: './aws-capstone.html',
     video: 'media/aws-capstone-cover.mp4',
-    videoBg: '#D5DBE2',   // video's own edge colour, fills the letterbox
+    videoBg: '#EFF2F5',   // video's own edge colour, fills the letterbox
     icon: [
       '......####......',
       '....########....',
@@ -30,7 +30,7 @@ export const PROJECTS = [
     id: 'consumerdirect',
     title: 'ConsumerDirect',
     blurb: 'Cut SmartCredit’s cancellation flow from five screens to two, as the save rate rose from 9.6% to 12.5%',
-    meta: 'Product Design · Fintech · Internship, Shipped',
+    meta: 'Product Design · Fintech · Internship',
     tint: '#2B3270',
     href: './consumerdirect.html',
     video: 'media/consumerdirect.mp4',
