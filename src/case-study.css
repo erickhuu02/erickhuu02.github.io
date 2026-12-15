@@ -227,7 +227,7 @@ img, video { display: block; max-width: 100%; }
 .is-shipped .cs-card-label { color: #2F6FB0; }
 .cd-tries .is-shipped { outline: 2px solid #2F6FB0; outline-offset: -2px; }
 .cd-pair .is-shipped img { border-color: #2F6FB0; box-shadow: 0 0 0 1px #2F6FB0; }
-.cd-modal img { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 12px; }
+.cd-modal img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
 @media (max-width: 720px) { .cd-pair, .cd-tries li { grid-template-columns: 1fr; } .cd-tries li { padding: 20px 16px; } }
 
 /* usability findings: what we saw, next to what changed (AWS Capstone) */
