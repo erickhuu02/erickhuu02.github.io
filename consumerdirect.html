@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ConsumerDirect — Eric Khuu</title>
-  <meta name="description" content="ConsumerDirect: redesigning SmartCredit’s cancellation flow from five screens to two. A UX case study by Eric Khuu.">
+  <meta name="description" content="ConsumerDirect: redesigning SmartCredit’s cancellation flow from five screens to two, as the save rate rose from 9.6% to 12.5%. A UX case study by Eric Khuu.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Pixelify+Sans:wght@400;600&family=VT323&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <script type="module" crossorigin src="/assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
-  <script type="module" crossorigin src="/assets/case-study-CCgy6bLP.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/case-study-Bvd0FpJ-.css">
+  <script type="module" crossorigin src="/assets/case-study-Cx3pc27_.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/case-study-C_RZCysh.css">
   <link rel="stylesheet" crossorigin href="/assets/nav-SvNxVvrw.css">
 </head>
 <body>
@@ -32,7 +32,7 @@
   <header class="cs-hero">
     <a class="cs-back" href="./work.html"><svg class="cs-back-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M12 7H2.5M6.5 3 2.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>All work</a>
     <h1>ConsumerDirect</h1>
-    <p class="cs-lede">Cutting SmartCredit’s cancellation flow from five screens to two, while keeping the parts that retained members</p>
+    <p class="cs-lede">Cutting SmartCredit’s cancellation flow from five screens to two, as the save rate rose from 9.6% to 12.5%</p>
     <dl class="cs-facts">
       <div><dt>My role</dt><dd>Sole Designer (Intern)</dd></div>
       <div><dt>Team</dt><dd>PM, Data, Legal, 5+ Developers</dd></div>
@@ -53,6 +53,7 @@
         <li><a href="#problem">Problem</a></li>
         <li><a href="#original">Original flow</a></li>
         <li><a href="#research">Research</a></li>
+        <li><a href="#exploration">Exploration</a></li>
         <li><a href="#solution">Solution</a></li>
         <li><a href="#outcome">Outcome</a></li>
       </ol>
@@ -159,7 +160,108 @@
         <p>Removing that dependency means every member sees the options most likely to keep them, in the order data showed works best, and the path to cancel is the same two predictable screens for everyone.</p>
 
         <h3 class="cs-sub">Working with legal to keep canceling simple</h3>
-        <p>Keeping members only mattered if they could still leave easily. I worked with our legal team to break down what the rules meant for an online cancellation, then reviewed the final flow with them so the retention screens stayed within those limits and members could still cancel easily.</p>
+        <p>Keeping members only mattered if they could still leave easily. I worked with our legal team to break down what the rules meant for an online cancellation, then reviewed the final flow with them so the retention screens stayed within those limits and members could still cancel easily. Their feedback also changed the final buttons, which I show in the next section.</p>
+      </section>
+
+      <!-- ─── Exploration ─── -->
+      <section id="exploration" class="cs-section">
+        <p class="cs-eyebrow">Exploration</p>
+        <h2>Getting to two screens took several drafts</h2>
+        <p>The research told me what to keep. It didn’t tell me where each part should go, how much it should say, or how hard it should push. These are the four decisions I worked through before the final flow.</p>
+
+        <h3 class="cs-sub">Giving support the offer’s place on the first screen</h3>
+        <p>An early two-step draft put the Essential Plan offer under the action list and left support as a small link below the buttons. But support was one of the two things that kept the most members, and the offer wasn’t. I gave support its own card on the first screen and moved the offer to the second.</p>
+        <ul class="cd-pair">
+          <li><p class="cs-card-label">Draft</p><img src="/media/consumerdirect/draft-offer-first.webp" width="1160" height="1050" alt="Draft of screen 1: action list, then a plan offer, with support as a small link under the buttons" loading="lazy"></li>
+          <li class="is-shipped"><p class="cs-card-label">Shipped</p><img src="/media/consumerdirect/final-step1-crop.webp" width="1160" height="1050" alt="Shipped screen 1: action list, then a full support card, with two equal buttons" loading="lazy"></li>
+        </ul>
+
+        <h3 class="cs-sub">Making the action list quick to scan</h3>
+        <p>The list only helps if members read it on their way out, so I kept cutting the copy until each action fit on one short line.</p>
+        <ul class="cd-tries">
+          <li>
+            <div>
+              <p class="cs-card-label">Draft</p>
+              <h4>Full sentences</h4>
+              <p>Explained each benefit, but every row read like a paragraph.</p>
+            </div>
+            <img src="/media/consumerdirect/list-sentences.webp" width="1160" height="338" alt="Action list written as full sentences" loading="lazy">
+          </li>
+          <li>
+            <div>
+              <p class="cs-card-label">Draft</p>
+              <h4>Header and detail</h4>
+              <p>Easier to skim, but it doubled the lines and made the list taller.</p>
+            </div>
+            <img src="/media/consumerdirect/list-headers.webp" width="1160" height="423" alt="Action list with a short header and a line of detail under each one" loading="lazy">
+          </li>
+          <li class="is-shipped">
+            <div>
+              <p class="cs-card-label">Shipped</p>
+              <h4>One bold line</h4>
+              <p>Larger text, with what the member still has waiting in blue.</p>
+            </div>
+            <img src="/media/consumerdirect/list-final.webp" width="1160" height="356" alt="Shipped action list with one bold line per action" loading="lazy">
+          </li>
+        </ul>
+
+        <h3 class="cs-sub">Placing help next to “technical issues”</h3>
+        <p>A member leaving over a technical issue may have a problem support can fix. I tried four ways to offer help once they pick that reason on the second screen.</p>
+        <ul class="cd-tries">
+          <li>
+            <div>
+              <p class="cs-card-label">Draft</p>
+              <h4>Side panel</h4>
+              <p>Had every contact detail, but sat away from the choice they’d just made.</p>
+            </div>
+            <img src="/media/consumerdirect/support-side.webp" width="1500" height="370" alt="Support details in a panel to the right of the list of reasons" loading="lazy">
+          </li>
+          <li>
+            <div>
+              <p class="cs-card-label">Draft</p>
+              <h4>Expanded panel</h4>
+              <p>Kept help in place, but added a lot to read in the middle of a form.</p>
+            </div>
+            <img src="/media/consumerdirect/support-expanded.webp" width="1160" height="250" alt="Support phone number, hours and request form expanded under the selected reason" loading="lazy">
+          </li>
+          <li>
+            <div>
+              <p class="cs-card-label">Draft</p>
+              <h4>Button only</h4>
+              <p>Took the least space, but didn’t say what the button was for.</p>
+            </div>
+            <img src="/media/consumerdirect/support-button.webp" width="1160" height="160" alt="A Contact Us button inside the selected reason" loading="lazy">
+          </li>
+          <li class="is-shipped">
+            <div>
+              <p class="cs-card-label">Shipped</p>
+              <h4>Compact banner</h4>
+              <p>One sentence and one button, right below the reason.</p>
+            </div>
+            <img src="/media/consumerdirect/support-final.webp" width="1160" height="240" alt="A one-line support banner with a Contact Us button under the selected reason" loading="lazy">
+          </li>
+        </ul>
+
+        <h3 class="cs-sub">Giving both choices equal weight</h3>
+        <p>My drafts made Keep My Account a solid orange button and left canceling as an outline, which nudged members toward staying. Our legal team pushed for the two choices to carry equal weight, so I made both buttons outlines of the same size. Now the design doesn’t favor either choice, and the reasons to stay have to come from the content.</p>
+        <ul class="cd-tries">
+          <li>
+            <div>
+              <p class="cs-card-label">Draft</p>
+              <h4>One loud button</h4>
+              <p>Keep My Account stands out, and canceling looks secondary.</p>
+            </div>
+            <img src="/media/consumerdirect/buttons-draft.webp" width="1160" height="100" alt="Continue to Cancel as an outlined button beside a solid orange Keep My Account button" loading="lazy">
+          </li>
+          <li class="is-shipped">
+            <div>
+              <p class="cs-card-label">Shipped</p>
+              <h4>Two equal buttons</h4>
+              <p>Same size and style, so either choice is easy to find.</p>
+            </div>
+            <img src="/media/consumerdirect/buttons-final.webp" width="1160" height="100" alt="Keep My Account and Continue to Cancel as matching outlined buttons" loading="lazy">
+          </li>
+        </ul>
       </section>
 
       <!-- ─── Solution ─── -->
@@ -199,7 +301,7 @@
           <h3>Screen 1: the personalized action list and support come first</h3>
           <p>The action list leads the screen, with the highest-impact actions, like points still available, ranked first. The support card sits right below it for every member, instead of only for members who picked “Technical issues”.</p>
           <figure class="cs-figure cs-wide cs-shots">
-            <img src="https://framerusercontent.com/images/a2P22mpToaBG0TjSxoXAkAlN8QQ.png" alt="Screen 1: personalized action list with the support card below it" loading="lazy">
+            <img src="/media/consumerdirect/final-step1.webp" width="1920" height="1160" alt="Screen 1: personalized action list with the support card below it" loading="lazy">
           </figure>
         </article>
 
@@ -207,8 +309,11 @@
           <h3>Screen 2: asking why they’re leaving last</h3>
           <p>Asking for a reason up front made members commit to leaving before they’d seen what they would lose. The reason now comes last and is optional. Picking “Technical issues” shows an inline support banner, and members whose subscribing partner offers a plan option see it below the reason, whatever they chose.</p>
           <figure class="cs-figure cs-wide cs-stack cs-shots">
-            <img src="https://framerusercontent.com/images/rTRqmX0u3cktmzmwsSYSo6CaTUY.png" alt="Screen 2: reason for leaving, with the plan offer below it" loading="lazy">
-            <img src="https://framerusercontent.com/images/y0C7A4sewdXtQwRRUeawZEpamY.png" alt="Screen 2 with the Essential Plan details open" loading="lazy">
+            <img src="/media/consumerdirect/final-step2.webp" width="1920" height="1400" alt="Screen 2: “I’m having technical issues” is selected, with the support banner under it and the plan offer below" loading="lazy">
+          </figure>
+          <p class="cs-after-fig">“See Details” opens the plan without leaving the screen, so members can compare it before deciding.</p>
+          <figure class="cs-figure cd-modal">
+            <img src="/media/consumerdirect/final-plan.webp" width="613" height="893" alt="Essential Plan details, with equal No Thanks and Switch to Essential Plan buttons" loading="lazy">
           </figure>
         </article>
       </section>
@@ -223,31 +328,26 @@
             <span>screens to cancel</span>
           </div>
           <div class="cs-lead-stat">
-            <strong>3 → 1</strong>
-            <span>paths through the flow</span>
+            <strong>9.6% → 12.5%</strong>
+            <span>save rate</span>
           </div>
         </div>
-        <p>The new flow is live in production. I don’t have post-launch numbers to share, so I can’t say yet whether it keeps more members. These are the three measures I’d use to judge it.</p>
-        <ul class="cs-cards cs-cards-3">
+        <p>The new flow launched in September 2026. In the eight months before launch, 9.6% of members who started canceling decided to keep their account. From September through mid-December, that rose to 12.5%.</p>
+        <ul class="cs-cards cs-cards-2">
           <li>
-            <p class="cs-card-label">Retention</p>
-            <h3>Save rate</h3>
-            <p>The share of members who start canceling and decide to stay, compared with the original flow.</p>
+            <p class="cs-card-label">Every member type</p>
+            <h3>Up for all three groups</h3>
+            <p>The save rate rose for new, trial, and long-term members.</p>
           </li>
           <li>
-            <p class="cs-card-label">Offer</p>
-            <h3>Plan switches</h3>
-            <p>How many members move to a lower-priced plan instead of leaving.</p>
-          </li>
-          <li>
-            <p class="cs-card-label">Ease of leaving</p>
-            <h3>Completed cancellations</h3>
-            <p>Whether members who still want to cancel can finish both screens without contacting support.</p>
+            <p class="cs-card-label">Top action</p>
+            <h3>67% click-through</h3>
+            <p>Two in three members who were shown points still available clicked it, the most of anything in the flow.</p>
           </li>
         </ul>
-        <p class="cs-after-cards">Save rate and ease of leaving have to be read together. If more members stayed only because canceling got harder, the redesign wouldn’t have worked.</p>
+        <p class="cs-after-cards">A higher save rate only counts if leaving stayed easy, and every member can still cancel in two screens. Next, I’d track how many members switch plans and whether members who want to leave can finish without contacting support.</p>
         <h3 class="cs-sub">What I learned</h3>
-        <p>A cancellation flow sits right where user needs and business goals pull in opposite directions. Members need a quick, predictable way out, and the business wants to keep them. This project showed me those goals don’t always have to compete. Giving every member the same two screens made canceling shorter, and it also put the parts that kept the most members in front of everyone.</p>
+        <p>A cancellation flow sits right where user needs and business goals pull in opposite directions. Members need a quick, predictable way out, and the business wants to keep them. This project showed me those goals don’t always have to compete. Giving every member the same two screens made canceling shorter, and it also put the parts that kept the most members in front of everyone. A larger share of members chose to stay as a result.</p>
         <p>Retention data showed us where members stayed, but not why. Next time, I’d pair it with member interviews to understand the reasons behind the numbers.</p>
         <p>As the sole designer, I relied on people outside of design to understand the problem. Our product manager, data team, legal team, and developers gave me context I couldn’t have found on my own, from the retention data behind each screen to what an online cancellation had to allow.</p>
       </section>
@@ -259,7 +359,7 @@
   <footer class="cs-end">
     <p class="cs-end-thanks">Thank you for reading!</p>
     <div class="cs-next">
-      <a href="./feastly.html"><span class="cs-num">03</span> Feastly <svg class="cs-next-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h9.5M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="./feastly.html">Feastly <svg class="cs-next-arrow" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2 7h9.5M7.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </footer>
 </main>
