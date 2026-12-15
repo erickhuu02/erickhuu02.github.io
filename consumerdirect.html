@@ -71,8 +71,8 @@
       <!-- ─── Problem ─── -->
       <section id="problem" class="cs-section">
         <p class="cs-eyebrow">The problem</p>
-        <h2>SmartCredit’s cancellation flow needed fewer screens</h2>
-        <p>Canceling a SmartCredit membership took up to 5 screens across 3 branching paths. The goal was fewer screens without losing the parts that actually kept members. I also gave the screens a visual overhaul to match SmartCredit’s current design direction.</p>
+        <h2>One early choice hid the best reasons to stay</h2>
+        <p>Canceling a SmartCredit membership took up to 5 screens across 3 branching paths. The first screen asked why members were leaving, and their answer decided whether they ever saw their personalized action list or a way to reach support. The goal was fewer screens without losing the parts that actually kept members. I also gave the screens a visual overhaul to match SmartCredit’s current design direction.</p>
         <ul class="cs-cards cs-cards-2">
           <li>
             <p class="cs-card-label">Who it’s for</p>
@@ -92,7 +92,7 @@
         <p class="cs-eyebrow">Original flow</p>
         <h2>In the original flow, one early choice decided what members saw</h2>
         <p>Members had to pick a reason for leaving before anything else, and that one tap decided which screens followed. Only “Technical issues” led to customer support. “Too expensive” skipped straight to the offer, and every other reason led to the personalized action list.</p>
-        <p>Members couldn’t predict where a choice would take them, and the two things that kept members most were each hidden from anyone who took a different path.</p>
+        <p>Members couldn’t predict where a choice would take them, and two things that helped keep members were each hidden from anyone who took a different path.</p>
         <figure class="cs-figure cs-wide">
           <svg class="cd-flow cd-flow-wide" viewBox="0 0 1000 380" role="img" aria-labelledby="cd-flow-title">
             <title id="cd-flow-title">Original flow, simplified: the reason a member picks first sends them down one of three paths. Only the technical-issues path shows support, only the other-reasons path shows the action list, and too expensive skips both. All three then merge into the offer and two confirmation screens.</title>
@@ -106,7 +106,7 @@
             <g class="cd-node"><rect x="538" y="166" width="122" height="48" rx="10"/><text x="599.0" y="187" class="t">Last-chance offer</text><text x="599.0" y="204" class="s">if partner allows</text></g>
             <g class="cd-node"><rect x="698" y="166" width="122" height="48" rx="10"/><text x="759.0" y="187" class="t">Confirm ×2</text><text x="759.0" y="204" class="s">closure, features lost</text></g>
             <g class="cd-pill"><rect x="858" y="172" width="142" height="36" rx="18"/><text x="929.0" y="195">Cancelled</text></g>
-            <g class="cd-legend"><rect x="0" y="352" width="22" height="16" rx="4"/><text x="32" y="365">Kept the most members, but each one only appeared on a single path</text></g>
+            <g class="cd-legend"><rect x="0" y="352" width="22" height="16" rx="4"/><text x="32" y="365">Helped keep members, but each one only appeared on a single path</text></g>
           </svg>
           <svg class="cd-flow cd-flow-tall" viewBox="0 0 300 510" role="img" aria-labelledby="cd-flow-tall-title">
             <title id="cd-flow-tall-title">Original flow, simplified: the reason a member picks first sends them down one of three paths. Only the technical-issues path shows support, only the other-reasons path shows the action list, and too expensive skips both. All three then merge into the offer and two confirmation screens.</title>
@@ -120,7 +120,7 @@
             <g class="cd-node"><rect x="70" y="256" width="160" height="48" rx="10"/><text x="150" y="277" class="t">Last-chance offer</text><text x="150" y="294" class="s">if partner allows</text></g>
             <g class="cd-node"><rect x="70" y="330" width="160" height="48" rx="10"/><text x="150" y="351" class="t">Confirm ×2</text><text x="150" y="368" class="s">closure, features lost</text></g>
             <g class="cd-pill"><rect x="80" y="404" width="140" height="36" rx="18"/><text x="150" y="427">Cancelled</text></g>
-            <g class="cd-legend"><rect x="1" y="474" width="22" height="16" rx="4"/><text x="32" y="487">Kept the most members, but each</text><text x="32" y="505">one only appeared on a single path</text></g>
+            <g class="cd-legend"><rect x="1" y="474" width="22" height="16" rx="4"/><text x="32" y="487">Helped keep members, but each</text><text x="32" y="505">one only appeared on a single path</text></g>
           </svg>
           <figcaption>Original flow, simplified</figcaption>
         </figure>
@@ -159,7 +159,7 @@
         <p>Removing that dependency means every member sees the options most likely to keep them, in the order data showed works best, and the path to cancel is the same two predictable screens for everyone.</p>
 
         <h3 class="cs-sub">Working with legal to keep canceling simple</h3>
-        <p>Keeping members only mattered if they could still leave easily. I worked with our legal team to break down what the rules meant for an online cancellation, then reviewed the final flow with them so the retention screens stayed within those limits and members could still cancel easily. Their feedback also changed the final buttons, which I show in the next section.</p>
+        <p>Keeping members only mattered if they could still leave easily. I worked with our legal team to break down what the rules meant for an online cancellation, then reviewed the final flow with them so the retention screens stayed within those limits and members could still cancel easily.</p>
       </section>
 
       <!-- ─── Exploration ─── -->
@@ -169,7 +169,7 @@
         <p>The research told me what to keep. However, it didn’t tell me where each part should go, how much it should say, or how hard it should push. These are the four decisions I worked through before the final flow.</p>
 
         <h3 class="cs-sub">Giving support the offer’s place on the first screen</h3>
-        <p>An early two-step draft put the Essential Plan offer under the action list and left support as a small link below the buttons. But support was one of the two things that kept the most members, and the offer wasn’t. I gave support its own card on the first screen and moved the offer to the second.</p>
+        <p>An early draft put the Essential Plan offer under the action list and left support as a small link below the buttons. Both support and the offer helped keep members, but a cheaper plan made more business sense on the second screen, where members are more committed to leaving. So I moved the offer there and gave support its own card on the first screen.</p>
         <ul class="cd-pair">
           <li><p class="cs-card-label">Draft</p><img src="/media/consumerdirect/draft-offer-first.webp" width="1160" height="1050" alt="Draft of screen 1: action list, then a plan offer, with support as a small link under the buttons" loading="lazy"></li>
           <li class="is-shipped"><p class="cs-card-label">Shipped</p><img src="/media/consumerdirect/final-step1-crop.webp" width="1160" height="1050" alt="Shipped screen 1: action list, then a full support card, with two equal buttons" loading="lazy"></li>
@@ -242,7 +242,7 @@
         </ul>
 
         <h3 class="cs-sub">Giving both choices equal weight</h3>
-        <p>My drafts made Keep My Account a solid orange button and left canceling as an outline, which nudged members toward staying. Our legal team pushed for the two choices to carry equal weight, so I made both buttons outlines of the same size. Now the design doesn’t favor either choice, and the reasons to stay have to come from the content.</p>
+        <p>My drafts made Keep My Account a solid orange button and left canceling as an outline, which nudged members toward staying. After discussing it with our legal team, I chose to give both buttons equal weight, with matching outlines and the same size. Now the design doesn’t favor either choice, and the reasons to stay have to come from the content.</p>
         <ul class="cd-tries">
           <li>
             <div>
@@ -279,7 +279,7 @@
             <g class="cd-pill"><rect x="810" y="182" width="150" height="36" rx="18"/><text x="885.0" y="205">Cancelled</text></g>
             <g class="cd-pill cd-pill-light"><rect x="225.0" y="42" width="160" height="36" rx="18"/><text x="305.0" y="65">Keeps account</text></g>
             <g class="cd-pill cd-pill-light"><rect x="535.0" y="42" width="160" height="36" rx="18"/><text x="615.0" y="65">Keeps account</text></g>
-            <g class="cd-legend"><rect x="0" y="282" width="22" height="16" rx="4"/><text x="32" y="295">Kept the most members, now shown to every member first</text></g>
+            <g class="cd-legend"><rect x="0" y="282" width="22" height="16" rx="4"/><text x="32" y="295">Helped keep members, now shown to every member first</text></g>
           </svg>
           <svg class="cd-flow cd-flow-tall" viewBox="0 0 300 330" role="img" aria-labelledby="cd-flow-new-tall-title">
             <title id="cd-flow-new-tall-title">Final flow, simplified: every member sees the same two screens. Screen 1 shows the personalized action list and support. Screen 2 asks for an optional reason. Members can keep their account from either screen.</title>
@@ -291,7 +291,7 @@
             <g class="cd-node"><rect x="1" y="140" width="175" height="64" rx="10"/><text x="88.5" y="161" class="t">Optional reason</text><text x="88.5" y="178" class="s">Screen 2 · support</text><text x="88.5" y="193" class="s">banner, plan offer</text></g>
             <g class="cd-pill cd-pill-light"><rect x="196" y="154" width="103" height="36" rx="18"/><text x="247.5" y="177">Keeps account</text></g>
             <g class="cd-pill"><rect x="18" y="232" width="140" height="36" rx="18"/><text x="88" y="255">Cancelled</text></g>
-            <g class="cd-legend"><rect x="1" y="296" width="22" height="16" rx="4"/><text x="32" y="309">Kept the most members, now</text><text x="32" y="327">shown to every member first</text></g>
+            <g class="cd-legend"><rect x="1" y="296" width="22" height="16" rx="4"/><text x="32" y="309">Helped keep members, now</text><text x="32" y="327">shown to every member first</text></g>
           </svg>
           <figcaption>Final flow, simplified</figcaption>
         </figure>
@@ -344,10 +344,11 @@
             <p>Two in three members who were shown points still available clicked it, the most of anything in the flow.</p>
           </li>
         </ul>
-        <p class="cs-after-cards">A higher save rate only counts if leaving stayed easy, and every member can still cancel in two screens. Next, I’d track how many members switch plans and whether members who want to leave can finish without contacting support.</p>
+        <p class="cs-after-cards">A higher save rate only counts if leaving stayed easy, and every member can still cancel in two screens.</p>
+        <h3 class="cs-sub">Where I’d push further</h3>
+        <p>This flow still tries to persuade people who have decided to leave. Cutting it to two screens, making the reason optional, and giving both buttons equal weight made it fairer, but “Don’t Close Yet, You’ll Miss Out” still leans on loss. Next, I’d test a neutral headline. Alongside the save rate, I’d track how quickly members can cancel, whether they can finish without contacting support, and how many switch plans.</p>
         <h3 class="cs-sub">What I learned</h3>
-        <p>A cancellation flow sits right where user needs and business goals pull in opposite directions. Members need a quick, predictable way out, and the business wants to keep them. This project showed me those goals don’t always have to compete. Giving every member the same two screens made canceling shorter, and it also put the parts that kept the most members in front of everyone. A larger share of members chose to stay as a result.</p>
-        <p>Retention data showed us where members stayed, but not why. Next time, I’d pair it with member interviews to understand the reasons behind the numbers.</p>
+        <p>A cancellation flow sits right where user needs and business goals pull in opposite directions. Members need a quick, predictable way out, and the business wants to keep them. This project showed me those goals don’t always have to compete. Giving every member the same two screens made canceling shorter, and it also put the parts that helped keep members in front of everyone. After launch, a larger share of members chose to stay.</p>
         <p>As the sole designer, I relied on people outside of design to understand the problem. Our product manager, data team, legal team, and developers gave me context I couldn’t have found on my own, from the retention data behind each screen to what an online cancellation had to allow.</p>
       </section>
 
