@@ -87,6 +87,7 @@ img, video { display: block; max-width: 100%; }
 /* research: one lead stat, then the barriers as bars */
 .cs-lead-stat { display: flex; align-items: baseline; gap: 20px; margin-top: 36px; padding: 20px 0; }
 .cs-lead-stat strong { white-space: nowrap; font-family: var(--f-head); font-weight: 700; font-size: clamp(28px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.02em; min-width: clamp(64px, 7vw, 88px); }
+.cs-lead-stat small { font-size: .72em; margin-left: .04em; }   /* percent signs, so the numbers lead */
 .cs-lead-stat span { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.5; }
 @media (min-width: 720px) { .cs-lead-stat span { white-space: nowrap; } }   /* one line where it fits */
 /* heading with its stat on the same line */
