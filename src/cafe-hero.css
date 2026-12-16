@@ -59,6 +59,8 @@
     flex-direction: column;
     gap: 12px;
   }
+  /* pushed right, so the text sits beside the Selected work card */
+  .cafe-intro .cafe-tagline { width: 17.4em; max-width: 100%; margin-left: auto; }
   .work-wrap { display: contents; }
   /* card fills from --top down to just above the sidewalk; its video
      screen stretches to take up whatever height the list leaves */
