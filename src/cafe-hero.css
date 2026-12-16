@@ -23,8 +23,8 @@
     --top: clamp(112px, 14svh, 160px);       /* card's top edge */
     --card-w: clamp(460px, 50vw, 1100px);
     /* The card runs from --top down to just above the sidewalk (≈ 93svh).
-       The text is centred on its optical centre, 42% of the way down, which
-       reads as "middle" better than the true middle does. --text-half is
+       --mid is its optical centre, 42% of the way down. It sets how tall the
+       café may grow; the text itself sits higher (see .cafe-intro). --text-half is
        half the name + tagline block; the café's roof stays below the text. */
     --mid: calc(var(--top) + (93svh - var(--top)) * 0.42);
     --text-half: calc((0.9 * clamp(56px, 5vw, 88px) + 12px + 3.2 * clamp(14px, 1.1vw, 16px)) / 2);
@@ -51,7 +51,8 @@
   .cafe-intro {
     position: absolute;
     left: var(--edge);
-    top: var(--mid);
+    /* sits higher than --mid, which only sizes the café, so there is sky between text and roof */
+    top: calc(var(--top) + (93svh - var(--top)) * 0.25);
     transform: translateY(-50%);
     width: min(760px, 100vw - var(--edge-v) - var(--gut) - var(--card-w) - 48px);
     display: flex;
@@ -105,30 +106,32 @@
 .cafe-tagline {
   margin: 0;
   text-wrap: balance;   /* even lines, no stray last words */
-  font-family: var(--f-body);
+  font-family: 'Archivo', system-ui, sans-serif;   /* same as the case study titles */
   font-size: clamp(19px, 1.8vw, 28px);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
   color: #2A2520;
 }
-/* greeting: the headline, in the same font as the tagline */
+/* greeting: the headline */
 .cafe-hello {
   display: flex;   /* always its own line */
   width: fit-content;
   align-items: flex-end;
-  gap: 14px;
+  gap: 12px;
   white-space: nowrap;
   margin-bottom: .16em;
   font-size: clamp(36px, 3.6vw, 56px);
   font-weight: 700;
   line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 /* pixel Eric: 11 × 16 art pixels, sized in whole multiples so they stay square.
    Waves hello, then blinks and bobs; every move is a hard step, like a sprite. */
-.cafe-me { --p: 4px; flex: none; width: calc(11 * var(--p)); height: calc(16 * var(--p)); }
-@media (min-width: 1280px) { .cafe-me { --p: 5px; } }
-@media (max-width: 359px) { .cafe-me { --p: 3px; } .cafe-hello { font-size: 32px; gap: 8px; } }
+.cafe-me { --p: 3px; flex: none; width: calc(11 * var(--p)); height: calc(16 * var(--p)); }
+@media (min-width: 1280px) { .cafe-me { --p: 4px; } }
+@media (max-width: 359px) { .cafe-hello { font-size: 32px; gap: 8px; } }
 .me-up1, .me-up2 { opacity: 0; }
 .me-down { animation: me-down 7s step-end infinite; }
 .me-up1 { animation: me-up1 7s step-end infinite; }
