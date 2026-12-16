@@ -91,6 +91,8 @@
     text-align: center;
   }
   .cafe-intro .cafe-hello { margin-inline: auto; }
+  /* nudged down to sit midway between the nav and the roof; the café stays put */
+  .cafe-intro { position: relative; z-index: 1; top: calc(min(100vw, 760px) * 0.104 - 19px); }
   /* café block (x 0…480) centred, at most 760px wide; scenery fills the sides */
   .cafe-art {
     position: relative;
