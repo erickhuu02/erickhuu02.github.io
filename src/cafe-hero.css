@@ -87,6 +87,7 @@
     align-items: center;
     text-align: center;
   }
+  .cafe-intro .cafe-hello { margin-inline: auto; }
   /* café block (x 0…480) centred, at most 760px wide; scenery fills the sides */
   .cafe-art {
     position: relative;
@@ -103,14 +104,46 @@
 
 .cafe-tagline {
   margin: 0;
+  text-wrap: balance;   /* even lines, no stray last words */
   font-family: var(--f-body);
-  font-size: clamp(15px, max(1.7vw, min(5vw, 18px)), 26px);   /* shrinks a little on very narrow phones so "Currently @ConsumerDirect" fits */
-  font-weight: 700;
+  font-size: clamp(19px, 1.8vw, 28px);
+  font-weight: 400;
   line-height: 1.45;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: #2A2520;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+/* greeting: the headline, in the same font as the tagline */
+.cafe-hello {
+  display: flex;   /* always its own line */
+  width: fit-content;
+  align-items: flex-end;
+  gap: 14px;
+  white-space: nowrap;
+  margin-bottom: .16em;
+  font-size: clamp(36px, 3.6vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* pixel Eric: 11 × 16 art pixels, sized in whole multiples so they stay square.
+   Waves hello, then blinks and bobs; every move is a hard step, like a sprite. */
+.cafe-me { --p: 4px; flex: none; width: calc(11 * var(--p)); height: calc(16 * var(--p)); }
+@media (min-width: 1280px) { .cafe-me { --p: 5px; } }
+@media (max-width: 359px) { .cafe-me { --p: 3px; } .cafe-hello { font-size: 32px; gap: 8px; } }
+.me-up1, .me-up2 { opacity: 0; }
+.me-down { animation: me-down 7s step-end infinite; }
+.me-up1 { animation: me-up1 7s step-end infinite; }
+.me-up2 { animation: me-up2 7s step-end infinite; }
+.me-eyes { animation: me-blink 3.5s step-end infinite; }
+.me-head { animation: me-bob 1.4s step-end infinite; }
+@keyframes me-down { 0% { opacity: 1; } 6% { opacity: 0; } 34% { opacity: 1; } }
+@keyframes me-up1 { 0% { opacity: 0; } 6% { opacity: 1; } 10% { opacity: 0; } 14% { opacity: 1; } 18% { opacity: 0; } 22% { opacity: 1; } 26% { opacity: 0; } 30% { opacity: 1; } 34% { opacity: 0; } }
+@keyframes me-up2 { 0% { opacity: 0; } 10% { opacity: 1; } 14% { opacity: 0; } 18% { opacity: 1; } 22% { opacity: 0; } 26% { opacity: 1; } 30% { opacity: 0; } }
+@keyframes me-blink { 0% { opacity: 1; } 80% { opacity: 0; } 84% { opacity: 1; } }
+@keyframes me-bob { 0% { transform: none; } 50% { transform: translateY(1px); } }   /* 1px here is one art pixel */
+@media (prefers-reduced-motion: reduce) {
+  .cafe-me * { animation: none; }
+  .me-down { opacity: 0; }
+  .me-up1 { opacity: 1; }   /* holds the wave */
 }
 
 /* Window button, "View menu" tag and the CLOSED shutter all live in scene units */
