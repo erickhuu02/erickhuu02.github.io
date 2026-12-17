@@ -19,15 +19,8 @@
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 24px;
-}
-.site-footer-name {
-  margin: 0;
-  font-family: 'VT323', monospace;
-  font-size: clamp(44px, 4.5vw, 64px);
-  line-height: 1;
-  text-shadow: 3px 3px 0 #543221;
 }
 .site-footer-links { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .site-footer-links a {
