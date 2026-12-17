@@ -74,10 +74,9 @@
     .ab-facts li:nth-child(2) { --sw: #E2B45A; }
     .ab-facts li:nth-child(3) { --sw: #7F9468; }
     .ab-links { display: flex; flex-wrap: wrap; gap: 12px; }
-    .ab-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid #3A332C; background: #FBF8F2; color: #2F2A25; text-decoration: none; font-family: 'Pixelify Sans', monospace; font-size: 16px; }
-    .ab-links a.pri { background: #9A5A38; border-color: #9A5A38; color: #FBF8F2; box-shadow: 4px 4px 0 #3A332C; }
+    .ab-links a { display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid #3A332C; background: #FBF8F2; color: #2F2A25; box-shadow: 4px 4px 0 rgba(58, 51, 44, .28); }   /* same icon buttons as the footer */
+    .ab-links svg { display: block; width: 28px; height: 28px; }
     .ab-links a:hover { background: #EFE8DC; }
-    .ab-links a.pri:hover { background: #87492A; }
     .ab-links a:focus-visible { outline: 3px solid #B8714A; outline-offset: 2px; }
 
 
@@ -107,9 +106,10 @@
     }
 
     /* grass verge (src/grass.css) at the street's pixel size */
-    .ab-more { --grass-u: max(100vw / 880, 360px / 314); }
+    .ab-more, .site-footer { --grass-u: max(100vw / 880, 360px / 314); }
     .ab-card.ab-gallery { width: min(100%, 1100px); flex: none; }
   </style>
+  <link rel="stylesheet" href="/src/site-footer.css">
 </head>
 <body>
 
@@ -533,9 +533,8 @@
           <li>Outside of design: thrifting and collecting trading cards</li>
         </ul>
         <div class="ab-links">
-          <a class="pri" href="mailto:erickhuu02@gmail.com">Email</a>
-          <a href="https://www.linkedin.com/in/eric-khuu/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-          <a href="/Eric-Khuu-Resume.pdf" target="_blank" rel="noopener">Resume<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href="https://www.linkedin.com/in/eric-khuu/" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="2" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="2" y="4" width="2" height="1"/><rect x="5" y="4" width="2" height="1"/><rect x="8" y="4" width="3" height="1"/><rect x="2" y="5" width="2" height="1"/><rect x="5" y="5" width="7" height="1"/><rect x="2" y="6" width="2" height="1"/><rect x="5" y="6" width="3" height="1"/><rect x="10" y="6" width="2" height="1"/><rect x="2" y="7" width="2" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="10" y="7" width="2" height="1"/><rect x="2" y="8" width="2" height="1"/><rect x="5" y="8" width="2" height="1"/><rect x="10" y="8" width="2" height="1"/><rect x="2" y="9" width="2" height="1"/><rect x="5" y="9" width="2" height="1"/><rect x="10" y="9" width="2" height="1"/><rect x="2" y="10" width="2" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="10" y="10" width="2" height="1"/><rect x="2" y="11" width="2" height="1"/><rect x="5" y="11" width="2" height="1"/><rect x="10" y="11" width="2" height="1"/></svg><span class="sr-only">LinkedIn (opens in a new tab)</span></a>
+          <a href="mailto:erickhuu02@gmail.com"><svg viewBox="0 0 14 14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="2" width="14" height="1"/><rect x="0" y="3" width="3" height="1"/><rect x="11" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="2" height="1"/><rect x="10" y="4" width="2" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="2" height="1"/><rect x="9" y="5" width="2" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="4" y="6" width="2" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="5" y="7" width="4" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="6" y="8" width="2" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="0" y="11" width="14" height="1"/></svg><span class="sr-only">Email Eric</span></a>
         </div>
       </div>
     </div>
@@ -555,6 +554,16 @@
     </ul>
   </div>
 </section>
+
+<footer class="site-footer">
+  <div class="site-footer-in">
+    <p class="site-footer-name">Eric Khuu</p>
+    <ul class="site-footer-links">
+      <li><a href="https://www.linkedin.com/in/eric-khuu/" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="2" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="2" y="4" width="2" height="1"/><rect x="5" y="4" width="2" height="1"/><rect x="8" y="4" width="3" height="1"/><rect x="2" y="5" width="2" height="1"/><rect x="5" y="5" width="7" height="1"/><rect x="2" y="6" width="2" height="1"/><rect x="5" y="6" width="3" height="1"/><rect x="10" y="6" width="2" height="1"/><rect x="2" y="7" width="2" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="10" y="7" width="2" height="1"/><rect x="2" y="8" width="2" height="1"/><rect x="5" y="8" width="2" height="1"/><rect x="10" y="8" width="2" height="1"/><rect x="2" y="9" width="2" height="1"/><rect x="5" y="9" width="2" height="1"/><rect x="10" y="9" width="2" height="1"/><rect x="2" y="10" width="2" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="10" y="10" width="2" height="1"/><rect x="2" y="11" width="2" height="1"/><rect x="5" y="11" width="2" height="1"/><rect x="10" y="11" width="2" height="1"/></svg><span class="sr-only">LinkedIn (opens in a new tab)</span></a></li>
+      <li><a href="mailto:erickhuu02@gmail.com"><svg viewBox="0 0 14 14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="2" width="14" height="1"/><rect x="0" y="3" width="3" height="1"/><rect x="11" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="2" height="1"/><rect x="10" y="4" width="2" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="2" height="1"/><rect x="9" y="5" width="2" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="4" y="6" width="2" height="1"/><rect x="8" y="6" width="2" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="5" y="7" width="4" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="6" y="8" width="2" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="0" y="11" width="14" height="1"/></svg><span class="sr-only">Email Eric</span></a></li>
+    </ul>
+  </div>
+</footer>
 
 </body>
 </html>

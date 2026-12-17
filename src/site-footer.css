@@ -1,0 +1,49 @@
+/* ─── Site footer: a pixel cross-section of grass and soil ───
+   The tile is 74 × 83 art pixels and repeats seamlessly sideways.
+   --px is the size of one art pixel on the page. */
+.site-footer {
+  --px: 4px;
+  --turf: calc(var(--px) * 12);   /* grass rows at the top of the tile */
+  position: relative;
+  padding: calc(var(--turf) + 48px) 0 56px;
+  /* soil tile (its grass is see-through) over the same lawn texture as grass.css;
+     --grass-u is set by pages that have a lawn, so the blades are the same size */
+  background:
+    url("/media/footer-soil.png") center top / calc(var(--px) * 74) auto repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='32' height='16' fill='%238C9C78'/%3E%3Crect x='2' y='3' width='1' height='2' fill='%236E8257'/%3E%3Crect x='4' y='3' width='1' height='2' fill='%236E8257'/%3E%3Crect x='3' y='4' width='1' height='2' fill='%237F9468'/%3E%3Crect x='11' y='9' width='1' height='2' fill='%236E8257'/%3E%3Crect x='13' y='9' width='1' height='2' fill='%236E8257'/%3E%3Crect x='12' y='10' width='1' height='2' fill='%237F9468'/%3E%3Crect x='20' y='2' width='1' height='2' fill='%236E8257'/%3E%3Crect x='22' y='2' width='1' height='2' fill='%236E8257'/%3E%3Crect x='21' y='3' width='1' height='2' fill='%237F9468'/%3E%3Crect x='27' y='11' width='1' height='2' fill='%236E8257'/%3E%3Crect x='29' y='11' width='1' height='2' fill='%236E8257'/%3E%3Crect x='28' y='12' width='1' height='2' fill='%237F9468'/%3E%3Crect x='6' y='13' width='1' height='2' fill='%236E8257'/%3E%3Crect x='8' y='13' width='1' height='2' fill='%236E8257'/%3E%3Crect x='7' y='14' width='1' height='2' fill='%237F9468'/%3E%3Crect x='16' y='6' width='1' height='2' fill='%236E8257'/%3E%3Crect x='18' y='6' width='1' height='2' fill='%236E8257'/%3E%3Crect x='17' y='7' width='1' height='2' fill='%237F9468'/%3E%3Crect x='8' y='1' width='1' height='1' fill='%23A3B08E'/%3E%3Crect x='9' y='1' width='1' height='1' fill='%23A3B08E'/%3E%3Crect x='24' y='7' width='1' height='1' fill='%23A3B08E'/%3E%3Crect x='25' y='7' width='1' height='1' fill='%23A3B08E'/%3E%3Crect x='14' y='14' width='1' height='1' fill='%23A3B08E'/%3E%3Crect x='15' y='14' width='1' height='1' fill='%23A3B08E'/%3E%3Crect x='30' y='4' width='1' height='1' fill='%23A3B08E'/%3E%3Crect x='31' y='4' width='1' height='1' fill='%23A3B08E'/%3E%3Crect x='3' y='8' width='1' height='1' fill='%23A3B08E'/%3E%3Crect x='4' y='8' width='1' height='1' fill='%23A3B08E'/%3E%3Crect x='18' y='11' width='1' height='1' fill='%23E2B45A'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23F3EEE3'/%3E%3C/svg%3E") 0 0 / calc(var(--grass-u, 2px) * 32) calc(var(--grass-u, 2px) * 16) #8C9C78;
+  image-rendering: pixelated;
+  color: #FBF3E4;
+}
+.site-footer-in {
+  width: min(1280px, calc(100% - 2 * clamp(16px, 4vw, 64px)));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.site-footer-name {
+  margin: 0;
+  font-family: 'VT323', monospace;
+  font-size: clamp(44px, 4.5vw, 64px);
+  line-height: 1;
+  text-shadow: 3px 3px 0 #543221;
+}
+.site-footer-links { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.site-footer-links a {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: #FBF3E4;
+  border: 3px solid #231828;
+  box-shadow: 4px 4px 0 #543221;
+  color: #231828;
+}
+.site-footer-links svg { display: block; width: 28px; height: 28px; }   /* 14 art pixels × 2 */
+.site-footer-links a:focus-visible { outline: 3px solid #FBF3E4; outline-offset: 3px; }
+.site-footer-links a:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #543221; }
+@media (hover: hover) { .site-footer-links a:hover { background: #C3D0AE; } }
+@media (max-width: 600px) {
+  .site-footer { --px: 3px; padding: calc(var(--turf) + 36px) 0 44px; }
+}
