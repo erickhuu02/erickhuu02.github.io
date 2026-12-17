@@ -6,7 +6,7 @@
   --frame: #3A332C;
   --accent: #5A5048;   /* accents use the muted text colour, no extra hue */
   --paper: #FAFAFA;   /* soft off-white page */
-  --card: #F0F0F2;    /* light grey cards on it */
+  --card: #F4F4F6;    /* light grey cards on it */
   --f-head: 'Archivo', system-ui, sans-serif;
   --f-body: 'Lato', system-ui, sans-serif;
   --f-pixel: 'VT323', monospace;
@@ -92,8 +92,18 @@ img, video { display: block; max-width: 100%; }
 .cs-lead-stat span { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.5; }
 @media (min-width: 720px) { .cs-lead-stat span { white-space: nowrap; } }   /* one line where it fits */
 /* heading with its stat on the same line */
-.cs-head-stat { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 32px; }
-.cs-head-stat .cs-lead-stat { margin: 0 0 20px; padding: 16px 24px; background: var(--card); border-radius: var(--card-r-sm); }
+/* the two stats always share a line: heading above them on small screens, beside them from 760px */
+.cs-head-stat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; margin-bottom: 20px; }
+.cs-head-stat h2 { grid-column: 1 / -1; margin: 0; }
+.cs-head-stat .cs-lead-stat { flex-direction: column; gap: 8px; margin: 0; padding: 16px 12px; background: var(--card); border-radius: var(--card-r-sm); }
+.cs-head-stat .cs-lead-stat strong { min-width: 0; font-size: clamp(18px, 5.5vw, 30px); }
+.cs-head-stat .cs-lead-stat span { font-size: 16px; line-height: 1.35; }
+@media (min-width: 480px) { .cs-head-stat .cs-lead-stat { padding: 16px 20px; } }
+@media (min-width: 760px) {
+  .cs-head-stat { display: flex; align-items: baseline; column-gap: 20px; }
+  .cs-head-stat .cs-lead-stat { flex-direction: row; gap: 12px; }
+  .cs-head-stat .cs-lead-stat strong { font-size: 28px; }
+}
 /* two survey stats side by side, number over its meaning */
 .cs-stat-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .cs-stat-pair .cs-lead-stat { flex-direction: column; gap: 10px; margin: 0; padding: 24px; background: var(--card); border-radius: var(--card-r-sm); }
@@ -142,13 +152,17 @@ img, video { display: block; max-width: 100%; }
 .cs-feature { margin-top: 80px; }
 .cs-feature h3 { font-family: var(--f-head); font-weight: 600; font-size: clamp(22px, 2vw, 28px); line-height: 1.25; letter-spacing: -0.015em; max-width: var(--measure); text-wrap: pretty; margin-bottom: 14px; }
 
+/* closing contact line, set apart from the section above it */
+.cs-section .cs-contact { margin-top: 64px; }
+
 /* end */
 .cs-end { padding-top: 48px; border-top: 1px solid var(--line); text-align: center; }
 .cs-end-thanks { font-family: var(--f-pixel); font-size: clamp(40px, 5vw, 64px); line-height: 1; color: var(--frame); margin-bottom: 28px; }
-.cs-next { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.cs-next { display: flex; justify-content: center; gap: 16px; }
 .cs-next a { padding: 14px 20px; background: #fff; border: 3px solid var(--frame); box-shadow: 5px 5px 0 rgba(58, 51, 44, .22); color: var(--ink); text-decoration: none; font-family: var(--f-head); font-weight: 600; font-size: 17px; transition: transform .12s steps(2), box-shadow .12s steps(2); }
-.cs-next a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 260px; max-width: 100%; }
-.cs-next-arrow { flex: none; display: block; }
+.cs-next a { flex: 0 1 260px; min-width: 0; text-align: center; white-space: nowrap; }
+@media (max-width: 480px) { .cs-next { gap: 14px; } .cs-next a { padding-inline: 8px; font-size: 16px; } }   /* still side by side on phones */
+@media (max-width: 350px) { .cs-next a { padding-inline: 4px; font-size: 14px; } }
 .cs-next a:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 rgba(58, 51, 44, .26); }
 @media (prefers-reduced-motion: reduce) { .cs-next a { transition: none; } }
 
@@ -208,7 +222,7 @@ img, video { display: block; max-width: 100%; }
 .cd-flow-tall { display: none; }
 @media (max-width: 720px) { .cd-flow-wide { display: none; } .cd-flow-tall { display: block; max-width: 360px; margin: 0 auto; } }   /* stacked version, so labels stay readable */
 .cd-lines path { fill: none; stroke: #A9A9B3; stroke-width: 2; }
-.cd-node rect { fill: #F5F5F7; stroke: #E3E3E8; stroke-width: 1.5; }
+.cd-node rect { fill: #fff; stroke: #D0D0D7; stroke-width: 1.5; }
 .cd-node .t { font: 700 15px var(--f-body); fill: var(--ink); text-anchor: middle; }
 .cd-node .s { font: 400 12px var(--f-body); fill: var(--ink-2); text-anchor: middle; }
 .cd-key rect { fill: #EAF2FB; stroke: #2F6FB0; stroke-width: 2; }
@@ -255,7 +269,7 @@ img, video { display: block; max-width: 100%; }
 /* design evolution: a screenshot on top of each card (AWS Capstone) */
 .cs-evo li { overflow: hidden; }
 /* The AWS Planner card is twice as wide so its assistant panel reads; images share one height. */
-@media (min-width: 721px) { .cs-evo { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+@media (min-width: 721px) { .cs-evo:not(.cs-evo-even) { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
 .cs-evo img { display: block; width: calc(100% + 48px); max-width: none; height: auto; margin: -24px -24px 20px; border-bottom: 1px solid var(--line); }
 
 /* the design question each research theme led to (AWS Capstone) */
@@ -370,6 +384,5 @@ img, video { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { .cs-launch-ship, .cs-launch-flame { animation: none; } }
 .cs-steps-row > .cs-cards { margin-top: 0; }
 @media (max-width: 900px) { .cs-steps-row { grid-template-columns: 1fr; } .cs-steps-head .cs-sub { margin: 0; } .cs-launch { margin: 12px 0 14px; } }
-/* white screenshots top these cards: a hairline keeps the card edge visible on the white page */
-.cs-evo li { box-shadow: inset 0 0 0 1px var(--line); }
-.cs-evo li img { mix-blend-mode: multiply; }
+/* cards with a picture on top: the picture is as light as the page, so outline the whole card */
+.cs-evo li { border: 1.5px solid #C6C6CE; }
