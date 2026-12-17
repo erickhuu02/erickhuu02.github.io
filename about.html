@@ -84,6 +84,12 @@
     .ab-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
     .ab-photo { margin: 16px 0 16px 16px; border: 3px solid #3A332C; background: #DCD3C6; align-self: start; }
     .ab-photo img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 30%; }
+    /* side by side: the photo runs from the top of the name to the bottom of the icons */
+    @media (min-width: 761px) {
+      .ab-body { padding-bottom: 20px; }
+      .ab-photo { position: relative; align-self: stretch; margin: 20px 0 20px 20px; }
+      .ab-photo img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    }
     @media (max-width: 760px) { .ab-main { grid-template-columns: 1fr; } .ab-photo { margin: 12px 12px 0; } .ab-photo img { aspect-ratio: 1 / 1; } }
 
     /* Some more of me: polaroids in a pixel window */
@@ -529,8 +535,8 @@
         </div>
         <ul class="ab-facts">
           <li>Based in the San Francisco Bay Area</li>
-          <li>M.S. HCI @UCSC</li>
-          <li>Outside of design: thrifting and collecting trading cards</li>
+          <li>MS in HCI from the University of California, Santa Cruz</li>
+          <li>Outside of design: collecting trading cards</li>
         </ul>
         <div class="ab-links">
           <a href="https://www.linkedin.com/in/eric-khuu/" target="_blank" rel="noopener"><svg viewBox="0 0 14 14" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="1" width="2" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="2" y="4" width="2" height="1"/><rect x="5" y="4" width="2" height="1"/><rect x="8" y="4" width="3" height="1"/><rect x="2" y="5" width="2" height="1"/><rect x="5" y="5" width="7" height="1"/><rect x="2" y="6" width="2" height="1"/><rect x="5" y="6" width="3" height="1"/><rect x="10" y="6" width="2" height="1"/><rect x="2" y="7" width="2" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="10" y="7" width="2" height="1"/><rect x="2" y="8" width="2" height="1"/><rect x="5" y="8" width="2" height="1"/><rect x="10" y="8" width="2" height="1"/><rect x="2" y="9" width="2" height="1"/><rect x="5" y="9" width="2" height="1"/><rect x="10" y="9" width="2" height="1"/><rect x="2" y="10" width="2" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="10" y="10" width="2" height="1"/><rect x="2" y="11" width="2" height="1"/><rect x="5" y="11" width="2" height="1"/><rect x="10" y="11" width="2" height="1"/></svg><span class="sr-only">LinkedIn (opens in a new tab)</span></a>
