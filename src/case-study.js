@@ -36,3 +36,18 @@ document.querySelectorAll('.cd-ab').forEach((box) => {
     })
   })
 })
+
+// Back button: returns to the page the visitor came from. Its link to the Work page is the fallback
+// when there is none (a typed address, or a case study opened in a new tab).
+const plainClick = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey
+document.querySelector('.nav-back')?.addEventListener('click', (e) => {
+  if (!plainClick(e) || !document.referrer || history.length < 2) return
+  e.preventDefault()
+  history.back()
+})
+// Section links replace the history entry, so going back leaves the page instead of changing section
+links.forEach((a) => a.addEventListener('click', (e) => {
+  if (!plainClick(e)) return
+  e.preventDefault()
+  location.replace(a.hash)
+}))
