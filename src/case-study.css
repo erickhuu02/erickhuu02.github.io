@@ -251,6 +251,14 @@ img, video { display: block; max-width: 100%; }
 .is-shipped .cs-card-label { color: #2F6FB0; }
 .cd-tries .is-shipped { outline: 2px solid #2F6FB0; outline-offset: -2px; }
 .cd-pair .is-shipped img { border-color: #2F6FB0; box-shadow: 0 0 0 1px #2F6FB0; }
+/* After | Before switch: the shipped screen at full width, the original one tap away */
+.cd-ab { margin-top: 32px; }
+.cd-ab-tabs { display: inline-flex; gap: 4px; margin-bottom: 14px; padding: 4px; background: var(--card); border-radius: 999px; }
+.cd-ab-tabs button { padding: 6px 16px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: 700 12px/1.2 var(--f-body); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.cd-ab-tabs button:hover { color: var(--ink); }
+.cd-ab-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.cd-ab-tabs button:focus-visible { outline: 2px solid #2F6FB0; outline-offset: 2px; }
+.cd-ab-panel img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .cd-modal img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
 @media (max-width: 720px) { .cd-pair, .cd-tries li { grid-template-columns: 1fr; } .cd-tries li { padding: 20px 16px; } }
 
