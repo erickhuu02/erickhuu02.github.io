@@ -28,11 +28,10 @@
        half the name + tagline block; the café's roof stays below the text. */
     --mid: calc(var(--top) + (93svh - var(--top)) * 0.42);
     --text-half: calc((0.9 * clamp(56px, 5vw, 88px) + 12px + 3.2 * clamp(14px, 1.1vw, 16px)) / 2);
-    /* The café is pulled left so its building starts at the page edge (the
-       bamboo spills off-screen). It grows until its roof meets the tagline;
-       the pergola on its right may tuck under the card, but the main
-       building (x ≈ 110…360) always stays clear of it. */
-    --u: min((100vw - var(--edge-v) - var(--gut) - var(--card-w) - 40px) / 250,
+    /* The billboard stands at the page edge with the café to its right, so the
+       scene starts at x = 8. The café grows until its roof nears the board, and
+       the building (up to x ≈ 335) always stays clear of the card. */
+    --u: min((100vw - var(--edge-v) - var(--gut) - var(--card-w) - 24px) / 327,
              (100svh - var(--mid) - var(--text-half) - 24px) / 234);
     --cafe-h: calc(var(--u) * 314);
     height: 100svh;
@@ -41,7 +40,7 @@
   .cafe-art {
     position: absolute;
     bottom: 0;
-    left: calc(var(--edge) - var(--u) * 1010);
+    left: calc(var(--edge) - var(--u) * 908);
     width: calc(var(--u) * 1980);
     height: var(--cafe-h);
     display: block;
@@ -52,15 +51,18 @@
     position: absolute;
     left: var(--edge);
     /* sits higher than --mid, which only sizes the café, so there is sky between text and roof */
-    top: calc(var(--top) + (93svh - var(--top)) * 0.25);
-    transform: translateY(-50%);
+    /* a box centred on that line, so it never blocks clicks on the café */
+    top: 0;
+    height: calc((var(--top) + (93svh - var(--top)) * 0.29) * 2);
+    justify-content: center;
+    align-items: flex-start;
+    pointer-events: none;
     width: min(760px, 100vw - var(--edge-v) - var(--gut) - var(--card-w) - 48px);
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
-  /* lined up with the left side of the café */
-  .cafe-intro .cafe-tagline { width: 17.4em; max-width: 100%; margin-left: 0; }
+  .cafe-board { --s: var(--u); --from: -4px; --x0: 8; }
   .work-wrap { display: contents; }
   /* card fills from --top down to just above the sidewalk; its video
      screen stretches to take up whatever height the list leaves */
@@ -78,12 +80,15 @@
 
 /* ── Stacked layout: squarer screens and phones ── */
 @media (max-aspect-ratio: 1499/1000), (max-width: 999px) {
+  /* --su: one scene unit on screen; --cx: the scene x that sits mid-screen */
+  :root { --su: calc(min(100vw, 760px) / 480); --cx: 165; }
   .cafe-hero { display: flex; flex-direction: column; }
   .cafe-intro {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-width: 920px;
+    box-sizing: border-box;
+    max-width: min(920px, 100%);
     padding: clamp(104px, 14vw, 128px) var(--edge) 8px;
     /* smaller windows: name and tagline centred over the café */
     margin: 0 auto;
@@ -92,41 +97,76 @@
   }
   .cafe-intro .cafe-hello { margin-inline: auto; }
   /* nudged down to sit midway between the nav and the roof; the café stays put */
-  .cafe-intro { position: relative; z-index: 1; top: calc(min(100vw, 760px) * 0.104 - 19px); }
-  /* café block (x 0…480) centred, at most 760px wide; scenery fills the sides */
+  .cafe-intro { position: relative; top: calc(var(--su) * 50 - 19px); }
+  /* placed so the billboard is centred and the café sits to its right */
   .cafe-art {
     position: relative;
+    z-index: -1;   /* behind the billboard */
     display: block;
     flex: none;
-    width: calc(min(100%, 760px) * 1980 / 480);
-    margin-left: calc(50% - min(100%, 760px) * 1140 / 480);
+    width: calc(var(--su) * 1980);
+    margin-left: calc(50% - var(--su) * (900 + var(--cx)));
     height: auto;
-    overflow: hidden;
+    overflow: visible;   /* the sky carries on above the drawing; .cafe-hero clips the rest */
   }
-  .work-wrap { padding: 40px var(--edge) 56px; --grass-u: calc(min(100vw, 760px) / 480); }   /* grass from src/grass.css, at the café scene's pixel size */
+  .work-wrap { padding: 40px var(--edge) 56px; --grass-u: var(--su); }   /* grass from src/grass.css, at the café scene's pixel size */
   .work-card { max-width: 760px; margin: 0 auto; }
-  .site-footer { --grass-u: calc(min(100vw, 760px) / 480); }   /* same blades as the lawn above it */
+  .cafe-board { --s: var(--su); --from: 50%; --x0: var(--cx); }
+  .site-footer { --grass-u: var(--su); }   /* same blades as the lawn above it */
+}
+
+/* Billboard beside the café. Plain on purpose, so the café stays the
+   detailed part of the scene. Its post is drawn in the café art. */
+.cafe-board {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: clamp(12px, 1.5vw, 24px) clamp(12px, 1.8vw, 28px) clamp(14px, 1.5vw, 24px);
+  --g: 14px;   /* texture block */
+  /* big soft blocks of off-white, like a weathered pixel billboard */
+  background: #FEFEFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23F6F6F8' d='M25 0h2v1h-2zM4 1h2v1h-2zM7 1h1v1h-1zM24 1h2v1h-2zM8 2h1v1h-1zM10 2h1v1h-1zM24 2h2v1h-2zM8 3h3v1h-3zM16 3h3v1h-3zM24 3h2v1h-2zM5 4h2v1h-2zM19 4h4v1h-4zM29 6h6v1h-6zM22 7h3v1h-3zM29 7h3v1h-3zM1 8h3v1h-3zM18 8h4v1h-4zM31 8h4v1h-4zM18 9h4v1h-4zM31 9h4v1h-4zM32 10h6v1h-6zM32 11h1v1h-1zM34 11h1v1h-1zM9 14h3v1h-3zM30 14h4v1h-4zM30 15h4v1h-4z'/%3E%3Cpath fill='%23F0F0F3' d='M10 0h2v1h-2zM6 1h1v1h-1zM9 2h1v1h-1zM26 2h2v1h-2zM19 3h1v1h-1zM21 5h1v1h-1zM26 5h2v1h-2zM21 7h1v1h-1zM27 8h2v1h-2zM8 10h1v1h-1zM19 11h2v1h-2zM33 11h1v1h-1zM8 13h2v1h-2z'/%3E%3C/svg%3E") 0 0 / calc(var(--g) * 40) calc(var(--g) * 16);
+  border: 4px solid #3A332C;
+  box-shadow: inset 0 0 0 3px #DCDCE2;   /* soft inner edge */
+  pointer-events: auto;
+}
+/* girder and braces under the board, drawn at the scene's pixel size (--s) */
+.cafe-walk, .cafe-brace { position: absolute; pointer-events: none; }
+.cafe-walk {
+  top: calc(100% + 4px);
+  left: calc(-4px - var(--s) * 3);
+  right: calc(-4px - var(--s) * 3);
+  height: calc(var(--s) * 12);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%232A2520' d='M0 0h12v3H0zM0 10h12v2H0zM0 3h2v7H0zM2 3h2v2H2zM4 5h2v2H4zM6 6h2v2H6zM8 7h2v2H8zM10 8h2v2h-2zM10 3h2v2h-2zM8 4h2v2H8zM4 7h2v2H4zM2 8h2v2H2z'/%3E%3Cpath fill='%236B5E50' d='M0 0h12v1H0zM0 10h12v1H0z'/%3E%3C/svg%3E") 0 0 / calc(var(--s) * 12) 100% round;
+}
+.cafe-brace {
+  top: calc(100% + 4px + var(--s) * 12);
+  left: calc(var(--from) + var(--s) * (91.5 - var(--x0) - 47.5));   /* centred on the post, x = 91.5 */
+  width: calc(var(--s) * 95);
+  height: calc(var(--s) * 36);
 }
 
 .cafe-tagline {
   margin: 0;
   text-wrap: balance;   /* even lines, no stray last words */
-  font-family: 'Archivo', system-ui, sans-serif;   /* same as the case study titles */
-  font-size: clamp(19px, 1.8vw, 28px);
+  font-family: 'VT323', monospace;   /* same as the "Selected work" title bar */
+  font-variant-ligatures: none;   /* the pixel font squashes fi and fl */
+  font-size: clamp(20px, 1.98vw, 34px);
   font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
   color: #2A2520;
+  width: 16.9em;   /* two even lines, so the board stays a compact sign */
+  max-width: 100%;
 }
+@media (max-width: 599px) { .cafe-tagline { font-size: 23px; } }   /* readable size first, even if it takes three lines */
 /* greeting: the headline */
 .cafe-hello {
   display: flex;   /* always its own line */
   width: fit-content;
-  align-items: flex-end;
+  align-items: baseline;   /* pixel Eric stands on the text line */
   gap: 12px;
   white-space: nowrap;
   margin-bottom: .16em;
-  font-family: 'VT323', monospace;   /* same as the "Selected work" title bar */
   font-size: max(clamp(40px, 12vw, 48px), min(4.3vw, 66px));   /* VT323 runs small */
   line-height: 1;
   letter-spacing: 0.02em;
@@ -134,9 +174,26 @@
 
 /* pixel Eric: 11 × 16 art pixels, sized in whole multiples so they stay square.
    Waves hello, then blinks and bobs; every move is a hard step, like a sprite. */
-.cafe-me { --p: 3px; flex: none; width: calc(11 * var(--p)); height: calc(16 * var(--p)); }
-@media (min-width: 1280px) { .cafe-me { --p: 4px; } }
-@media (max-width: 359px) { .cafe-hello { font-size: 38px; gap: 8px; } }
+.cafe-me { --p: 2px; flex: none; width: calc(11 * var(--p)); height: calc(16 * var(--p)); }
+@media (min-width: 1280px) { .cafe-me { --p: 3px; } }
+@media (max-width: 359px) { .cafe-hello { font-size: 36px; gap: 6px; } .cafe-board { padding-inline: 8px; } }
+@media (max-width: 599px) { .cafe-board { --g: 10px; } }
+/* tablets and squarer windows: the board spans most of the café scene */
+@media (min-width: 600px) and (max-aspect-ratio: 1499/1000), (min-width: 600px) and (max-width: 999px) {
+  :root { --su: min(100vw / 400, 2.25px, max(100svh * 0.0022, 760px / 480)); --cx: 190; }   /* bigger café, held back on short screens */
+  .cafe-board { padding: clamp(18px, 3vw, 28px) clamp(22px, 3.8vw, 36px) clamp(20px, 3.2vw, 30px); }
+  .cafe-hello { font-size: clamp(58px, 9.6vw, 80px); gap: 16px; }
+  .cafe-tagline { font-size: clamp(25px, 4.2vw, 36px); }
+  .cafe-me { --p: 3px; }
+}
+@media (min-width: 740px) and (max-aspect-ratio: 1499/1000), (min-width: 740px) and (max-width: 999px) {
+  .cafe-me { --p: 4px; }
+}
+/* tablets on their side: less empty sky, so the whole café fits on the first screen */
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 1499/1000) and (max-height: 900px) {
+  .cafe-intro { padding-top: 92px; top: 36px; }
+  .cafe-art { margin-top: -60px; }
+}
 .me-up1, .me-up2 { opacity: 0; }
 .me-down { animation: me-down 7s step-end infinite; }
 .me-up1 { animation: me-up1 7s step-end infinite; }
