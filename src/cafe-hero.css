@@ -88,14 +88,12 @@
     flex-direction: column;
     gap: 12px;
     box-sizing: border-box;
-    max-width: min(920px, 100%);
     padding: clamp(104px, 14vw, 128px) var(--edge) 8px;
-    /* smaller windows: name and tagline centred over the café */
-    margin: 0 auto;
+    /* the board is centred over the café; its text stays left-aligned */
+    width: 100%;
     align-items: center;
-    text-align: center;
+    pointer-events: none;
   }
-  .cafe-intro .cafe-hello { margin-inline: auto; }
   /* nudged down to sit midway between the nav and the roof; the café stays put */
   .cafe-intro { position: relative; top: calc(var(--su) * 50 - 19px); }
   /* placed so the billboard is centred and the café sits to its right */
@@ -164,7 +162,7 @@
   display: flex;   /* always its own line */
   width: fit-content;
   align-items: baseline;   /* pixel Eric stands on the text line */
-  gap: 12px;
+  gap: .4em;
   white-space: nowrap;
   margin-bottom: .16em;
   font-size: max(clamp(40px, 12vw, 48px), min(4.3vw, 66px));   /* VT323 runs small */
@@ -176,13 +174,13 @@
    Waves hello, then blinks and bobs; every move is a hard step, like a sprite. */
 .cafe-me { --p: 2px; flex: none; width: calc(11 * var(--p)); height: calc(16 * var(--p)); }
 @media (min-width: 1280px) { .cafe-me { --p: 3px; } }
-@media (max-width: 359px) { .cafe-hello { font-size: 36px; gap: 6px; } .cafe-board { padding-inline: 8px; } }
+@media (max-width: 359px) { .cafe-hello { font-size: 36px; } .cafe-board { padding-inline: 8px; } }
 @media (max-width: 599px) { .cafe-board { --g: 10px; } }
 /* tablets and squarer windows: the board spans most of the café scene */
 @media (min-width: 600px) and (max-aspect-ratio: 1499/1000), (min-width: 600px) and (max-width: 999px) {
   :root { --su: min(100vw / 400, 2.25px, max(100svh * 0.0022, 760px / 480)); --cx: 190; }   /* bigger café, held back on short screens */
   .cafe-board { padding: clamp(18px, 3vw, 28px) clamp(22px, 3.8vw, 36px) clamp(20px, 3.2vw, 30px); }
-  .cafe-hello { font-size: clamp(58px, 9.6vw, 80px); gap: 16px; }
+  .cafe-hello { font-size: clamp(58px, 9.6vw, 80px); }
   .cafe-tagline { font-size: clamp(25px, 4.2vw, 36px); }
   .cafe-me { --p: 3px; }
 }
