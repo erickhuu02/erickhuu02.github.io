@@ -122,9 +122,7 @@
   max-width: 100%;
   --px: clamp(12px, 1.8vw, 28px);   /* side padding */
   padding: clamp(12px, 1.5vw, 24px) var(--px) clamp(14px, 1.5vw, 24px);
-  --g: 14px;   /* texture block */
-  /* a few faint blocks of off-white, like a lightly weathered pixel billboard */
-  background: #FEFEFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23F7F7F9' d='M24 1h2v1h-2zM24 2h4v1h-4zM8 3h3v1h-3zM29 6h6v1h-6zM29 7h3v1h-3zM1 8h3v1h-3zM18 9h4v1h-4zM19 10h2v1h-2zM9 14h3v1h-3zM30 14h4v1h-4z'/%3E%3C/svg%3E") 0 0 / calc(var(--g) * 40) calc(var(--g) * 16);
+  background: #FEFEFE;
   border: 4px solid #57554D;
   box-shadow: inset 0 0 0 3px #DCDCE2;   /* soft inner edge */
   pointer-events: auto;
@@ -174,7 +172,7 @@
    it at every width. */
 @media (max-width: 599px) {
   :root { --su: calc(100vw / 330); --cx: 205; }   /* bigger café, with the post still on screen */
-  .cafe-board { --g: 10px; width: 100%; container-type: inline-size; }
+  .cafe-board { width: 100%; container-type: inline-size; }
   .cafe-tagline { --w: 100cqi; }
   .cafe-me { --snap: .5px; }   /* phone screens are sharp enough for half pixels */
 }
