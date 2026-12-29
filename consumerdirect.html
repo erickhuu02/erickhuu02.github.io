@@ -33,7 +33,7 @@
     <h1>ConsumerDirect</h1>
     <p class="cs-lede">Cutting SmartCredit’s cancellation flow from five screens to two, as the save rate rose from 9.6% to 12.5%</p>
     <dl class="cs-facts">
-      <div><dt>My role</dt><dd>Sole Designer (Intern)</dd></div>
+      <div><dt>My role</dt><dd>Sole Designer</dd></div>
       <div><dt>Team</dt><dd>PM, Data, Legal, 5+ Developers</dd></div>
       <div><dt>Timeline</dt><dd>June – September 2026</dd></div>
       <div><dt>Tools</dt><dd>Figma, Claude Code</dd></div>
@@ -317,10 +317,17 @@
 
         <article class="cs-feature">
           <h3>Screen 1: the personalized action list and support come first</h3>
-          <p>The action list leads the screen, with the highest-impact actions, like points still available, ranked first. The support card sits right below it for every member, instead of only for members who picked “Technical issues”.</p>
-          <figure class="cs-figure cs-wide cs-shots">
-            <img src="/media/consumerdirect/final-step1.webp" width="1920" height="1160" alt="Screen 1: personalized action list with the support card below it" loading="lazy">
-          </figure>
+          <p>The action list used to come after the reason screen, and members who picked “Technical issues” or “Too expensive” never saw it. Now it leads the flow for everyone, with the highest-impact actions, like points still available, ranked first. The support card sits right below it for every member, instead of only for members who picked “Technical issues”.</p>
+          <div class="cd-ab">
+            <div class="cd-ab-tabs" role="tablist" aria-label="Screen 1, after and before">
+              <button type="button" role="tab" id="ab-list-after-tab" aria-controls="ab-list-after" aria-selected="true">After</button>
+              <button type="button" role="tab" id="ab-list-before-tab" aria-controls="ab-list-before" aria-selected="false" tabindex="-1">Before</button>
+            </div>
+            <div class="cd-ab-panels">
+              <div class="cd-ab-panel" role="tabpanel" id="ab-list-after" aria-labelledby="ab-list-after-tab"><img src="/media/consumerdirect/final-step1.webp" width="1920" height="1160" alt="Screen 1: personalized action list with the support card below it" loading="lazy"></div>
+              <div class="cd-ab-panel" role="tabpanel" id="ab-list-before" aria-labelledby="ab-list-before-tab" hidden><img src="/media/consumerdirect/original-action-list.webp" width="1920" height="1304" alt="Original action list page: “You’ve Added +128 Points So Far!” with eight plain rows, no support card, and a solid orange Keep My Account button beside an outlined No Thanks button" loading="lazy"></div>
+            </div>
+          </div>
         </article>
 
         <article class="cs-feature">
