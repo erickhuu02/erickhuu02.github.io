@@ -172,7 +172,7 @@
    it at every width. */
 @media (max-width: 599px) {
   :root { --su: calc(100vw / 330); --cx: 205; }   /* bigger café, with the post still on screen */
-  .cafe-board { width: 100%; container-type: inline-size; }
+  .cafe-board { --px: clamp(18px, 5.6vw, 28px); padding: clamp(16px, 4.8vw, 24px) var(--px) clamp(18px, 5.2vw, 26px); width: 100%; container-type: inline-size; }
   .cafe-tagline { --w: 100cqi; }
   .cafe-me { --snap: .5px; }   /* phone screens are sharp enough for half pixels */
 }
